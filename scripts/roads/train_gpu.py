@@ -21,6 +21,8 @@ from train_coursework_roads import summarize_ap
 
 SEED=42
 ARMS=['base','real','volume_control','synthetic','combined','full']
+PRIMARY=tuple(ARMS)
+ARMS = [*PRIMARY, 'mixed_small']
 BATCH=64
 WIDTH=48
 STEPS=512
@@ -40,6 +42,7 @@ class Data:
         assert (doc['size'],doc['grid'])==(SIZE,GRID)
         self.sha=doc['archives']
         self.rows=doc['rows']
+        self.review_sha = doc.get('review_sha256')
         self.key={r['id']:i for i,r in enumerate(self.rows)}
         assert len(self.key)==len(self.rows)
         self.splits=splits
@@ -50,6 +53,8 @@ class Data:
 
     def split(self,arm,fold):
         rec=json.loads((self.splits/f'{arm}_{fold}.json').read_bytes())
+        if arm in ('real','combined','mixed_small'):
+            assert self.review_sha and rec['configuration']['review_sha256']==self.review_sha, 'Run apply_review.py first'
         assert rec['configuration']['archive_sha256']==self.sha
         train=[self.key[k] for k in rec['training_ids']]
         valid=[self.key[k] for k in rec['validation_ids']]
@@ -134,6 +139,8 @@ def train_one(data,arm,fold,gpu,name,out,steps):
               device=str(gpu),gpu=name,backend='torch-directml',archive_sha256=data.sha,
               trainer_sha256=hashlib.sha256(b''.join((HERE/f).read_bytes() for f in
                        ('detector.py','train_gpu.py','road_features.py','us_split.py','sampling.py','train_coursework_roads.py'))).hexdigest())
+    if arm in ('real','combined','mixed_small'):
+        conf['review_sha256']=data.review_sha
     meta=out/(tag+'.json')
     saved=out/(tag+'.pt')
     if saved.is_file() and meta.is_file():
@@ -207,8 +214,8 @@ def summarize(out):
             vals=[r['scores']['clean'][k] for r in folds]
             stats[arm][k]={'mean':mean(vals),'sd':stdev(vals) if len(vals)>1 else None,'values':vals}
     best=None
-    if len(stats)==6 and all(item['folds']==5 for item in stats.values()):
-        best=max(stats,key=lambda k:stats[k]['map50_95']['mean'])
+    if all(stats.get(a,{}).get('folds')==5 for a in PRIMARY):
+        best=max(PRIMARY,key=lambda k:stats[k]['map50_95']['mean'])
     us_test={a:json.loads((out/f'{a}_test.json').read_bytes())['scores'] for a in ARMS if (out/f'{a}_test.json').exists()}
     external={a:json.loads((out/f'{a}_test.json').read_bytes())['ecuador'] for a in us_test}
     save(out/'summary.json',dict(cv=stats,selected_by_cv=best,us_test=us_test,ecuador=external))
@@ -230,11 +237,11 @@ def main():
     print('GPU:',name,gpu,'fallback forbidden',flush=True)
     data=Data(args.cache,args.splits)
     for f in args.folds:
-        if f=='test' and set(ARMS)==set(args.arms) and len(args.folds)==6:
+        if f=='test':
             cv=json.loads((args.out/'summary.json').read_bytes())
             assert cv['selected_by_cv'] is not None
             if not (args.out/'selection.json').exists():
-                save(args.out/'selection.json',dict(criterion='max mean CV mAP50-95',cv=cv['cv'],selected_by_cv=cv['selected_by_cv']))
+                save(args.out/'selection.json',dict(criterion='max mean CV mAP50-95 among the six primary conditions, mixed_small is exploratory',cv=cv['cv'],selected_by_cv=cv['selected_by_cv']))
             print('Locked CV choice',cv['selected_by_cv'],flush=True)
         for a in args.arms:
             train_one(data,a,f,gpu,name,args.out,args.steps)

@@ -1,0 +1,5 @@
+*.py text eol=lf
+scripts/roads/sampling.py text eol=crlf
+*.ipynb text eol=lf
+*.csv text eol=lf
+*.md text eol=lf

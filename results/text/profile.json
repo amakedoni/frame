@@ -23,7 +23,13 @@
       "ham": 35.0,
       "spam": 78.0
     },
-    "source_files": 5
+    "source_files": 5,
+    "missing_dates": 245,
+    "missing_dates_by_file": {
+      "Youtube04-Eminem.csv": 245
+    },
+    "duplicate_comment_ids": 3,
+    "missing_class": 0
   },
   "samples": {
     "base": {
@@ -344,5 +350,17 @@
   },
   "test_groups": 16,
   "fit_seconds": 15.8451661999934,
-  "peak_mib": 216.79296875
+  "peak_mib": 216.79296875,
+  "external_check": {
+    "overlap": 0,
+    "tokens": [
+      "subscribe",
+      "channel",
+      "follow"
+    ],
+    "hits": {
+      "ham": 0,
+      "spam": 18
+    }
+  }
 }

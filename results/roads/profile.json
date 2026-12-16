@@ -83,16 +83,16 @@
     "real": {
       "n": 73,
       "frames_by_class": {
-        "D00": 55,
-        "D10": 54,
-        "D20": 54,
-        "D40": 51
+        "D00": 56,
+        "D10": 53,
+        "D20": 53,
+        "D40": 42
       },
       "boxes": {
-        "D00": 119,
-        "D10": 104,
-        "D20": 107,
-        "D40": 79
+        "D20": 106,
+        "D40": 66,
+        "D00": 122,
+        "D10": 107
       },
       "groups": 6,
       "split": "real_addition"
@@ -299,7 +299,7 @@
     "linked_pairs_kept_together": 29,
     "mapped_validation_images": 3000,
     "unique_feature_maps": 8817,
-    "splits_checked": 36,
+    "splits_checked": 42,
     "group_overlap": 0,
     "pixel_duplicates_us": 0,
     "orphan_synthetic": 0,
@@ -345,5 +345,55 @@
         710.0
       ]
     }
+  },
+  "original_real": {
+    "n": 73,
+    "frames_by_class": {
+      "D00": 55,
+      "D10": 54,
+      "D20": 54,
+      "D40": 51
+    },
+    "boxes": {
+      "D00": 119,
+      "D10": 104,
+      "D20": 107,
+      "D40": 79
+    },
+    "groups": 6,
+    "split": "real_addition"
+  },
+  "adjudication": {
+    "sha256": "5927b6ae33dff4176914207c3fd84765db90abb0451f3416c2ad1440cfeb6415",
+    "images": 73,
+    "changed": 70,
+    "frames": {
+      "D00": 56,
+      "D10": 53,
+      "D20": 53,
+      "D40": 42
+    },
+    "boxes": {
+      "D20": 106,
+      "D40": 66,
+      "D00": 122,
+      "D10": 107
+    },
+    "empty": [
+      "REAL-R0067",
+      "REAL-R0080"
+    ],
+    "actions": {
+      "mean": 105,
+      "retain_source": 272,
+      "no_addition": 188,
+      "select_B": 15,
+      "select_A": 5,
+      "omit": 10,
+      "add_B": 2,
+      "relabel": 2
+    },
+    "reviewed_cases": 37,
+    "reserve": 8
   }
 }

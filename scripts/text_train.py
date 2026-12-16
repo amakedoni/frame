@@ -1,7 +1,9 @@
-"""Повторная проверка шести вариантов на локальных данных из комплекта защиты."""
+"""Повторная проверка шести вариантов и отдельного малого смешанного опыта на локальных данных из комплекта защиты."""
 import argparse
 import json
 import random
+from time import perf_counter
+import psutil
 from collections import Counter
 from pathlib import Path
 
@@ -32,7 +34,8 @@ def split(texts, fold):
     control = [row for label in sorted(n)
                for row in rng.sample([r for r in syn if r["label"] == label], n[label])]
     variants = dict(base=base, real=base + real, volume_control=base + control,
-                    combined=base + real + syn, synthetic=base + syn, full=full)
+                    combined=base + real + syn, synthetic=base + syn, full=full,
+                    mixed_small=base + real + control)
     held = {r["id"] for r in valid}
     for train in variants.values():
         assert held.isdisjoint(r["id"] for r in train)
@@ -69,10 +72,12 @@ def evaluate(texts):
                     for label in ("ham", "spam"):
                         group = [r for r in rows if r["label"] == label]
                         train.extend(rng.sample(group, max(2, round(fraction * len(group)))))
+                start = perf_counter()
                 model = fit(train)
+                seconds = perf_counter()-start
                 pred = model.predict([r["text"] for r in valid])
                 tn, fp, fn, tp = confusion_matrix(actual, pred, labels=["ham", "spam"]).ravel()
-                yield dict(variant=name, fold="test" if fold is None else str(fold + 1),
+                yield dict(variant=name, fit_seconds=seconds, rss_mb=psutil.Process().memory_info().rss/2**20, fold="test" if fold is None else str(fold + 1),
                            fraction=fraction, n_train=len(train), n_eval=len(valid),
                            macro_f1=f1_score(actual, pred, average="macro"),
                            train_loss=margin_loss(model, train), eval_loss=margin_loss(model, valid),

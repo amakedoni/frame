@@ -84,6 +84,9 @@ def youtube_eda():
     save_figure('youtube_sources.png')
     result = {
         'raw_rows': len(data), 'class_counts_raw': {k: int(v) for k, v in data['label'].value_counts().items()},
+        'missing_dates': int(data['DATE'].isna().sum()),
+        'missing_dates_by_file': data.loc[data['DATE'].isna(), 'source_file'].value_counts().to_dict(),
+        'duplicate_comment_ids': int(data['COMMENT_ID'].duplicated().sum()),
         'missing_content': int(data['text'].isna().sum()), 'empty_content_after_strip': int(data['text'].eq('').sum()),
         'unknown_labels': int(data['label'].isna().sum()), 'duplicate_text_rows_after_strip': int(data.duplicated('text').sum()),
         'conflicting_unique_texts': int((conflicts > 1).sum()), 'unique_clean_rows': len(clean),
