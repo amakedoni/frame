@@ -31,3 +31,46 @@ annotation/exports/
 data/manual/local/
 .annotation-venv/
 .annotation-state/
+
+# Local presentation and submission packages
+/output/
+/tmp/
+*.zip
+*.pdf
+*.pt
+*.pth
+*.joblib
+*.ckpt
+*.onnx
+*.safetensors
+*.pkl
+*.xlsx
+*.docx
+*.pptx
+*.key
+
+# Generated tables, images, model runs, local annotations
+/data/processed/
+/data/demo/
+/reports/figures/
+/reports/eda_summary.json
+/reports/extra_figures/
+/logs/notebook_execution.json
+/results/
+/quality/
+/journal/
+/annotation/november/*.json
+/annotation/december/
+/annotation/scibox/
+
+# Historical instructions and one-off packaging tools retained locally
+/annotation/pilot/README.md
+/docs/manual_collection_plan.md
+/docs/november_18_handoff.md
+/docs/november_defense.md
+/docs/november_review.md
+/docs/pilot_b.md
+/scripts/build_first_session.py
+/scripts/build_november_review.py
+/scripts/package_november_review.py
+/scripts/recover_epdd_draft.py
