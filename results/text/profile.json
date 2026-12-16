@@ -1,0 +1,348 @@
+{
+  "raw": {
+    "raw_rows": 1956,
+    "class_counts_raw": {
+      "spam": 1005,
+      "ham": 951
+    },
+    "missing_content": 0,
+    "empty_content_after_strip": 0,
+    "unknown_labels": 0,
+    "duplicate_text_rows_after_strip": 197,
+    "conflicting_unique_texts": 0,
+    "unique_clean_rows": 1759,
+    "class_counts_clean": {
+      "ham": 919,
+      "spam": 840
+    },
+    "rows_with_url": 202,
+    "rows_with_html": 106,
+    "provisional_working_rows": 1500,
+    "seed": 42,
+    "median_characters_clean": {
+      "ham": 35.0,
+      "spam": 78.0
+    },
+    "source_files": 5
+  },
+  "samples": {
+    "base": {
+      "n": 1500,
+      "labels": {
+        "ham": 750,
+        "spam": 750
+      }
+    },
+    "synthetic": {
+      "n": 1956,
+      "labels": {
+        "ham": 978,
+        "spam": 978
+      }
+    },
+    "real": {
+      "n": 100,
+      "labels": {
+        "ham": 50,
+        "spam": 50
+      }
+    },
+    "test": {
+      "n": 50,
+      "labels": {
+        "spam": 25,
+        "ham": 25
+      }
+    },
+    "full": {
+      "n": 1741,
+      "labels": {
+        "ham": 904,
+        "spam": 837
+      }
+    }
+  },
+  "import_counts": {
+    "tasks": 160,
+    "pilot": 60,
+    "additional": 100,
+    "predictions": 220,
+    "pilot_review_status": {
+      "both_accept": 47,
+      "only_A_accept": 8,
+      "only_B_accept": 1,
+      "both_discuss": 4,
+      "status_agreement": 0.85,
+      "status_cohen_kappa": 0.4
+    },
+    "extra_classes": {
+      "ham": 50,
+      "spam": 50
+    }
+  },
+  "pilot_labels": {
+    "fraction": 1.0,
+    "cohen_kappa": 1.0,
+    "counts": {
+      "ham/ham": 43,
+      "ham/spam": 0,
+      "spam/ham": 0,
+      "spam/spam": 4
+    }
+  },
+  "length_quantiles": {
+    "ham": {
+      "0.1": 11.0,
+      "0.25": 18.0,
+      "0.5": 35.0,
+      "0.75": 63.0,
+      "0.9": 106.40000000000009,
+      "0.95": 145.19999999999982
+    },
+    "spam": {
+      "0.1": 30.0,
+      "0.25": 43.0,
+      "0.5": 78.0,
+      "0.75": 191.25,
+      "0.9": 374.20000000000005,
+      "0.95": 487.0999999999999
+    }
+  },
+  "by_clip": {
+    "Youtube01-Psy.csv": {
+      "ham": 175,
+      "spam": 175
+    },
+    "Youtube02-KatyPerry.csv": {
+      "ham": 175,
+      "spam": 175
+    },
+    "Youtube03-LMFAO.csv": {
+      "ham": 202,
+      "spam": 236
+    },
+    "Youtube04-Eminem.csv": {
+      "ham": 203,
+      "spam": 245
+    },
+    "Youtube05-Shakira.csv": {
+      "ham": 196,
+      "spam": 174
+    }
+  },
+  "review": {
+    "same": 100,
+    "total": 100
+  },
+  "synthetic": {
+    "variant_counts": {
+      "llm_prompt": 1600,
+      "word_typo": 305,
+      "phrase_replacement": 51
+    },
+    "text_lengths": {
+      "base_mean_chars": 97.632,
+      "synthetic_mean_chars": 83.1058282208589
+    },
+    "fold_scores": [
+      {
+        "fold": 0,
+        "video": "Youtube01-Psy.csv",
+        "real": {
+          "perplexity": 322.28584076556973,
+          "tokens": 5864,
+          "unknown_fraction": 0.12431787175989086
+        },
+        "synthetic": {
+          "perplexity": 512.7708343570307,
+          "tokens": 7684,
+          "unknown_fraction": 0.16176470588235295
+        },
+        "generated": {
+          "perplexity": 569.7096544769437,
+          "tokens": 5911,
+          "unknown_fraction": 0.16054813060395873
+        }
+      },
+      {
+        "fold": 1,
+        "video": "Youtube02-KatyPerry.csv",
+        "real": {
+          "perplexity": 344.61497908616457,
+          "tokens": 6536,
+          "unknown_fraction": 0.13249694002447981
+        },
+        "synthetic": {
+          "perplexity": 488.8576781878918,
+          "tokens": 7547,
+          "unknown_fraction": 0.1529084404399099
+        },
+        "generated": {
+          "perplexity": 568.0230687460614,
+          "tokens": 5367,
+          "unknown_fraction": 0.1557667225638159
+        }
+      },
+      {
+        "fold": 2,
+        "video": "Youtube03-LMFAO.csv",
+        "real": {
+          "perplexity": 92.86460815435635,
+          "tokens": 5607,
+          "unknown_fraction": 0.11610486891385768
+        },
+        "synthetic": {
+          "perplexity": 406.88610990301294,
+          "tokens": 7188,
+          "unknown_fraction": 0.14927657206455203
+        },
+        "generated": {
+          "perplexity": 535.1797689793445,
+          "tokens": 5713,
+          "unknown_fraction": 0.1521092245755295
+        }
+      },
+      {
+        "fold": 3,
+        "video": "Youtube04-Eminem.csv",
+        "real": {
+          "perplexity": 156.8358614124929,
+          "tokens": 10482,
+          "unknown_fraction": 0.1453921007441328
+        },
+        "synthetic": {
+          "perplexity": 384.73976257715884,
+          "tokens": 7352,
+          "unknown_fraction": 0.15193144722524482
+        },
+        "generated": {
+          "perplexity": 497.56689316090564,
+          "tokens": 5500,
+          "unknown_fraction": 0.1501818181818182
+        }
+      },
+      {
+        "fold": 4,
+        "video": "Youtube05-Shakira.csv",
+        "real": {
+          "perplexity": 195.36551936870066,
+          "tokens": 7345,
+          "unknown_fraction": 0.1300204220558203
+        },
+        "synthetic": {
+          "perplexity": 401.2136477522826,
+          "tokens": 8078,
+          "unknown_fraction": 0.15065610299579105
+        },
+        "generated": {
+          "perplexity": 514.4652208296152,
+          "tokens": 5629,
+          "unknown_fraction": 0.15313554805471666
+        }
+      }
+    ],
+    "language_model": "word trigram, add-alpha 0.1, vocabulary min count 2",
+    "llm_batches": 301
+  },
+  "augmentation_noise": {
+    "base": {
+      "noise15": [
+        0.9042867701404287,
+        0.9356867588367811,
+        0.9167146494696301,
+        0.9654660597664754,
+        0.918579703926196
+      ],
+      "noise30": [
+        0.9183823529411765,
+        0.9357514137202262,
+        0.9055213148433487,
+        0.959766139657444,
+        0.9147862272635747
+      ]
+    },
+    "real": {
+      "noise15": [
+        0.9042867701404287,
+        0.9391447368421053,
+        0.9167146494696301,
+        0.9683556302908909,
+        0.9184002580228996
+      ],
+      "noise30": [
+        0.9113690805233094,
+        0.9324046585978534,
+        0.9020045400330883,
+        0.956929532271998,
+        0.9184002580228996
+      ]
+    },
+    "synthetic": {
+      "noise15": [
+        0.9074903635795395,
+        0.9358042165580376,
+        0.9057440049190408,
+        0.9626021085255982,
+        0.9184002580228996
+      ],
+      "noise30": [
+        0.9007939718238238,
+        0.9459434780623659,
+        0.9090441601851256,
+        0.9569054224256444,
+        0.9071669783524157
+      ]
+    },
+    "combined": {
+      "noise15": [
+        0.9041406430719408,
+        0.9358042165580376,
+        0.9017676929999356,
+        0.9626279849424635,
+        0.9184002580228996
+      ],
+      "noise30": [
+        0.897450110864745,
+        0.9459434780623659,
+        0.9017676929999356,
+        0.956929532271998,
+        0.9109820996613449
+      ]
+    },
+    "volume_control": {
+      "noise15": [
+        0.9112505189353752,
+        0.945906432748538,
+        0.920424335378323,
+        0.9625737265415549,
+        0.918579703926196
+      ],
+      "noise30": [
+        0.9114791810443984,
+        0.9425354300135895,
+        0.9017676929999356,
+        0.9569054224256444,
+        0.9071669783524157
+      ]
+    },
+    "full": {
+      "noise15": [
+        0.9077722001038602,
+        0.9424881421795531,
+        0.9241238429620172,
+        0.9683556302908909,
+        0.9147862272635747
+      ],
+      "noise30": [
+        0.9046698872785829,
+        0.9458841811782988,
+        0.9129944660791146,
+        0.9597899795904932,
+        0.9147862272635747
+      ]
+    }
+  },
+  "test_groups": 16,
+  "fit_seconds": 15.8451661999934,
+  "peak_mib": 216.79296875
+}

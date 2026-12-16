@@ -4,7 +4,6 @@ from datetime import datetime, timezone
 from html.parser import HTMLParser
 import hashlib
 import json
-import shutil
 import urllib.request
 import urllib.error
 import io
@@ -139,9 +138,6 @@ def main():
         raise RuntimeError('The author repository no longer links the United States archive')
     rdd_url = candidates[0]
     print('Observed official archive URL:', rdd_url, flush=True)
-    previous = ROOT / 'outputs' / 'coursework_part1' / 'youtube_spam.zip'
-    if previous.exists() and not (RAW / 'youtube_spam.zip').exists():
-        shutil.copy2(previous, RAW / 'youtube_spam.zip')
     with urllib.request.urlopen('https://api.figshare.com/v2/articles/21431547', timeout=60) as response:
         metadata = json.load(response)
     (RAW / 'rdd2022_figshare_metadata.json').write_text(json.dumps(metadata, ensure_ascii=False, indent=2), encoding='utf-8')

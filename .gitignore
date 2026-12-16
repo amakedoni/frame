@@ -1,42 +1,43 @@
-# Source archives and local execution environment
-data/raw/
-data/processed/youtube_clean.csv
-.analysis_deps/
-.runtime/
-.venv/
-node_modules/
-__pycache__/
-.ipynb_checkpoints/
-*.pyc
-
-# Earlier draft reports and internal rendering/build intermediates
-outputs/
-.artifact_build/
-
-# Private course materials and local journal snapshots
-materials/
-documents/journal_snapshot_*.xlsx
-
-# Credentials must stay local
+# Local environments and cached packages
+.venv*/
 .env
 .env.*
-!.env.example
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.analysis_deps/
+.annotation-*/
+.artifact_build/
+.runtime/
+node_modules/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
 token*.json
 credentials*.json
 
-# Annotation media, original answers and local tool state stay outside public Git.
-annotation/pilot/local/
-annotation/pilot/private_reference/
-annotation/exports/
-data/manual/local/
-.annotation-venv/
-.annotation-state/
-
-# Local presentation and submission packages
+# Private source data, labelling projects and local submissions
+/data/
+/annotation/
+/documents/
+/journal/
+/materials/
+/reports/
+/logs/
+/quality/
+/outputs/
 /output/
+/runs/
 /tmp/
+/recomputed/
+/Ultralytics/
+/scripts/roads/cache/
+/scripts/roads/splits/
+/scripts/roads/results/
+/scripts/roads/*.json
 *.zip
-*.pdf
+*.7z
 *.pt
 *.pth
 *.joblib
@@ -44,33 +45,11 @@ data/manual/local/
 *.onnx
 *.safetensors
 *.pkl
+*.npy
+*.npz
+*.jsonl
+*.pdf
 *.xlsx
 *.docx
 *.pptx
 *.key
-
-# Generated tables, images, model runs, local annotations
-/data/processed/
-/data/demo/
-/reports/figures/
-/reports/eda_summary.json
-/reports/extra_figures/
-/logs/notebook_execution.json
-/results/
-/quality/
-/journal/
-/annotation/november/*.json
-/annotation/december/
-/annotation/scibox/
-
-# Historical instructions and one-off packaging tools retained locally
-/annotation/pilot/README.md
-/docs/manual_collection_plan.md
-/docs/november_18_handoff.md
-/docs/november_defense.md
-/docs/november_review.md
-/docs/pilot_b.md
-/scripts/build_first_session.py
-/scripts/build_november_review.py
-/scripts/package_november_review.py
-/scripts/recover_epdd_draft.py
