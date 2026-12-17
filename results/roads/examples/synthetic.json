@@ -1,0 +1,19 @@
+{
+  "parent": "United_States_001289.jpg",
+  "image": "IMG-G01089.jpg",
+  "mask": "IMG-G01089.png",
+  "origin": [
+    354,
+    559
+  ],
+  "label": "D40",
+  "box": [
+    359,
+    564,
+    439,
+    604
+  ],
+  "group": "5",
+  "fold": 1,
+  "source": "RDD2022, D. Arya et al., CC BY 4.0, https://doi.org/10.6084/m9.figshare.21431547. Synthetic sample from this study."
+}

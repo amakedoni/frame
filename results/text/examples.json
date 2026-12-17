@@ -1,0 +1,16 @@
+[
+  {
+    "id": "TXT-G00001",
+    "text": "The singer's voice is perfect - crisp and clear.",
+    "label": "ham",
+    "method": "llm_prompt",
+    "generation_batch": 0
+  },
+  {
+    "id": "TXT-G01027",
+    "text": "Check out my cover if you like what I make!",
+    "label": "spam",
+    "method": "llm_prompt",
+    "generation_batch": 180
+  }
+]
