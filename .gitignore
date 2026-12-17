@@ -20,6 +20,7 @@ credentials*.json
 # Private source data, labelling projects and local submissions
 /data/
 /annotation/
+/training/
 /documents/
 /journal/
 /materials/
