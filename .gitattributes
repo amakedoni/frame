@@ -3,5 +3,6 @@ scripts/roads/sampling.py text eol=crlf
 *.ipynb text eol=lf
 *.csv text eol=lf
 *.md text eol=lf
+docs/report.pdf binary
 docs/defense/guide.pdf binary
 docs/defense/notebooks.zip binary
