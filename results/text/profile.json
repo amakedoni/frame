@@ -16,6 +16,10 @@
       "spam": 840
     },
     "rows_with_url": 202,
+    "rows_with_url_by_class": {
+      "ham": 11,
+      "spam": 191
+    },
     "rows_with_html": 106,
     "provisional_working_rows": 1500,
     "seed": 42,
