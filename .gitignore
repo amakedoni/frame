@@ -50,6 +50,7 @@ credentials*.json
 *.npz
 *.jsonl
 *.pdf
+!/docs/report.pdf
 *.xlsx
 *.docx
 *.pptx
