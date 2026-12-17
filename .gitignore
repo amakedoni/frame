@@ -51,6 +51,8 @@ credentials*.json
 *.jsonl
 *.pdf
 !/docs/report.pdf
+!/docs/defense/guide.pdf
+!/docs/defense/notebooks.zip
 *.xlsx
 *.docx
 *.pptx
