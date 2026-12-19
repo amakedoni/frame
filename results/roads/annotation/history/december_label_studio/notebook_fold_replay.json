@@ -1,0 +1,21 @@
+{
+  "arm": "real",
+  "fold": 1,
+  "training": 2473,
+  "validation": 600,
+  "data": {
+    "archives": [
+      "ff0235f8d06726bff8531a44693963c4a25e612e4393d43a5c5c823a24145e14",
+      "7334c432dc497b7678d2724e1c6fe8d4ceb1afc17746fc8e68fd72c06fdea192"
+    ],
+    "review": "e83c45b2f53be7d23c2d0ae99eae6e1ead41bcc4d7d2228e39d0132b01b22b34"
+  },
+  "split_sha256": "96899011a5783092a1299825b1bdc48f9e497e133ed087a719d6eecc170c311c",
+  "trained_parameter_sha256": "ba6c91b1febdf88974bb4687ce907f9cd0671f9539937d24cca023947d991c91",
+  "replay_parameter_sha256": "ba6c91b1febdf88974bb4687ce907f9cd0671f9539937d24cca023947d991c91",
+  "scores": {
+    "map50": 0.2139598757577052,
+    "map50_95": 0.07289405377322111
+  },
+  "wall_seconds": 95.75894079999125
+}

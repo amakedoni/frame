@@ -144,66 +144,147 @@
     },
     "road_real": {
       "items": 73,
-      "scibox": {
-        "imported_predictions": 73,
-        "classes": {
-          "D20": 107,
-          "D40": 79,
-          "D00": 119,
-          "D10": 104
-        },
-        "statuses": {
-          "accept": 73
-        },
-        "frames_with_reason": 0,
-        "measured_active": 0,
-        "lead_times": 0,
-        "invalid_coordinates": 0
-      },
       "A": {
-        "boxes": 409,
+        "images": 73,
+        "boxes": 190,
         "classes": {
-          "D00": 119,
-          "D10": 104,
-          "D20": 107,
-          "D40": 79
+          "D00": 22,
+          "D10": 22,
+          "D20": 81,
+          "D40": 65
         },
         "frames_by_class": {
-          "D00": 55,
-          "D10": 54,
-          "D20": 54,
-          "D40": 51
+          "D00": 16,
+          "D10": 18,
+          "D20": 65,
+          "D40": 46
         },
+        "empty": [],
+        "statuses": {
+          "discuss": 51,
+          "accept": 22
+        }
+      },
+      "B": {
+        "images": 73,
+        "boxes": 197,
+        "classes": {
+          "D00": 37,
+          "D10": 21,
+          "D20": 84,
+          "D40": 55
+        },
+        "frames_by_class": {
+          "D00": 27,
+          "D10": 18,
+          "D20": 68,
+          "D40": 41
+        },
+        "empty": [],
+        "statuses": {
+          "discuss": 54,
+          "accept": 19
+        }
+      },
+      "timing": {
+        "A": {
+          "active_measurements": 0,
+          "native_lead_time": [
+            9.675,
+            7.924
+          ],
+          "estimates": 73,
+          "created_at_span_seconds": 8.708922
+        },
+        "B": {
+          "active_measurements": 0,
+          "native_lead_time": [],
+          "estimates": 0,
+          "created_at_span_seconds": 3.455796
+        }
+      },
+      "previous_review": {
+        "items": 73,
+        "scibox": {
+          "imported_predictions": 73,
+          "classes": {
+            "D20": 107,
+            "D40": 79,
+            "D00": 119,
+            "D10": 104
+          },
+          "statuses": {
+            "accept": 73
+          },
+          "frames_with_reason": 0,
+          "measured_active": 0,
+          "lead_times": 0,
+          "invalid_coordinates": 0
+        },
+        "A": {
+          "boxes": 409,
+          "classes": {
+            "D00": 119,
+            "D10": 104,
+            "D20": 107,
+            "D40": 79
+          },
+          "frames_by_class": {
+            "D00": 55,
+            "D10": 54,
+            "D20": 54,
+            "D40": 51
+          },
+          "statuses": {}
+        },
+        "B_previous": {
+          "provenance": "assistant_preannotation",
+          "boxes": 316,
+          "statuses": {
+            "accept": 49,
+            "discuss": 24
+          },
+          "measured_active": 0
+        },
+        "B_export": {
+          "provenance": "Получен от Владимира",
+          "annotations": 73,
+          "source_sha256": "1f95b4c9844602b3d67d8e8f76d614d466f6a5a39ae886f24ceb2f1d15387853",
+          "classes": {
+            "D40": 40,
+            "D20": 62,
+            "D10": 23,
+            "D00": 25
+          },
+          "statuses": {
+            "discuss": 32,
+            "accept": 41
+          },
+          "frames_with_reason": 32,
+          "measured_active": 0,
+          "lead_times": 0,
+          "invalid_coordinates": 0
+        }
+      },
+      "preliminary_review": {
+        "images": 73,
+        "boxes": 201,
+        "classes": {
+          "D00": 36,
+          "D10": 26,
+          "D20": 83,
+          "D40": 56
+        },
+        "frames_by_class": {
+          "D00": 24,
+          "D10": 21,
+          "D20": 66,
+          "D40": 40
+        },
+        "empty": [],
         "statuses": {}
       },
-      "B_previous": {
-        "provenance": "assistant_preannotation",
-        "boxes": 316,
-        "statuses": {
-          "accept": 49,
-          "discuss": 24
-        },
-        "measured_active": 0
-      },
-      "B_export": {
-        "provenance": "Получен от Владимира",
-        "annotations": 73,
-        "source_sha256": "1f95b4c9844602b3d67d8e8f76d614d466f6a5a39ae886f24ceb2f1d15387853",
-        "classes": {
-          "D40": 40,
-          "D20": 62,
-          "D10": 23,
-          "D00": 25
-        },
-        "statuses": {
-          "discuss": 32,
-          "accept": 41
-        },
-        "frames_with_reason": 32,
-        "measured_active": 0,
-        "lead_times": 0,
-        "invalid_coordinates": 0
-      }
+      "evidence": "../../results/roads/annotation/metrics.json"
     }
   },
   "historical_studio": {
@@ -243,6 +324,24 @@
         "D40": 42,
         "D20": 53,
         "D00": 56
+      },
+      "preliminary_presence": {
+        "D00": 24,
+        "D10": 21,
+        "D20": 66,
+        "D40": 40
+      },
+      "r13_base_presence": {
+        "D00": 2443,
+        "D10": 1463,
+        "D20": 450,
+        "D40": 74
+      },
+      "expected_for_r13_base": {
+        "D00": 59.446333333333335,
+        "D10": 35.599666666666664,
+        "D20": 10.95,
+        "D40": 1.8006666666666666
       }
     },
     "checked_comparison_images": 8877,

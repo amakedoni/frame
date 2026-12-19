@@ -1,4 +1,4 @@
-"""Package the existing 39 unresolved cases for adjudication after independent annotation."""
+"""Rebuild the archived set of 39 unresolved cases from the previous December review."""
 
 import argparse
 import csv
@@ -9,7 +9,7 @@ import json
 
 
 HERE = Path(__file__).resolve().parent
-ANNOTATION = HERE.parents[1] / 'results/roads/annotation'
+ANNOTATION = HERE.parents[1] / 'results/roads/annotation/history/december_label_studio'
 
 
 def load(name):

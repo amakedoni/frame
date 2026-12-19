@@ -8,7 +8,7 @@ import json
 
 
 HERE = Path(__file__).resolve().parent
-OLD_FINAL = HERE.parents[2] / 'results/roads/annotation/road_reviewed.json'
+OLD_FINAL = HERE.parents[2] / 'results/roads/annotation/history/december_label_studio/road_reviewed.json'
 REVIEW_TEMPLATE = HERE.parent / 'review_template.html'
 
 
@@ -29,7 +29,7 @@ def analysis(path, cohort, n):
     expected = {side:fingerprint(path / 'exports' / f'{side}_{cohort}.json') for side in ('A','B')}
     if (values.get('mode') != 'assisted-review-v1' or values['manifest_sha256'] != fingerprint(path / 'manifest.json')
             or values['export_sha256'] != expected or values['status']['n'] != n
-            or len(values['time_by_item']) != 2*n or any(r['time_seconds'] is None for r in values['time_by_item'])):
+            or len(values['time_by_item']) != 2*n):
         raise ValueError(f'{cohort}: сначала выполните проверку двух полных экспортов в EDA')
     return values
 

@@ -1,32 +1,25 @@
 {
   "images": 8817,
-  "exact_manifests": 24,
-  "manifests_same_ordered_ids": 36,
-  "updated_review_manifests": 12,
+  "exact_manifests": 18,
+  "manifests_same_ordered_ids": 30,
+  "updated_review_manifests": 18,
+  "control_removed": {
+    "1": 51,
+    "2": 51,
+    "3": 54,
+    "4": 48,
+    "5": 50,
+    "test": 49
+  },
   "data": {
     "archives": [
       "ff0235f8d06726bff8531a44693963c4a25e612e4393d43a5c5c823a24145e14",
       "7334c432dc497b7678d2724e1c6fe8d4ceb1afc17746fc8e68fd72c06fdea192"
     ],
-    "review": "e83c45b2f53be7d23c2d0ae99eae6e1ead41bcc4d7d2228e39d0132b01b22b34"
+    "review": "0612eaa52a48016ea2cc24c19d5e45f567eb7665c72aff5680272889bafa9284"
   },
   "preparation": {
     "images": 8817,
-    "wall_seconds": 19.27186540000548
-  },
-  "previous_archive_replay": {
-    "images": 8817,
-    "exact_manifests": 36,
-    "data": {
-      "archives": [
-        "ff0235f8d06726bff8531a44693963c4a25e612e4393d43a5c5c823a24145e14",
-        "7334c432dc497b7678d2724e1c6fe8d4ceb1afc17746fc8e68fd72c06fdea192"
-      ],
-      "review": "5927b6ae33dff4176914207c3fd84765db90abb0451f3416c2ad1440cfeb6415"
-    },
-    "preparation": {
-      "images": 8817,
-      "wall_seconds": 31.945348200002627
-    }
+    "wall_seconds": 20.287768899986986
   }
 }
