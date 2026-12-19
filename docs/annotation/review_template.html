@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Согласование дорожной разметки</title>
+<style>
+:root{color-scheme:light;--text:#172534;--line:#c8d3dd;--paper:#f0f3f5;--accent:#12526b}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--text);font:16px/1.5 system-ui,sans-serif}
+main{max-width:1450px;margin:auto;padding:20px clamp(12px,3vw,44px) 48px}
+header,.report,.finish{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 18px}
+h1{font-size:clamp(22px,3vw,34px);line-height:1.15;margin:0 0 8px}h2{font-size:19px;margin:0 0 6px}p{margin:5px 0 10px}
+button,select,input,textarea{font:inherit;color:inherit}button,select,input:not([type=checkbox]){min-height:36px;border:1px solid var(--line);border-radius:5px;background:#fff;padding:4px 8px}
+button{cursor:pointer}button:disabled{opacity:.55;cursor:default}button.primary{background:var(--accent);color:white;border-color:var(--accent)}
+a{color:#124b7e}.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}.controls label{display:flex;gap:6px;align-items:center}
+.report{margin:12px 0}.compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px;overflow:hidden}
+figcaption{font-weight:600;margin-bottom:6px}.canvas{position:relative;width:100%;margin:auto;background:#202a33;overflow:hidden}
+.canvas img{display:block;width:100%;height:auto}.region{position:absolute;border:2px solid currentColor;pointer-events:none}
+.region span{background:#111e;color:#fff;position:absolute;top:0;left:0;padding:0 4px;line-height:1.3;font-size:12px;white-space:nowrap}
+.D00{color:#6caeff}.D10{color:#88f5a6}.D20{color:#ffda6c}.D40{color:#ff8a85}.draft{border:2px dashed white;z-index:6}
+.editable{touch-action:none;cursor:crosshair}.editor.row,.editor .row{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin:7px 0}
+.editor select{max-width:100%}.editor input[type=number]{width:58px}.editor details{margin-top:8px}.editor li+li{margin-top:5px}
+.finish{margin-top:12px}.finish textarea{display:block;width:100%;margin:7px 0;border:1px solid var(--line);border-radius:5px;padding:6px}
+.msg{min-height:1.5em;color:#28566d}.small{font-size:14px}.case{font-weight:600}
+@media(max-width:670px){.compare{grid-template-columns:1fr}main{padding-top:12px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>Согласование дорожной разметки</h1>
+  <p>Откройте после сдачи экспортов A и B. Здесь показаны рамки декабрьской сверки и текущая версия из курсовой.</p>
+  <div class="controls">
+    <button id="previous">Назад</button>
+    <label>Снимок <select id="case"></select></label>
+    <button id="next">Далее</button>
+    <span id="progress"></span>
+  </div>
+</header>
+<section class="report" aria-labelledby="report-title">
+  <h2 id="report-title">Что проверить</h2>
+  <p id="issue" class="case"></p>
+  <p id="match" class="small"></p>
+</section>
+<section id="frames" class="compare" aria-label="Снимок и рамки"></section>
+<section class="finish" aria-labelledby="decision-title">
+  <h2 id="decision-title">Решение по снимку</h2>
+  <label>Решение <select id="status"><option value="pending">Оставить открытым</option><option value="confirm">Подтвердить текущие рамки</option><option value="correct">Сохранить исправленные рамки</option></select></label>
+  <label><textarea id="reason" rows="3" placeholder="Укажите видимый признак и объясните решение" aria-label="Обоснование решения"></textarea></label>
+  <div class="controls">
+    <label>Проход <select id="reviewer"><option value="">Выберите</option><option>A</option><option>B</option></select></label>
+    <button class="primary" id="download">Скачать журнал решений</button>
+    <button id="restore">Загрузить свой журнал</button><input id="file" type="file" accept=".json,application/json" hidden>
+  </div>
+  <p class="msg" id="message" role="status"></p>
+  <p class="small">Фото Leonardo Zambrano, EcuPDD, CC BY 4.0. <a href="https://doi.org/10.5281/zenodo.20454801">Источник</a></p>
+</section>
+</main>
+<script type="application/json" id="review-data">__FRAME_REVIEW_DATA__</script>
+<script>
+const packet = JSON.parse(document.getElementById('review-data').textContent);
+const cases = packet.cases;
+const classes = ['D00', 'D10', 'D20', 'D40'];
+const storage = `frame-review:${packet.baseline.consensus}`;
+const el = id => document.getElementById(id);
+const clone = value => JSON.parse(JSON.stringify(value));
+let state = {};
+let active = 0;
+try { state = JSON.parse(localStorage.getItem(storage) || '{}'); } catch { state = {}; }
+
+function node(tag, name='', value='') {
+  const result = document.createElement(tag);
+  result.className = name;
+  result.textContent = value;
+  return result;
+}
+function select(options) {
+  const s = node('select');
+  options.forEach(([value, name]) => s.add(new Option(name, value)));
+  return s;
+}
+function reviewRow(frame) {
+  return state[frame.id] ??= {outcome:'pending', reason:'', boxes:clone(frame.C)};
+}
+function save() {
+  try { localStorage.setItem(storage, JSON.stringify(state)); }
+  catch { el('message').textContent = 'Для сохранения прогресса скачайте текущий журнал.'; }
+  const reviewed = cases.filter(f => state[f.id]?.outcome !== 'pending' && state[f.id]?.reason?.trim()).length;
+  el('progress').textContent = `Обосновано ${reviewed} из ${cases.length}`;
+}
+function move(index) {
+  active = index;
+  el('case').selectedIndex = index;
+  el('previous').disabled = index === 0;
+  el('next').disabled = index === cases.length - 1;
+  el('message').textContent = '';
+  render();
+}
+function plot(layer, box, title, frame) {
+  const div = node('div', `region ${box.label}`);
+  const [x1,y1,x2,y2] = box.xyxy;
+  Object.assign(div.style, {left:`${100*x1/frame.width}%`, top:`${100*y1/frame.height}%`,
+                            width:`${100*(x2-x1)/frame.width}%`, height:`${100*(y2-y1)/frame.height}%`});
+  if (title) div.append(node('span', '', title));
+  layer.append(div);
+  return div;
+}
+function panel(frame, title, boxes, prefix) {
+  const figure = node('figure');
+  figure.append(node('figcaption', '', title));
+  const image = node('img');
+  image.src = frame.image;
+  image.alt = `Исходное фото ${frame.id}`;
+  image.draggable = false;
+  const canvas = node('div', 'canvas');
+  canvas.style.aspectRatio = `${frame.width} / ${frame.height}`;
+  canvas.append(image);
+  boxes.forEach((b,i) => plot(canvas,b,`${prefix}${i+1} ${b.label}`,frame));
+  figure.append(canvas);
+  return {figure,canvas};
+}
+function commit(frame) {
+  reviewRow(frame).outcome = 'correct';
+  save();
+  render();
+}
+function drawRectangle(frame, canvas, classSelect) {
+  canvas.classList.add('editable');
+  let start, draft;
+  const point = e => {
+    const r = canvas.getBoundingClientRect();
+    return [Math.max(0,Math.min(frame.width,(e.clientX-r.left)*frame.width/r.width)),
+            Math.max(0,Math.min(frame.height,(e.clientY-r.top)*frame.height/r.height))];
+  };
+  const proposed = e => {
+    const [x,y] = point(e), [u,v] = start;
+    return {label:classSelect.value,xyxy:[Math.min(x,u),Math.min(y,v),Math.max(x,u),Math.max(y,v)].map(n => Math.round(n*100)/100)};
+  };
+  canvas.addEventListener('pointerdown', e => {
+    if (e.button !== 0 || !e.isPrimary || !classSelect.value) return;
+    e.preventDefault();
+    start = point(e);
+    canvas.setPointerCapture(e.pointerId);
+  });
+  canvas.addEventListener('pointermove', e => {
+    if (!start) return;
+    draft?.remove();
+    draft = plot(canvas,proposed(e),'',frame);
+    draft.classList.add('draft');
+  });
+  const reset = () => { draft?.remove(); start = draft = null; };
+  canvas.addEventListener('pointercancel', reset);
+  canvas.addEventListener('pointerup', e => {
+    if (!start) return;
+    const box = proposed(e);
+    reset();
+    const [x1,y1,x2,y2] = box.xyxy;
+    if (x2-x1 < 3 || y2-y1 < 3) return;
+    reviewRow(frame).boxes.push(box);
+    commit(frame);
+  });
+}
+function editor(frame, canvas, figure) {
+  const container = node('div','editor');
+  const row = reviewRow(frame);
+  const palette = select([['','Класс новой рамки'], ...classes.map(c => [c,c])]);
+  palette.setAttribute('aria-label','Класс новой рамки');
+  const controls = node('div','row');
+  controls.append(palette, node('span','small','Выберите класс и протяните мышью по снимку.'));
+  container.append(controls);
+  drawRectangle(frame,canvas,palette);
+  const list = node('ol');
+  row.boxes.forEach((box, i) => {
+    const item = node('li');
+    const choice = select(classes.map(c => [c,c]));
+    choice.value = box.label;
+    choice.setAttribute('aria-label',`Класс итоговой рамки № ${i+1}`);
+    choice.onchange = () => { box.label = choice.value; delete box.mean_pair; commit(frame); };
+    const clear = node('button','','Удалить');
+    clear.onclick = () => { row.boxes.splice(i,1); commit(frame); };
+    const provenance = box.mean_pair ? ` · среднее A${box.mean_pair.a}/B${box.mean_pair.b}` : '';
+    item.append(choice,' ',clear,node('span','small',provenance));
+    list.append(item);
+  });
+  container.append(list);
+  const details = node('details');
+  details.append(node('summary','','Усреднить подтверждённую пару'));
+  const pairs = frame.pairs.filter(p => p.a_class === p.b_class);
+  if (!pairs.length || !row.boxes.length) {
+    details.append(node('p','small','Нет пары одного класса или итоговой рамки для замены.'));
+  } else {
+    const pair = select(pairs.map((p,i) => [i,`A${p.a} + B${p.b}, ${p.a_class}`]));
+    const target = select(row.boxes.map((b,i) => [i,`заменить C${i+1} ${b.label}`]));
+    const checked = node('input'); checked.type = 'checkbox';
+    const confirmed = node('label'); confirmed.append(checked, ' Один объект и класс подтверждены');
+    const apply = node('button','','Усреднить');
+    apply.onclick = () => {
+      const p = pairs[Number(pair.value)];
+      if (!checked.checked || !row.reason.trim() || row.boxes[Number(target.value)].label !== p.a_class) {
+        el('message').textContent = 'Укажите обоснование, подтвердите один объект и выберите итоговую рамку того же класса.';
+        return;
+      }
+      const a = frame.A[p.a-1], b = frame.B[p.b-1];
+      row.boxes[Number(target.value)] = {label:a.label,xyxy:a.xyxy.map((x,i) => Math.round((x+b.xyxy[i])*500000)/1000000),
+                                       mean_pair:{a:p.a,b:p.b,iou:p.iou,reason:row.reason}};
+      commit(frame);
+    };
+    const form = node('div','row');
+    form.append(pair,target,confirmed,apply); details.append(form);
+  }
+  container.append(details);
+  figure.append(container);
+}
+function render() {
+  const f = cases[active], row = reviewRow(f);
+  el('issue').textContent = `${f.id}. ${f.note}`;
+  el('match').textContent = f.summary;
+  el('status').value = row.outcome;
+  el('reason').value = row.reason;
+  const original = panel(f,'Оригинал',[],'');
+  const link = node('a','small','Открыть JPEG в полном размере'); link.href = f.image; link.target = '_blank'; link.rel = 'noopener';
+  original.figure.append(link);
+  const a = panel(f,`A · ${f.A.length} рамок`,f.A,'A');
+  const b = panel(f,`B · ${f.B.length} рамок`,f.B,'B');
+  const c = panel(f,`Итог · было ${f.C.length}, сейчас ${row.boxes.length}`,row.boxes,'C');
+  editor(f,c.canvas,c.figure);
+  el('frames').replaceChildren(original.figure,a.figure,b.figure,c.figure);
+  save();
+}
+
+function clean(row, f) {
+  if (!row || !['pending','confirm','correct'].includes(row.outcome) || typeof row.reason !== 'string' || !Array.isArray(row.boxes)) {
+    throw new Error(`Неверный формат решения ${f.id}`);
+  }
+  for (const box of row.boxes) {
+    if (!classes.includes(box.label) || !Array.isArray(box.xyxy) || box.xyxy.length !== 4 || !box.xyxy.every(Number.isFinite)) {
+      throw new Error(`Неверные данные рамки ${f.id}`);
+    }
+    const [x1,y1,x2,y2] = box.xyxy;
+    if (!(0<=x1 && x1<x2 && x2<=f.width && 0<=y1 && y1<y2 && y2<=f.height)) throw new Error(`Рамка вне снимка ${f.id}`);
+  }
+  if (row.outcome === 'confirm' && JSON.stringify(row.boxes) !== JSON.stringify(f.C)) {
+    throw new Error(`В ${f.id} изменились рамки. Выберите «Сохранить исправленные рамки».`);
+  }
+  return row;
+}
+cases.forEach((f,i) => el('case').add(new Option(`${i+1}/${cases.length} · ${f.id}`,f.id)));
+el('case').onchange = e => move(e.target.selectedIndex);
+el('previous').onclick = () => move(active-1);
+el('next').onclick = () => move(active+1);
+el('status').onchange = e => { reviewRow(cases[active]).outcome = e.target.value; save(); };
+el('reason').oninput = e => { reviewRow(cases[active]).reason = e.target.value; save(); };
+el('download').onclick = () => {
+  const annotator = el('reviewer').value;
+  if (!annotator) { el('message').textContent = 'Выберите проход A или B.'; return; }
+  try {
+    const decisions = Object.fromEntries(cases.map(f => {
+      const row = clean(reviewRow(f),f);
+      if (row.outcome !== 'pending' && !row.reason.trim()) throw new Error(`Добавьте обоснование для ${f.id}.`);
+      return [f.id, {...row, sha256:f.sha256}];
+    }));
+    const blob = new Blob([JSON.stringify({annotator, baseline:packet.baseline, decisions}, null, 2)+'\n'], {type:'application/json'});
+    const url = URL.createObjectURL(blob);
+    const anchor = node('a'); anchor.href = url; anchor.download = `${annotator}_review_${cases.length}.json`; anchor.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    el('message').textContent = 'Журнал скачан. Проверьте незавершённые карточки перед передачей.';
+  } catch (error) { el('message').textContent = error.message; }
+};
+el('restore').onclick = () => el('file').click();
+el('file').onchange = async e => {
+  try {
+    const data = JSON.parse(await e.target.files[0].text());
+    if (JSON.stringify(data.baseline) !== JSON.stringify(packet.baseline) || !['A','B'].includes(data.annotator)) {
+      throw new Error('В журнале другой исходный набор снимков или версии рамок.');
+    }
+    state = Object.fromEntries(cases.map(f => {
+      const r = data.decisions[f.id];
+      if (r?.sha256 !== f.sha256) throw new Error(`Не совпал SHA-256 снимка ${f.id}`);
+      const {sha256, ...contents} = clean(r,f);
+      return [f.id,contents];
+    }));
+    el('reviewer').value = data.annotator;
+    render();
+    el('message').textContent = 'Журнал загружен.';
+  } catch (error) { el('message').textContent = error.message; }
+  e.target.value = '';
+};
+move(0);
+</script>
+</body>
+</html>
