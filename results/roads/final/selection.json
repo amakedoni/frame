@@ -1,0 +1,40 @@
+{
+  "selected_by_cv": "full",
+  "arms": [
+    "base",
+    "real",
+    "volume_control",
+    "combined",
+    "synthetic",
+    "full"
+  ],
+  "weights_verified": 30,
+  "cv": {
+    "base": 0.05347179539814935,
+    "real": 0.049892787182678124,
+    "volume_control": 0.04799310415196187,
+    "combined": 0.051953655005933914,
+    "synthetic": 0.0483091583228374,
+    "full": 0.05380802791096675
+  },
+  "configuration": {
+    "seed": 42,
+    "architecture": "contrast_resnet_384_v1",
+    "width": 48,
+    "image_size": 384,
+    "grid": 32,
+    "batch": 64,
+    "steps": 512,
+    "optimizer": "AdamW",
+    "lr": 0.003,
+    "weight_decay": 0.001,
+    "pretrained": false,
+    "backend": "torch-directml",
+    "archive_sha256": [
+      "ff0235f8d06726bff8531a44693963c4a25e612e4393d43a5c5c823a24145e14",
+      "7334c432dc497b7678d2724e1c6fe8d4ceb1afc17746fc8e68fd72c06fdea192"
+    ],
+    "trainer_sha256": "2c5ec079c36a21afa25c22dd0d6b1585b22dc3de83b598355484802a23ae966c"
+  },
+  "rule": "max mean validation mAP50–95 on five folds"
+}
