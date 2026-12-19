@@ -40,7 +40,7 @@ def main():
     data=core['prepare_archives'](
         args.inputs/'data/Датасеты_итог_Македонский_Гурцев.zip',
         args.inputs/'data/Полные_исходные_выборки.zip',
-        args.inputs/'training/review/road_reviewed.json',
+        ROOT/'results/roads/annotation/road_reviewed.json',
         args.out/'dataset',args.out/'splits',
     )
     assert data.index['inputs']==product['data']

@@ -1,0 +1,28 @@
+{
+  "id": "REAL-R0026",
+  "crop": [
+    537,
+    667,
+    886,
+    1086
+  ],
+  "before": {
+    "label": "D10",
+    "xyxy": [
+      577.3267,
+      740.102564,
+      851.228856,
+      828.717949
+    ]
+  },
+  "added": {
+    "label": "D00",
+    "xyxy": [
+      652.74,
+      817.92,
+      731.86,
+      1036.8
+    ]
+  },
+  "attribution": "Leonardo Zambrano, EcuPDD, CC BY 4.0, https://doi.org/10.5281/zenodo.20454801"
+}

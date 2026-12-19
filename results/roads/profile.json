@@ -311,14 +311,15 @@
     "text_total": 100,
     "photos": 73,
     "first_boxes": 409,
-    "new_boxes": 316,
-    "pairs": 119,
-    "same_class": 105,
-    "unpaired_first": 290,
-    "unpaired_new": 197,
-    "mean_iou": 0.6773,
-    "identical_class_sets": 37,
-    "discuss": 24
+    "new_boxes": 150,
+    "pairs": 44,
+    "same_class": 37,
+    "unpaired_first": 365,
+    "unpaired_new": 106,
+    "mean_iou": 0.6823006120066001,
+    "discuss": 32,
+    "status_agreement": null,
+    "class_kappa": 0.7582417582417583
   },
   "midpoint_check": {
     "same_class_pairs": 105,
@@ -364,6 +365,48 @@
     "split": "real_addition"
   },
   "adjudication": {
+    "sha256": "e83c45b2f53be7d23c2d0ae99eae6e1ead41bcc4d7d2228e39d0132b01b22b34",
+    "images": 73,
+    "changed": 29,
+    "frames": {
+      "D00": 56,
+      "D10": 53,
+      "D20": 53,
+      "D40": 42
+    },
+    "boxes": {
+      "D00": 123,
+      "D10": 107,
+      "D20": 106,
+      "D40": 66
+    },
+    "empty": [
+      "REAL-R0067",
+      "REAL-R0080"
+    ],
+    "actions": {
+      "mean_A_B": 31,
+      "add_B_after_visual_review": 1
+    },
+    "reviewed_cases": 73,
+    "pending": 39,
+    "reserve": 8
+  },
+  "previous_december_review": {
+    "text_agree": 100,
+    "text_total": 100,
+    "photos": 73,
+    "first_boxes": 409,
+    "new_boxes": 316,
+    "pairs": 119,
+    "same_class": 105,
+    "unpaired_first": 290,
+    "unpaired_new": 197,
+    "mean_iou": 0.6773,
+    "identical_class_sets": 37,
+    "discuss": 24
+  },
+  "previous_adjudication": {
     "sha256": "5927b6ae33dff4176914207c3fd84765db90abb0451f3416c2ad1440cfeb6415",
     "images": 73,
     "changed": 70,
@@ -395,5 +438,14 @@
     },
     "reviewed_cases": 37,
     "reserve": 8
+  },
+  "december_B_label_studio": {
+    "annotations": 73,
+    "predictions": 0,
+    "invalid_boxes": 0,
+    "aligned_images": 73,
+    "wall_timestamp_span_seconds": 3.225311,
+    "per_item_time": 0,
+    "available_lead_time": 0
   }
 }

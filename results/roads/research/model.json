@@ -30,13 +30,13 @@
   "test_ecuador": 120,
   "parameters": 304340,
   "features": 16,
-  "selection_locked": "2026-12-19T13:52:08.250856+03:00",
+  "selection_locked": "2026-12-19T23:24:42.383908+03:00",
   "reporting_score_threshold": 0.3283283283283283,
-  "cv_updates_seconds": 2576.3956208999443,
-  "cv_validation_seconds": 143.95501410000725,
-  "cv_wall_seconds": 2722.767510999969,
-  "cv_prep_seconds": 169.82699260003574,
-  "cv_peak_rss_mib": 4505.0,
+  "cv_updates_seconds": 2594.6979128999665,
+  "cv_validation_seconds": 145.61611670006823,
+  "cv_wall_seconds": 2742.6633982999774,
+  "cv_prep_seconds": 169.0113303000835,
+  "cv_peak_rss_mib": 4470.27734375,
   "cv_peak_vram_mib": 10876.3125,
   "final": {
     "wall_s": 97.05667119999998,
@@ -56,7 +56,7 @@
       "ff0235f8d06726bff8531a44693963c4a25e612e4393d43a5c5c823a24145e14",
       "7334c432dc497b7678d2724e1c6fe8d4ceb1afc17746fc8e68fd72c06fdea192"
     ],
-    "review": "5927b6ae33dff4176914207c3fd84765db90abb0451f3416c2ad1440cfeb6415"
+    "review": "e83c45b2f53be7d23c2d0ae99eae6e1ead41bcc4d7d2228e39d0132b01b22b34"
   },
   "checkpoint": {
     "filename": "full_test.pt",
@@ -67,5 +67,13 @@
   "accuracy_verification": {
     "count": 36,
     "maximum_error": 1.6653345369377348e-16
+  },
+  "annotation_revision": {
+    "affected_cv": 10,
+    "reused_cv": 20,
+    "final_origin": "reused_identical",
+    "final_source_selection": "2026-12-19T13:52:08.250856+03:00",
+    "changed_real_images": 29,
+    "new_work_wall_seconds": 1021.7549644000101
   }
 }
