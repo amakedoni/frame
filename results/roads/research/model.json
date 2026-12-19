@@ -1,0 +1,71 @@
+{
+  "architecture": "contrast_resnet",
+  "settings": {
+    "label": "r13",
+    "size": 384,
+    "grid": 64,
+    "width": 48,
+    "steps": 1024,
+    "batch": 64,
+    "lr": 0.003,
+    "kernels": "fixed",
+    "anchors": "scaled",
+    "rare": "equal",
+    "augmentation": "standard",
+    "variant": "pyramid",
+    "objective": "smooth",
+    "decay": 0.001,
+    "seed": 42,
+    "sample_limit": 0,
+    "warmup": 28,
+    "region": "cells",
+    "weighting": "uniform",
+    "detail": false
+  },
+  "winner": "full",
+  "number": 6,
+  "cv_runs": 30,
+  "train_images": 3853,
+  "test_usa": 950,
+  "test_ecuador": 120,
+  "parameters": 304340,
+  "features": 16,
+  "selection_locked": "2026-12-19T13:52:08.250856+03:00",
+  "reporting_score_threshold": 0.3283283283283283,
+  "cv_updates_seconds": 2576.3956208999443,
+  "cv_validation_seconds": 143.95501410000725,
+  "cv_wall_seconds": 2722.767510999969,
+  "cv_prep_seconds": 169.82699260003574,
+  "cv_peak_rss_mib": 4505.0,
+  "cv_peak_vram_mib": 10876.3125,
+  "final": {
+    "wall_s": 97.05667119999998,
+    "train_s": 87.46560909999243,
+    "heldout_s": 9.543335300011677,
+    "prep_s": 5.161942799997632,
+    "peaks": {
+      "rss_mib": 3161.7734375,
+      "vram_mib": 5985.5234375,
+      "vram_samples": 96,
+      "vram_method": "WDDM GPU Process Memory Dedicated Usage, PID, sampled"
+    }
+  },
+  "backend": "torch-directml / torch 2.4.1+cpu",
+  "data": {
+    "archives": [
+      "ff0235f8d06726bff8531a44693963c4a25e612e4393d43a5c5c823a24145e14",
+      "7334c432dc497b7678d2724e1c6fe8d4ceb1afc17746fc8e68fd72c06fdea192"
+    ],
+    "review": "5927b6ae33dff4176914207c3fd84765db90abb0451f3416c2ad1440cfeb6415"
+  },
+  "checkpoint": {
+    "filename": "full_test.pt",
+    "sha256": "2ffc4878d5c1f6496799d391b23f40ac8b957af221a277202241e79b5d241438",
+    "parameter_sha256": "065c932c04c624bd3648c565b78c35e6c3a66f8e18fb07b6211a31416c58193d",
+    "init_sha256": "d7f3deef08a51410d1adee16c6bcd30df4fe939051744f2cbf6197ca084186f6"
+  },
+  "accuracy_verification": {
+    "count": 36,
+    "maximum_error": 1.6653345369377348e-16
+  }
+}

@@ -1,12 +1,6 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Протоколы общения с ЛЛМ</title><style>
-body{margin:0;color:#17283a;background:#f4f6f9;font:17px/1.6 system-ui,sans-serif}main{max-width:780px;padding:2rem 1.2rem 4rem;margin:auto}
-nav{background:#fff;padding:.8rem 1.2rem;border-bottom:1px solid #d5dfe6}a{color:#075985;text-underline-offset:.2em}
-h1{line-height:1.15}h2{font-size:1.28rem;margin-top:2rem;border-top:1px solid #d5dfe6;padding-top:.7rem}
-blockquote{margin:.5rem 0;border-left:3px solid #779abb;padding:.5rem .85rem;background:#fff;overflow-wrap:anywhere}blockquote p{margin:0}
-</style></head><body><nav><a href="../СТАРТ.html">Порядок защиты</a> · <a href="llm/llm_batches.jsonl">Исходный журнал Qwen</a></nav><main>
-<h1>Протоколы общения с ЛЛМ</h1>
-<p>Для каждой из 15 подзадач приведены сохранённые фрагменты запроса и ответа. Часть записей относится к проверке и обсуждению результатов, это указано у записи. Полные первоначальные диалоги Codex сохранились фрагментарно. Журнал Qwen содержит 301 исходную пару сообщений и ответов с настройками и итогами отбора.</p>
+<!doctype html><html lang="ru"><meta charset="utf-8"><title>Протоколы общения с ЛЛМ</title>
+<meta name="viewport" content="width=device-width, initial-scale=1"><style>body{font:17px/1.6 system-ui;max-width:900px;margin:2em auto;padding:0 1.4em}blockquote{border-left:3px solid #3475a9;padding-left:1em;margin-left:0}</style><main><h1>Протоколы общения с ЛЛМ</h1>
+<p>Для 15 исходных подзадач и нового дорожного исследования приведены сохранённые фрагменты запросов и ответов. Часть записей относится к проверке и обсуждению результатов, это указано у записи. Полные первоначальные диалоги Codex сохранились фрагментарно. Журнал Qwen содержит 301 исходную пару сообщений и ответов с настройками и итогами отбора.</p>
 <p><a href="llm/llm_batches.jsonl">Исходный журнал Qwen</a> · <a href="protocol.md">Методика</a> · <a href="report.pdf">Отчёт, приложение Д</a></p>
 <h2>Д.1 Выбор исходных наборов</h2>
 <p>Codex. Выдержки из сохранённого экспорта проекта. 21.10.2026, обсуждение выбора наборов.</p>
@@ -187,4 +181,85 @@ blockquote{margin:.5rem 0;border-left:3px solid #779abb;padding:.5rem .85rem;bac
 </blockquote>
 <p>Число приложений относится к исторической редакции. Актуальная структура в содержании отчёта.</p>
 <p><a href="../%D0%A1%D0%A2%D0%90%D0%A0%D0%A2.html">Связанный результат</a></p>
-</main></body></html>
+<h2>Д.16 Диагностика дорожного детектора</h2>
+<p>Codex, переписка 19.12.2026. Сохранены публичные сообщения текущего исследования.</p>
+<p><strong>Запрос</strong></p>
+<blockquote>
+<p>Сначала воспроизведи исходный результат.</p>
+</blockquote>
+<p><strong>Ответ</strong></p>
+<blockquote>
+<p>Исходный детектор обучился с нуля на первом фолде и воспроизвёл прежние метрики до сохранённой точности: mAP50–95 — 5,148%, AP50 для D40 — 2,826%.</p>
+</blockquote>
+<p><a href="road_research.md">Журнал конфигураций</a></p>
+<h2>Д.17 Проверка сетки и координат</h2>
+<p><strong>Запрос</strong></p>
+<blockquote>
+<p>Проверь, насколько такое уменьшение приводит к потере информации о мелких повреждениях.</p>
+</blockquote>
+<p><strong>Ответ</strong></p>
+<blockquote>
+<p>Среди 80 базовых рамок D40 у 28 меньшая сторона занимала меньше одной ячейки сетки 32×32. На сетке 64×64 таких рамок уже нет.</p>
+</blockquote>
+<p><a href="../results/roads/research/data_audit.json">Аудит масштабирования</a></p>
+<h2>Д.18 Сравнение готовой архитектуры</h2>
+<p><strong>Запрос</strong></p>
+<blockquote>
+<p>В первую очередь проверь YOLO26n-P2.</p>
+</blockquote>
+<p><strong>Ответ</strong></p>
+<blockquote>
+<p>Сейчас отдельно замеряю скорость YOLO26n-P2 из официального YAML.</p>
+</blockquote>
+<p>Это сообщение о запуске проверки. Измерения приведены в журнале. <a href="road_research.md">Журнал конфигураций</a></p>
+<h2>Д.19 Исправление отражения</h2>
+<p><strong>Запрос</strong></p>
+<blockquote>
+<p>Если обнаружена ошибка, исправь её и повторно проверь исходный вариант. Отдельно зафиксируй влияние исправления.</p>
+</blockquote>
+<p><strong>Ответ</strong></p>
+<blockquote>
+<p>В дополнительной серии обнаружил ошибку, внесённую при добавлении каналов яркости: в обычной конфигурации изображение отражалось без соответствующего отражения карты рамок.</p>
+</blockquote>
+<p><a href="../results/roads/research/integrity_correction.json">Запись об исправлении</a> · <a href="../results/roads/research/reflection_recheck.json">Контрольное обучение</a></p>
+<h2>Д.20 Проверка финальных настроек на другом фолде</h2>
+<p><strong>Запрос</strong></p>
+<blockquote>
+<p>Два или три лучших варианта обязательно проверь на втором фолде.</p>
+</blockquote>
+<p><strong>Ответ</strong></p>
+<blockquote>
+<p>На втором фолде сеть с шестью остаточными блоками получила 7,93% mAP50–95, двухмасштабная — 7,79%, контрольная с сеткой 64×64 — 7,12%.</p>
+</blockquote>
+<p><a href="../results/roads/research/finalist_comparison.json">Сравнение финалистов на всех базовых фолдах</a></p>
+<h2>Д.21 Выбор настроек и оценка бюджета</h2>
+<p><strong>Запрос</strong></p>
+<blockquote>
+<p>Не умножай время маленького фолда на 30 без учёта различий в объёмах.</p>
+</blockquote>
+<p><strong>Ответ</strong></p>
+<blockquote>
+<p>Для основной серии выбрана двухмасштабная CNN. На пяти базовых фолдах она дала 8,064% mAP50–95 против 8,043% у сети с шестью остаточными блоками и 5,347% у прежней конфигурации.</p>
+</blockquote>
+<p><a href="../results/roads/research/time_budget.json">Расчёт бюджета по наиболее крупному составу</a></p>
+<h2>Д.22 Фиксация состава перед отложенными тестами</h2>
+<p><strong>Запрос</strong></p>
+<blockquote>
+<p>После окончательного выбора модели и состава данных проведи оценку на сохранённых тестовых выборках.</p>
+</blockquote>
+<p><strong>Ответ</strong></p>
+<blockquote>
+<p>Завершены все 30 валидационных запусков. Победил <code>full</code> — все 3 853 исходных обучающих снимка. Средняя mAP50–95 составила 9,272% против 5,381% у прежней модели на тех же фолдах.</p>
+</blockquote>
+<p><a href="../results/roads/research/selection.json">Зафиксированный выбор</a> · <a href="../results/roads/research/metric_replay.csv">Независимая сверка оценок</a></p>
+<h2>Д.23 Независимая сверка метрик</h2>
+<p><strong>Запрос</strong></p>
+<blockquote>
+<p>Независимо проверь расчёт AP и mAP на сохранённых предсказаниях.</p>
+</blockquote>
+<p><strong>Ответ</strong></p>
+<blockquote>
+<p>Независимый пересчёт подтвердил все 30 валидационных и шесть тестовых оценок.</p>
+</blockquote>
+<p><a href="../results/roads/research/metric_replay.csv">Результаты сверки</a></p>
+</main></html>

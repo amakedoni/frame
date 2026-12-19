@@ -1,0 +1,264 @@
+{
+  "calculated_at": "2026-12-19T13:12:06.097251+03:00",
+  "start": "2026-12-19T11:15:49+03:00",
+  "deadline": "2026-12-19T19:15:49+03:00",
+  "remaining_minutes": 363.7150458166667,
+  "minimum_material_minutes": 60,
+  "measured_base_images": 2400,
+  "measured_largest_images": 5563,
+  "actual_base_training_seconds": 85.95159010001225,
+  "actual_largest_training_seconds": 89.27596729999641,
+  "actual_base_validation_seconds": 4.831578900004388,
+  "actual_largest_validation_seconds": 4.966969399989466,
+  "actual_largest_peak_rss_mib": 4383.63671875,
+  "actual_largest_peak_vram_mib": 5985.53125,
+  "largest_cache_seconds": 14.848454499995569,
+  "base_prepare_seconds": 3.8901938000053633,
+  "largest_prepare_seconds": 9.905356699993717,
+  "expected_remaining_minutes": 43.237286730412265,
+  "feature_construction_extra_minutes": 3,
+  "reserved_after_estimated_series_minutes": 317.4777590862544,
+  "estimated_final_seconds": 146.7195604749977,
+  "runs": [
+    {
+      "arm": "base",
+      "fold": 1,
+      "images": 2400,
+      "steps": 1024,
+      "needs_training": false,
+      "estimated_seconds": 3.8901938000053633
+    },
+    {
+      "arm": "real",
+      "fold": 1,
+      "images": 2473,
+      "steps": 1024,
+      "needs_training": true,
+      "estimated_seconds": 98.36688448021931
+    },
+    {
+      "arm": "volume_control",
+      "fold": 1,
+      "images": 2473,
+      "steps": 1024,
+      "needs_training": true,
+      "estimated_seconds": 98.36688448021931
+    },
+    {
+      "arm": "combined",
+      "fold": 1,
+      "images": 5509,
+      "steps": 1024,
+      "needs_training": true,
+      "estimated_seconds": 104.14052803518759
+    },
+    {
+      "arm": "synthetic",
+      "fold": 1,
+      "images": 5436,
+      "steps": 1024,
+      "needs_training": true,
+      "estimated_seconds": 104.0017019549792
+    },
+    {
+      "arm": "full",
+      "fold": 1,
+      "images": 3054,
+      "steps": 1024,
+      "needs_training": true,
+      "estimated_seconds": 99.47178794050804
+    },
+    {
+      "arm": "base",
+      "fold": 2,
+      "images": 2400,
+      "steps": 1024,
+      "needs_training": false,
+      "estimated_seconds": 3.8901938000053633
+    },
+    {
+      "arm": "real",
+      "fold": 2,
+      "images": 2473,
+      "steps": 1024,
+      "needs_training": true,
+      "estimated_seconds": 98.36688448021931
+    },
+    {
+      "arm": "volume_control",
+      "fold": 2,
+      "images": 2473,
+      "steps": 1024,
+      "needs_training": true,
+      "estimated_seconds": 98.36688448021931
+    },
+    {
+      "arm": "combined",
+      "fold": 2,
+      "images": 5563,
+      "steps": 1024,
+      "needs_training": false,
+      "estimated_seconds": 9.905356699993717
+    },
+    {
+      "arm": "synthetic",
+      "fold": 2,
+      "images": 5490,
+      "steps": 1024,
+      "needs_training": true,
+      "estimated_seconds": 104.10439521979089
+    },
+    {
+      "arm": "full",
+      "fold": 2,
+      "images": 3098,
+      "steps": 1024,
+      "needs_training": true,
+      "estimated_seconds": 99.55546393405831
+    },
+    {
+      "arm": "base",
+      "fold": 3,
+      "images": 2400,
+      "steps": 1024,
+      "needs_training": false,
+      "estimated_seconds": 3.8901938000053633
+    },
+    {
+      "arm": "real",
+      "fold": 3,
+      "images": 2473,
+      "steps": 1024,
+      "needs_training": true,
+      "estimated_seconds": 98.36688448021931
+    },
+    {
+      "arm": "volume_control",
+      "fold": 3,
+      "images": 2473,
+      "steps": 1024,
+      "needs_training": true,
+      "estimated_seconds": 98.36688448021931
+    },
+    {
+      "arm": "combined",
+      "fold": 3,
+      "images": 5531,
+      "steps": 1024,
+      "needs_training": true,
+      "estimated_seconds": 104.18236603196272
+    },
+    {
+      "arm": "synthetic",
+      "fold": 3,
+      "images": 5458,
+      "steps": 1024,
+      "needs_training": true,
+      "estimated_seconds": 104.04353995175433
+    },
+    {
+      "arm": "full",
+      "fold": 3,
+      "images": 3054,
+      "steps": 1024,
+      "needs_training": true,
+      "estimated_seconds": 99.47178794050804
+    },
+    {
+      "arm": "base",
+      "fold": 4,
+      "images": 2400,
+      "steps": 1024,
+      "needs_training": false,
+      "estimated_seconds": 3.8901938000053633
+    },
+    {
+      "arm": "real",
+      "fold": 4,
+      "images": 2473,
+      "steps": 1024,
+      "needs_training": true,
+      "estimated_seconds": 98.36688448021931
+    },
+    {
+      "arm": "volume_control",
+      "fold": 4,
+      "images": 2473,
+      "steps": 1024,
+      "needs_training": true,
+      "estimated_seconds": 98.36688448021931
+    },
+    {
+      "arm": "combined",
+      "fold": 4,
+      "images": 5517,
+      "steps": 1024,
+      "needs_training": true,
+      "estimated_seconds": 104.15574185219673
+    },
+    {
+      "arm": "synthetic",
+      "fold": 4,
+      "images": 5444,
+      "steps": 1024,
+      "needs_training": true,
+      "estimated_seconds": 104.01691577198834
+    },
+    {
+      "arm": "full",
+      "fold": 4,
+      "images": 3103,
+      "steps": 1024,
+      "needs_training": true,
+      "estimated_seconds": 99.56497256968902
+    },
+    {
+      "arm": "base",
+      "fold": 5,
+      "images": 2400,
+      "steps": 1024,
+      "needs_training": false,
+      "estimated_seconds": 3.8901938000053633
+    },
+    {
+      "arm": "real",
+      "fold": 5,
+      "images": 2473,
+      "steps": 1024,
+      "needs_training": true,
+      "estimated_seconds": 98.36688448021931
+    },
+    {
+      "arm": "volume_control",
+      "fold": 5,
+      "images": 2473,
+      "steps": 1024,
+      "needs_training": true,
+      "estimated_seconds": 98.36688448021931
+    },
+    {
+      "arm": "combined",
+      "fold": 5,
+      "images": 5529,
+      "steps": 1024,
+      "needs_training": true,
+      "estimated_seconds": 104.17856257771044
+    },
+    {
+      "arm": "synthetic",
+      "fold": 5,
+      "images": 5456,
+      "steps": 1024,
+      "needs_training": true,
+      "estimated_seconds": 104.03973649750205
+    },
+    {
+      "arm": "full",
+      "fold": 5,
+      "images": 3103,
+      "steps": 1024,
+      "needs_training": true,
+      "estimated_seconds": 99.56497256968902
+    }
+  ]
+}

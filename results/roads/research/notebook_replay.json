@@ -1,0 +1,21 @@
+{
+  "configuration": "r13",
+  "fold": 1,
+  "training": 2400,
+  "validation": 600,
+  "production_parameter_sha256": "c73e6955d0dc93ac84db49908ff3f4b7ad4ed4e1e207bda354c5ab2ab8176b57",
+  "notebook_parameter_sha256": "c73e6955d0dc93ac84db49908ff3f4b7ad4ed4e1e207bda354c5ab2ab8176b57",
+  "split_sha256": "fd95bdfbc47fa0b6bd5818c86708549deaf6ec00d0bfd328722a3b01725db833",
+  "scores": {
+    "map50": 0.21152168537216076,
+    "map50_95": 0.07657980063221001
+  },
+  "wall_seconds": 94.37723749999714,
+  "archives": {
+    "archives": [
+      "ff0235f8d06726bff8531a44693963c4a25e612e4393d43a5c5c823a24145e14",
+      "7334c432dc497b7678d2724e1c6fe8d4ceb1afc17746fc8e68fd72c06fdea192"
+    ],
+    "review": "5927b6ae33dff4176914207c3fd84765db90abb0451f3416c2ad1440cfeb6415"
+  }
+}

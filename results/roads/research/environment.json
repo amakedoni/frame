@@ -1,0 +1,14 @@
+{
+  "research_started_local": "2026-12-19T11:15:49+03:00",
+  "hard_deadline_local": "2026-12-19T19:15:49+03:00",
+  "previous_verified_commit": "0e8196cfea7c2d7ce0023a1269d7525052f32150",
+  "research_branch": "codex/frame-road-research",
+  "gpu": "AMD Radeon RX 6800 XT",
+  "rocm_reported_device_total_mib": 16368.0,
+  "driver_version": "32.0.21045.5002",
+  "directml_torch": "2.4.1+cpu",
+  "directml_device": "privateuseone:0",
+  "directml_compute_engine_samples_percent": [96.57, 95.58],
+  "selection_rule": "same five grouped validation folds; max mean mAP50-95",
+  "test_policy": "final weights of the selected composition, two fixed holdouts, no tuning"
+}
