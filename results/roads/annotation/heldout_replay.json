@@ -1,0 +1,99 @@
+{
+  "weight_sha256": "2ffc4878d5c1f6496799d391b23f40ac8b957af221a277202241e79b5d241438",
+  "scores": [
+    {
+      "country": "USA",
+      "mode": "clean",
+      "images": 950,
+      "absolute_error": {
+        "map50": 0.0,
+        "map50_95": 0.0,
+        "precision": 0.0,
+        "recall": 0.0
+      },
+      "map50": 0.26423213924928646,
+      "map50_95": 0.10109759451783407,
+      "precision": 0.32595120153413837,
+      "recall": 0.3325718443264315
+    },
+    {
+      "country": "USA",
+      "mode": "dark",
+      "images": 950,
+      "absolute_error": {
+        "map50": 0.0,
+        "map50_95": 0.0,
+        "precision": 0.0,
+        "recall": 0.0
+      },
+      "map50": 0.2549062444828594,
+      "map50_95": 0.09256827923048291,
+      "precision": 0.4147117979237057,
+      "recall": 0.27928167681270755
+    },
+    {
+      "country": "USA",
+      "mode": "blur",
+      "images": 950,
+      "absolute_error": {
+        "map50": 0.0,
+        "map50_95": 0.0,
+        "precision": 0.0,
+        "recall": 0.0
+      },
+      "map50": 0.015085219072377346,
+      "map50_95": 0.004151646843866876,
+      "precision": 0.125,
+      "recall": 0.0003770739064856712
+    },
+    {
+      "country": "Ecuador",
+      "mode": "clean",
+      "images": 120,
+      "absolute_error": {
+        "map50": 0.0,
+        "map50_95": 0.0,
+        "precision": 0.0,
+        "recall": 0.0
+      },
+      "map50": 0.009239858621378442,
+      "map50_95": 0.002436039809546452,
+      "precision": 0.0694524357499041,
+      "recall": 0.014519525906649318
+    },
+    {
+      "country": "Ecuador",
+      "mode": "dark",
+      "images": 120,
+      "absolute_error": {
+        "map50": 0.0,
+        "map50_95": 0.0,
+        "precision": 0.0,
+        "recall": 0.0
+      },
+      "map50": 0.009455144637713119,
+      "map50_95": 0.0028375655207958177,
+      "precision": 0.037810544718439455,
+      "recall": 0.023540561505354822
+    },
+    {
+      "country": "Ecuador",
+      "mode": "blur",
+      "images": 120,
+      "absolute_error": {
+        "map50": 0.0,
+        "map50_95": 0.0,
+        "precision": 0.0,
+        "recall": 0.0
+      },
+      "map50": 0.00083346474336397,
+      "map50_95": 0.00019240548374705986,
+      "precision": 0.0,
+      "recall": 0.0
+    }
+  ],
+  "seconds": 30.2188227000006,
+  "reviewed_labels_sha256": "191ed26f34a374bde1809d1f518b5d0a7b8109c46c8937b5ae9fe1fdb96211eb",
+  "selection_locked_at": "2026-12-20T03:19:28.644705+03:00",
+  "evaluated_at": "2026-12-20T03:19:59.080675+03:00"
+}

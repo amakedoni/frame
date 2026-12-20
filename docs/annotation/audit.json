@@ -1,0 +1,604 @@
+{
+  "evidence": {
+    "participant_statement": "Участники подтвердили, что приняли бы те же решения в ассистированных проходах пилота.",
+    "status_note": "В исторических предзаполнениях SciBox review — поле импортированной подсказки."
+  },
+  "cohorts": {
+    "text_pilot": {
+      "items": 60,
+      "scibox_material": {
+        "matching_content": 55,
+        "changed_view_ids": [
+          "TXT-M047",
+          "TXT-M075",
+          "TXT-M089",
+          "TXT-M132",
+          "TXT-M159"
+        ]
+      },
+      "A": {
+        "owner": "Александр Македонский",
+        "annotation_mode": "assistant_proposals_confirmed_by_participants_per_user",
+        "source": "A_text_assistant.json",
+        "source_sha256": "3ba81c15a318702ca89104a2ad7e160db4f3663669e60ba395f0224185ca1eb9",
+        "answers": 60,
+        "storage": "predictions",
+        "classes": {
+          "ham": 50,
+          "spam": 5
+        },
+        "statuses": {
+          "accept": 55,
+          "discuss": 5
+        },
+        "frames_with_reason": 5,
+        "measured_active": 0,
+        "lead_times": 0,
+        "invalid_coordinates": 0
+      },
+      "B": {
+        "owner": "Владимир Гурцев",
+        "annotation_mode": "assistant_proposals_confirmed_by_participants_per_user",
+        "source": "B_text_assistant.json",
+        "source_sha256": "2081c40d3e2225e3d0f4c698ec078157076529338884eec86d6a6b39245d9e78",
+        "answers": 60,
+        "storage": "predictions",
+        "classes": {
+          "ham": 54,
+          "spam": 6
+        },
+        "statuses": {
+          "accept": 48,
+          "discuss": 12
+        },
+        "frames_with_reason": 60,
+        "measured_active": 0,
+        "lead_times": 0,
+        "invalid_coordinates": 0
+      }
+    },
+    "road_pilot": {
+      "items": 60,
+      "scibox_material": {
+        "matching_content": 60,
+        "changed_view_ids": []
+      },
+      "A": {
+        "owner": "Александр Македонский",
+        "annotation_mode": "assistant_proposals_confirmed_by_participants_per_user",
+        "source": "A_road_assistant.json",
+        "source_sha256": "8265544571a4f1e0ef686e60635062681c2f902bc5280295acb756d84d083f9b",
+        "answers": 60,
+        "storage": "predictions",
+        "classes": {
+          "D10": 27,
+          "D20": 39,
+          "D00": 64,
+          "D40": 27
+        },
+        "statuses": {
+          "accept": 51,
+          "discuss": 9
+        },
+        "frames_with_reason": 9,
+        "measured_active": 0,
+        "lead_times": 0,
+        "invalid_coordinates": 0
+      },
+      "B": {
+        "owner": "Владимир Гурцев",
+        "annotation_mode": "assistant_proposals_confirmed_by_participants_per_user",
+        "source": "B_road_assistant.json",
+        "source_sha256": "71bd8299641f3dd70a1f04aa2907167e4c4a67f7bf90ab59e0f7257bf985f950",
+        "answers": 60,
+        "storage": "predictions",
+        "classes": {
+          "D10": 3,
+          "D20": 31,
+          "D00": 23,
+          "D40": 22
+        },
+        "statuses": {
+          "discuss": 55,
+          "accept": 5
+        },
+        "frames_with_reason": 60,
+        "measured_active": 0,
+        "lead_times": 0,
+        "invalid_coordinates": 0
+      }
+    },
+    "text_real": {
+      "items": 100,
+      "scibox": {
+        "imported_predictions": 100,
+        "classes": {
+          "ham": 50,
+          "spam": 50
+        },
+        "statuses": {
+          "accept": 100
+        },
+        "frames_with_reason": 0,
+        "measured_active": 0,
+        "lead_times": 0,
+        "invalid_coordinates": 0
+      },
+      "A": {
+        "provenance": "Разметка исходной обучающей выборки, проверка по codebook"
+      },
+      "B_previous": {
+        "provenance": "assistant_preannotation",
+        "by": "В. А. Гурцев",
+        "classes": {
+          "ham": 50,
+          "spam": 50
+        },
+        "statuses": {
+          "accept": 100
+        },
+        "measured_active": 0
+      },
+      "same_training_material": 99,
+      "masked_assignment_id": "REAL-T0093"
+    },
+    "road_real": {
+      "items": 73,
+      "A": {
+        "images": 73,
+        "boxes": 190,
+        "classes": {
+          "D00": 22,
+          "D10": 22,
+          "D20": 81,
+          "D40": 65
+        },
+        "frames_by_class": {
+          "D00": 16,
+          "D10": 18,
+          "D20": 65,
+          "D40": 46
+        },
+        "empty": [],
+        "statuses": {
+          "discuss": 51,
+          "accept": 22
+        }
+      },
+      "B": {
+        "images": 73,
+        "boxes": 197,
+        "classes": {
+          "D00": 37,
+          "D10": 21,
+          "D20": 84,
+          "D40": 55
+        },
+        "frames_by_class": {
+          "D00": 27,
+          "D10": 18,
+          "D20": 68,
+          "D40": 41
+        },
+        "empty": [],
+        "statuses": {
+          "discuss": 54,
+          "accept": 19
+        }
+      },
+      "timing": {
+        "A": {
+          "active_measurements": 0,
+          "native_lead_time": [
+            9.675,
+            7.924
+          ],
+          "estimates": 73,
+          "created_at_span_seconds": 8.708922
+        },
+        "B": {
+          "active_measurements": 0,
+          "native_lead_time": [],
+          "estimates": 0,
+          "created_at_span_seconds": 3.455796
+        }
+      },
+      "previous_review": {
+        "items": 73,
+        "scibox": {
+          "imported_predictions": 73,
+          "classes": {
+            "D20": 107,
+            "D40": 79,
+            "D00": 119,
+            "D10": 104
+          },
+          "statuses": {
+            "accept": 73
+          },
+          "frames_with_reason": 0,
+          "measured_active": 0,
+          "lead_times": 0,
+          "invalid_coordinates": 0
+        },
+        "A": {
+          "boxes": 409,
+          "classes": {
+            "D00": 119,
+            "D10": 104,
+            "D20": 107,
+            "D40": 79
+          },
+          "frames_by_class": {
+            "D00": 55,
+            "D10": 54,
+            "D20": 54,
+            "D40": 51
+          },
+          "statuses": {}
+        },
+        "B_previous": {
+          "provenance": "assistant_preannotation",
+          "boxes": 316,
+          "statuses": {
+            "accept": 49,
+            "discuss": 24
+          },
+          "measured_active": 0
+        },
+        "B_export": {
+          "provenance": "Получен от Владимира",
+          "annotations": 73,
+          "source_sha256": "1f95b4c9844602b3d67d8e8f76d614d466f6a5a39ae886f24ceb2f1d15387853",
+          "classes": {
+            "D40": 40,
+            "D20": 62,
+            "D10": 23,
+            "D00": 25
+          },
+          "statuses": {
+            "discuss": 32,
+            "accept": 41
+          },
+          "frames_with_reason": 32,
+          "measured_active": 0,
+          "lead_times": 0,
+          "invalid_coordinates": 0
+        }
+      },
+      "preliminary_review": {
+        "images": 73,
+        "boxes": 238,
+        "classes": {
+          "D00": 50,
+          "D10": 35,
+          "D20": 89,
+          "D40": 64
+        },
+        "frames_by_class": {
+          "D00": 31,
+          "D10": 28,
+          "D20": 66,
+          "D40": 45
+        },
+        "empty": [],
+        "statuses": {}
+      },
+      "evidence": "../../results/roads/annotation/metrics.json",
+      "first_expert": {
+        "images": 73,
+        "boxes": 201,
+        "classes": {
+          "D00": 36,
+          "D10": 26,
+          "D20": 83,
+          "D40": 56
+        },
+        "frames_by_class": {
+          "D00": 24,
+          "D10": 21,
+          "D20": 66,
+          "D40": 40
+        },
+        "empty": [],
+        "statuses": {}
+      },
+      "independent_audit": "../../results/roads/annotation/independent_audit.json"
+    }
+  },
+  "historical_studio": {
+    "text": {
+      "tasks": 160,
+      "predictions": 220,
+      "annotations": 0,
+      "configuration_fields": [
+        "review",
+        "reason",
+        "time_seconds"
+      ]
+    },
+    "roads": {
+      "tasks": 133,
+      "predictions": 193,
+      "annotations": 0,
+      "configuration_fields": [
+        "review",
+        "reason",
+        "time_seconds"
+      ]
+    }
+  },
+  "reserve": {
+    "reference": {
+      "base_frames": 3000,
+      "base_presence": {
+        "D00": 2444,
+        "D10": 1503,
+        "D20": 442,
+        "D40": 73
+      },
+      "accepted_frames": 73,
+      "accepted_presence": {
+        "D10": 53,
+        "D40": 42,
+        "D20": 53,
+        "D00": 56
+      },
+      "preliminary_presence": {
+        "D00": 31,
+        "D10": 28,
+        "D20": 66,
+        "D40": 45
+      },
+      "r13_base_presence": {
+        "D00": 2443,
+        "D10": 1463,
+        "D20": 450,
+        "D40": 74
+      },
+      "expected_for_r13_base": {
+        "D00": 59.446333333333335,
+        "D10": 35.599666666666664,
+        "D20": 10.95,
+        "D40": 1.8006666666666666
+      }
+    },
+    "checked_comparison_images": 8877,
+    "distance_threshold": 6,
+    "candidates": [
+      {
+        "id": "D40-01",
+        "source": "EPDD/train/images/802ce9ee-WhatsApp_Image_2026-05-18_at_8.14.01_PM_3.jpeg",
+        "group": "date:2026-05-18:20:00",
+        "sha256": "0f3a8559ff48ce6cc8ba6ae7be5137fddcb999e033e34e292deac6a9947b506b",
+        "width": 1200,
+        "height": 1600,
+        "closest_reserve": {
+          "id": "D40-05",
+          "distance": 23
+        },
+        "same_real_group": 0,
+        "same_ecuador_test_group": 0,
+        "manual_screen_note": "Виден светлый участок с выкрашиванием, нижняя граница уходит за кадр. Подтвердить глубину и класс.",
+        "exact": [],
+        "near": [],
+        "blind_id": "RES-R0001"
+      },
+      {
+        "id": "D40-02",
+        "source": "EPDD/train/images/79f26af7-WhatsApp_Image_2026-05-17_at_9.14.26_AM.jpeg",
+        "group": "date:2026-05-17:09:00",
+        "sha256": "9c17eb0fec14d8edc083a3d47b86a6e1db3b8bab9c387dd7978527b14d080372",
+        "width": 1600,
+        "height": 1200,
+        "closest_reserve": {
+          "id": "D40-04",
+          "distance": 27
+        },
+        "same_real_group": 0,
+        "same_ecuador_test_group": 0,
+        "manual_screen_note": "У края проезжей части несколько слившихся разрушений и лужа. Проверить, сколько отдельных объектов видно.",
+        "exact": [],
+        "near": [],
+        "blind_id": "RES-R0002"
+      },
+      {
+        "id": "D40-03",
+        "source": "EPDD/train/images/3a240f9d-00001678-PHOTO-2025-07-06-10-38-25.jpg",
+        "group": "date:2025-07-06",
+        "sha256": "2bccd15d1631d92a36011ff76761745206c131b39e91ba4487c78b9c664c9590",
+        "width": 960,
+        "height": 1280,
+        "closest_reserve": {
+          "id": "D40-08",
+          "distance": 22
+        },
+        "same_real_group": 0,
+        "same_ecuador_test_group": 0,
+        "manual_screen_note": "Крупный обвал края покрытия и трещины вокруг. Проверить, применим ли прямоугольник D40 к локальной потере материала.",
+        "exact": [],
+        "near": [],
+        "blind_id": "RES-R0003"
+      },
+      {
+        "id": "D40-04",
+        "source": "EPDD/train/images/6632df0c-WhatsApp_Image_2026-05-17_at_9.14.22_AM.jpeg",
+        "group": "date:2026-05-17:09:00",
+        "sha256": "26e080f47f3d74d02a7be3ea4e6c8253f30003223a362459027f505bc3b2d9d1",
+        "width": 1600,
+        "height": 1200,
+        "closest_reserve": {
+          "id": "D40-02",
+          "distance": 27
+        },
+        "same_real_group": 0,
+        "same_ecuador_test_group": 0,
+        "manual_screen_note": "Отдельная выбоина с чётким тёмным краем и щебнем. Вокруг есть трещины.",
+        "exact": [],
+        "near": [],
+        "blind_id": "RES-R0004"
+      },
+      {
+        "id": "D40-05",
+        "source": "EPDD/train/images/59367630-WhatsApp_Image_2026-05-19_at_8.31.41_AM.jpeg",
+        "group": "date:2026-05-19:08:20",
+        "sha256": "07b1d7edaf58f4de5f8d1428d43a5f56f7a2aea597aff9b3fa0029f17a7cec49",
+        "width": 1600,
+        "height": 1076,
+        "closest_reserve": {
+          "id": "D40-01",
+          "distance": 23
+        },
+        "same_real_group": 11,
+        "same_ecuador_test_group": 0,
+        "manual_screen_note": "Разрушение у края кадра, часть контура обрезана. Проверить различие выбоины и шва.",
+        "exact": [],
+        "near": [],
+        "blind_id": "RES-R0005"
+      },
+      {
+        "id": "D40-06",
+        "source": "EPDD/train/images/64e6eddf-WhatsApp_Image_2026-05-19_at_8.32.03_AM_1.jpeg",
+        "group": "date:2026-05-19:08:20",
+        "sha256": "9b0e73ad9cf9f270d27d2db146522553ce957b8606a9532afb0992f892cee1b5",
+        "width": 1600,
+        "height": 876,
+        "closest_reserve": {
+          "id": "D40-07",
+          "distance": 14
+        },
+        "same_real_group": 11,
+        "same_ecuador_test_group": 0,
+        "manual_screen_note": "Отдельная овальная потеря материала с видимым контуром и жёлтой полосой выше.",
+        "exact": [],
+        "near": [],
+        "blind_id": "RES-R0006"
+      },
+      {
+        "id": "D40-07",
+        "source": "EPDD/train/images/9ba16742-WhatsApp_Image_2026-05-19_at_8.57.25_AM.jpeg",
+        "group": "date:2026-05-19:08:40",
+        "sha256": "f541dbb8b8238933f699a61edaf3bede9e375dd3c34e6e3d50cea937a5c21d42",
+        "width": 1200,
+        "height": 1434,
+        "closest_reserve": {
+          "id": "D40-06",
+          "distance": 14
+        },
+        "same_real_group": 58,
+        "same_ecuador_test_group": 0,
+        "manual_screen_note": "Локальное разрушение с видимой кромкой и соседними расходящимися трещинами.",
+        "exact": [],
+        "near": [],
+        "blind_id": "RES-R0007"
+      },
+      {
+        "id": "D40-08",
+        "source": "EPDD/train/images/bd77b2fb-WhatsApp_Image_2026-05-19_at_8.31.48_AM.jpeg",
+        "group": "date:2026-05-19:08:20",
+        "sha256": "e7e2847f1b4f7d6dfcead2d59eca7048e57b31975204116bd9276d6d94502397",
+        "width": 1600,
+        "height": 1069,
+        "closest_reserve": {
+          "id": "D40-03",
+          "distance": 22
+        },
+        "same_real_group": 11,
+        "same_ecuador_test_group": 0,
+        "manual_screen_note": "Удлинённая потеря материала у нижней границы кадра. Проверить отсечённый контур.",
+        "exact": [],
+        "near": [],
+        "blind_id": "RES-R0008"
+      }
+    ]
+  },
+  "local_studio_import_test": {
+    "version": "1.23.2",
+    "profiles": {
+      "A": {
+        "text_real": {
+          "tasks": 100,
+          "predictions": 0,
+          "annotations": 0,
+          "local_jpeg_verified": false,
+          "project_id": 1,
+          "shared_predictions": false
+        },
+        "road_real": {
+          "tasks": 73,
+          "predictions": 0,
+          "annotations": 0,
+          "local_jpeg_verified": true,
+          "project_id": 2,
+          "shared_predictions": false
+        },
+        "text_pilot": {
+          "tasks": 60,
+          "predictions": 0,
+          "annotations": 0,
+          "local_jpeg_verified": false,
+          "project_id": 3,
+          "shared_predictions": false
+        },
+        "road_pilot": {
+          "tasks": 60,
+          "predictions": 0,
+          "annotations": 0,
+          "local_jpeg_verified": true,
+          "project_id": 4,
+          "shared_predictions": false
+        },
+        "road_reserve": {
+          "tasks": 8,
+          "predictions": 0,
+          "annotations": 0,
+          "local_jpeg_verified": true,
+          "project_id": 5,
+          "shared_predictions": false
+        }
+      },
+      "B": {
+        "text_real": {
+          "tasks": 100,
+          "predictions": 0,
+          "annotations": 0,
+          "local_jpeg_verified": false,
+          "project_id": 1,
+          "shared_predictions": false
+        },
+        "road_real": {
+          "tasks": 73,
+          "predictions": 0,
+          "annotations": 0,
+          "local_jpeg_verified": true,
+          "project_id": 2,
+          "shared_predictions": false
+        },
+        "text_pilot": {
+          "tasks": 60,
+          "predictions": 0,
+          "annotations": 0,
+          "local_jpeg_verified": false,
+          "project_id": 3,
+          "shared_predictions": false
+        },
+        "road_pilot": {
+          "tasks": 60,
+          "predictions": 0,
+          "annotations": 0,
+          "local_jpeg_verified": true,
+          "project_id": 4,
+          "shared_predictions": false
+        },
+        "road_reserve": {
+          "tasks": 8,
+          "predictions": 0,
+          "annotations": 0,
+          "local_jpeg_verified": true,
+          "project_id": 5,
+          "shared_predictions": false
+        }
+      }
+    }
+  }
+}

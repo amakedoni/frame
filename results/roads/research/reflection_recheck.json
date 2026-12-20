@@ -1,0 +1,11 @@
+{
+  "pairs": 24,
+  "control": "m05",
+  "recomputed": "t00",
+  "initialization_equal": true,
+  "learned_parameters_equal": true,
+  "map50": 0.2162045657638618,
+  "map50_95": 0.07384099605922063,
+  "original_seconds": 80.35457369999494,
+  "replayed_seconds": 77.06191290001152
+}

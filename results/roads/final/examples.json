@@ -1,0 +1,14 @@
+[
+  {
+    "location": "US",
+    "id": "United_States_000227",
+    "annotated": 2,
+    "predicted": 5
+  },
+  {
+    "location": "EC",
+    "id": "TEST-R0001",
+    "annotated": 3,
+    "predicted": 5
+  }
+]

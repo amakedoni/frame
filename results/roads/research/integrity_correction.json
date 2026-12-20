@@ -1,0 +1,44 @@
+{
+  "reason": "В дополнительной серии при добавлении четырёх каналов яркости отражение целевой карты ошибочно оказалось внутри ветки detail.",
+  "affected": [
+    "s01",
+    "s02",
+    "s03",
+    "s04",
+    "s05",
+    "s06",
+    "s07"
+  ],
+  "completed_invalid": [
+    "s01",
+    "s02"
+  ],
+  "stopped_partial": "s03",
+  "scopes_unaffected": [
+    "legacy_reproduction",
+    "matrix",
+    "r01-r18",
+    "YOLO26n-P2"
+  ],
+  "corrected": [
+    "t01",
+    "t02",
+    "t03",
+    "t04",
+    "t05",
+    "t06",
+    "t07"
+  ],
+  "correction_control": "t00",
+  "used_for_selection": false,
+  "invalid_logged_scores": [
+    {
+      "label": "s01",
+      "map50_95": 0.040272449785856354
+    },
+    {
+      "label": "s02",
+      "map50_95": 0.0442718369519372
+    }
+  ]
+}

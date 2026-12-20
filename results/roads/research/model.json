@@ -1,0 +1,91 @@
+{
+  "architecture": "contrast_resnet",
+  "settings": {
+    "label": "r13",
+    "size": 384,
+    "grid": 64,
+    "width": 48,
+    "steps": 1024,
+    "batch": 64,
+    "lr": 0.003,
+    "kernels": "fixed",
+    "anchors": "scaled",
+    "rare": "equal",
+    "augmentation": "standard",
+    "variant": "pyramid",
+    "objective": "smooth",
+    "decay": 0.001,
+    "seed": 42,
+    "sample_limit": 0,
+    "warmup": 28,
+    "region": "cells",
+    "weighting": "uniform",
+    "detail": false
+  },
+  "winner": "full",
+  "number": 6,
+  "cv_runs": 30,
+  "train_images": 3853,
+  "test_usa": 950,
+  "test_ecuador": 120,
+  "parameters": 304340,
+  "features": 16,
+  "selection_locked": "2026-12-20T03:19:28.644705+03:00",
+  "reporting_score_threshold": 0.3283283283283283,
+  "cv_updates_seconds": 2599.701084100001,
+  "cv_validation_seconds": 146.94254760007607,
+  "cv_wall_seconds": 2748.9880464000307,
+  "cv_prep_seconds": 174.70594460009306,
+  "cv_peak_rss_mib": 4483.3828125,
+  "cv_peak_vram_mib": 10876.3125,
+  "final": {
+    "wall_s": 97.05667119999998,
+    "train_s": 87.46560909999243,
+    "heldout_s": 9.543335300011677,
+    "prep_s": 5.161942799997632,
+    "peaks": {
+      "rss_mib": 3161.7734375,
+      "vram_mib": 5985.5234375,
+      "vram_samples": 96,
+      "vram_method": "WDDM GPU Process Memory Dedicated Usage, PID, sampled"
+    }
+  },
+  "backend": "torch-directml / torch 2.4.1+cpu",
+  "data": {
+    "archives": [
+      "ff0235f8d06726bff8531a44693963c4a25e612e4393d43a5c5c823a24145e14",
+      "7334c432dc497b7678d2724e1c6fe8d4ceb1afc17746fc8e68fd72c06fdea192"
+    ],
+    "review": "191ed26f34a374bde1809d1f518b5d0a7b8109c46c8937b5ae9fe1fdb96211eb"
+  },
+  "checkpoint": {
+    "filename": "full_test.pt",
+    "sha256": "2ffc4878d5c1f6496799d391b23f40ac8b957af221a277202241e79b5d241438",
+    "parameter_sha256": "065c932c04c624bd3648c565b78c35e6c3a66f8e18fb07b6211a31416c58193d",
+    "init_sha256": "d7f3deef08a51410d1adee16c6bcd30df4fe939051744f2cbf6197ca084186f6"
+  },
+  "accuracy_verification": {
+    "count": 36,
+    "maximum_error": 1.6653345369377348e-16
+  },
+  "annotation_status": "preliminary_independent_audit",
+  "annotation_revision": {
+    "affected_cv": 15,
+    "reused_cv": 15,
+    "final_origin": "reused_identical",
+    "final_source_selection": "2026-12-19T13:52:08.250856+03:00",
+    "changed_real_images": 38,
+    "new_work_wall_seconds": 1512.659450799998,
+    "control_removed": {
+      "1": 15,
+      "2": 15,
+      "3": 16,
+      "4": 15,
+      "5": 15,
+      "test": 14
+    }
+  },
+  "new_vram_observations": {
+    "original_in_process": 15
+  }
+}

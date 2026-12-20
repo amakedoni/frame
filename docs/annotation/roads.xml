@@ -1,0 +1,27 @@
+<View>
+  <Header value="$item_id"/>
+  <View style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start;">
+    <View style="width: 760px; max-width: 100%;">
+      <Image name="image" value="$image" zoom="true" zoomControl="true" rotateControl="false" maxWidth="760px"/>
+    </View>
+    <View style="width: 350px; max-width: 100%;">
+      <RectangleLabels name="damage" toName="image" canRotate="false">
+        <Label value="D00" background="#2563eb"/>
+        <Label value="D10" background="#16a34a"/>
+        <Label value="D20" background="#d97706"/>
+        <Label value="D40" background="#dc2626"/>
+      </RectangleLabels>
+      <Header value="D00 продольная, D10 поперечная, D20 сетка, D40 выбоина"/>
+      <Choices name="review" toName="image" choice="single" required="true">
+        <Choice value="accept"/>
+        <Choice value="no_damage"/>
+        <Choice value="discuss"/>
+        <Choice value="exclude"/>
+      </Choices>
+      <Header value="Активное время в секундах по секундомеру"/>
+      <Number name="time_seconds" toName="image" min="1" step="1" required="true"/>
+      <Header value="Поясните решение discuss или exclude"/>
+      <TextArea name="reason" toName="image" rows="3" maxSubmissions="1"/>
+    </View>
+  </View>
+</View>

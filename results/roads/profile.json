@@ -310,15 +310,16 @@
     "text_agree": 100,
     "text_total": 100,
     "photos": 73,
-    "first_boxes": 409,
-    "new_boxes": 316,
-    "pairs": 119,
-    "same_class": 105,
-    "unpaired_first": 290,
-    "unpaired_new": 197,
-    "mean_iou": 0.6773,
-    "identical_class_sets": 37,
-    "discuss": 24
+    "first_boxes": 190,
+    "new_boxes": 197,
+    "pairs": 152,
+    "same_class": 147,
+    "unpaired_first": 38,
+    "unpaired_new": 45,
+    "mean_iou": 0.8286929985010928,
+    "status_agreement": 82.1917808219178,
+    "status_kappa": 0.5600370885489104,
+    "class_kappa": 0.9489178653044763
   },
   "midpoint_check": {
     "same_class_pairs": 105,
@@ -364,9 +365,52 @@
     "split": "real_addition"
   },
   "adjudication": {
-    "sha256": "5927b6ae33dff4176914207c3fd84765db90abb0451f3416c2ad1440cfeb6415",
+    "sha256": "191ed26f34a374bde1809d1f518b5d0a7b8109c46c8937b5ae9fe1fdb96211eb",
     "images": 73,
-    "changed": 70,
+    "changed": 38,
+    "frames": {
+      "D00": 31,
+      "D10": 28,
+      "D20": 66,
+      "D40": 45
+    },
+    "boxes": {
+      "D00": 50,
+      "D10": 35,
+      "D20": 89,
+      "D40": 64
+    },
+    "empty": [],
+    "actions": {
+      "manual": 56,
+      "A": 7,
+      "C": 9,
+      "P": 161,
+      "B": 5
+    },
+    "pending": 46,
+    "status": "preliminary_independent_audit",
+    "reserve": 8
+  },
+  "previous_december_review": {
+    "text_agree": 100,
+    "text_total": 100,
+    "photos": 73,
+    "first_boxes": 409,
+    "new_boxes": 150,
+    "pairs": 44,
+    "same_class": 37,
+    "unpaired_first": 365,
+    "unpaired_new": 106,
+    "mean_iou": 0.6823006120066001,
+    "discuss": 32,
+    "status_agreement": null,
+    "class_kappa": 0.7582417582417583
+  },
+  "previous_adjudication": {
+    "sha256": "e83c45b2f53be7d23c2d0ae99eae6e1ead41bcc4d7d2228e39d0132b01b22b34",
+    "images": 73,
+    "changed": 29,
     "frames": {
       "D00": 56,
       "D10": 53,
@@ -374,26 +418,58 @@
       "D40": 42
     },
     "boxes": {
+      "D00": 123,
+      "D10": 107,
       "D20": 106,
-      "D40": 66,
-      "D00": 122,
-      "D10": 107
+      "D40": 66
     },
     "empty": [
       "REAL-R0067",
       "REAL-R0080"
     ],
     "actions": {
-      "mean": 105,
-      "retain_source": 272,
-      "no_addition": 188,
-      "select_B": 15,
-      "select_A": 5,
-      "omit": 10,
-      "add_B": 2,
-      "relabel": 2
+      "mean_A_B": 31,
+      "add_B_after_visual_review": 1
     },
-    "reviewed_cases": 37,
+    "reviewed_cases": 73,
+    "pending": 39,
+    "reserve": 8
+  },
+  "december_B_label_studio": {
+    "annotations": 73,
+    "time": {
+      "active_measurements": 0,
+      "native_lead_time": [],
+      "estimates": 0,
+      "created_at_span_seconds": 3.455796
+    },
+    "export_sha256": "5152f0a8d00070622dbf5c6e8e7d34ba306183cc980407ea73e39386624965b0"
+  },
+  "previous_independent_expert": {
+    "sha256": "0612eaa52a48016ea2cc24c19d5e45f567eb7665c72aff5680272889bafa9284",
+    "images": 73,
+    "changed": 73,
+    "frames": {
+      "D00": 24,
+      "D10": 21,
+      "D20": 66,
+      "D40": 40
+    },
+    "boxes": {
+      "D00": 36,
+      "D10": 26,
+      "D20": 83,
+      "D40": 56
+    },
+    "empty": [],
+    "actions": {
+      "mean": 125,
+      "manual": 32,
+      "B": 25,
+      "A": 19
+    },
+    "pending": 57,
+    "status": "preliminary_ai_expert",
     "reserve": 8
   }
 }

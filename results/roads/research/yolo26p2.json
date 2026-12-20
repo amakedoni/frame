@@ -1,0 +1,84 @@
+{
+  "stage": "pilot",
+  "model": "yolo26n-p2.yaml",
+  "configuration_sha256": "90fd1b028f15ae46f1d843e6ee9ae326de72a36ab47cc029e1b62653a69a7fff",
+  "scale": "n",
+  "strides": [
+    4,
+    8,
+    16,
+    32
+  ],
+  "parameters": 2662400,
+  "torch": "2.10.0+rocm7.13.0a20260421",
+  "ultralytics": "8.4.0",
+  "hip": "7.13.26154",
+  "gpu": "AMD Radeon RX 6800 XT",
+  "device_total_mib": 16368.0,
+  "image_size": 256,
+  "batch": 32,
+  "epochs": 24,
+  "lr": 0.002,
+  "seed": 42,
+  "pretrained": false,
+  "resume": false,
+  "amp": false,
+  "split_sha256": "fd95bdfbc47fa0b6bd5818c86708549deaf6ec00d0bfd328722a3b01725db833",
+  "prepare_seconds": 3.5669433000002755,
+  "training_init_sha256": "3d6d81ba6e6b3d95efe9887d92ec334099aabb8d1132ab0e44c0a3dbe7d2b190",
+  "training_parameters": 2516768,
+  "wall_seconds": 1146.027249400002,
+  "peak_rss_mib": 1377.8359375,
+  "peak_gpu_allocated_mib": 2217.125,
+  "peak_gpu_reserved_mib": 2778.0,
+  "last_checkpoint_sha256": "c22da29a4003a87223887aa69c8d5781cfa31de157bc118420e4f102d78265f0",
+  "last_scores": {
+    "epoch": 24.0,
+    "time": 1140.43,
+    "train/box_loss": 2.45694,
+    "train/cls_loss": 3.3251,
+    "train/dfl_loss": 0.02451,
+    "metrics/precision(B)": 0.10861,
+    "metrics/recall(B)": 0.11327,
+    "metrics/mAP50(B)": 0.05107,
+    "metrics/mAP50-95(B)": 0.01672,
+    "val/box_loss": 2.46631,
+    "val/cls_loss": 3.43688,
+    "val/dfl_loss": 0.02276,
+    "lr/pg0": 0.000108127,
+    "lr/pg1": 0.000108127,
+    "lr/pg2": 0.000108127
+  },
+  "official": {
+    "precision": 0.1083462857264244,
+    "recall": 0.11327427543529682,
+    "map50": 0.051048164863757683,
+    "map50_95": 0.01671239117494767
+  },
+  "official_classes": {
+    "D00": {
+      "precision": 0.24394535083484445,
+      "recall": 0.06539833531510107,
+      "map50": 0.0660505437621743,
+      "map50_95": 0.018663435236235475
+    },
+    "D10": {
+      "precision": 0.1401800134701188,
+      "recall": 0.026252983293556086,
+      "map50": 0.03840757550207147,
+      "map50_95": 0.009479749564488844
+    },
+    "D20": {
+      "precision": 0.04925977860073433,
+      "recall": 0.3614457831325301,
+      "map50": 0.09973454019078498,
+      "map50_95": 0.038706379899066376
+    },
+    "D40": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "map50": 0.0,
+      "map50_95": 0.0
+    }
+  }
+}

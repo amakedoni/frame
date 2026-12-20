@@ -1,0 +1,96 @@
+{
+  "scope": "new CV fits",
+  "sample_count": 0,
+  "runs": [
+    {
+      "arm": "real",
+      "fold": 1,
+      "sampled": 94,
+      "basis": "original_in_process"
+    },
+    {
+      "arm": "volume_control",
+      "fold": 1,
+      "sampled": 92,
+      "basis": "original_in_process"
+    },
+    {
+      "arm": "combined",
+      "fold": 1,
+      "sampled": 92,
+      "basis": "original_in_process"
+    },
+    {
+      "arm": "real",
+      "fold": 2,
+      "sampled": 92,
+      "basis": "original_in_process"
+    },
+    {
+      "arm": "volume_control",
+      "fold": 2,
+      "sampled": 92,
+      "basis": "original_in_process"
+    },
+    {
+      "arm": "combined",
+      "fold": 2,
+      "sampled": 92,
+      "basis": "original_in_process"
+    },
+    {
+      "arm": "real",
+      "fold": 3,
+      "sampled": 92,
+      "basis": "original_in_process"
+    },
+    {
+      "arm": "volume_control",
+      "fold": 3,
+      "sampled": 92,
+      "basis": "original_in_process"
+    },
+    {
+      "arm": "combined",
+      "fold": 3,
+      "sampled": 93,
+      "basis": "original_in_process"
+    },
+    {
+      "arm": "real",
+      "fold": 4,
+      "sampled": 92,
+      "basis": "original_in_process"
+    },
+    {
+      "arm": "volume_control",
+      "fold": 4,
+      "sampled": 92,
+      "basis": "original_in_process"
+    },
+    {
+      "arm": "combined",
+      "fold": 4,
+      "sampled": 92,
+      "basis": "original_in_process"
+    },
+    {
+      "arm": "real",
+      "fold": 5,
+      "sampled": 92,
+      "basis": "original_in_process"
+    },
+    {
+      "arm": "volume_control",
+      "fold": 5,
+      "sampled": 92,
+      "basis": "original_in_process"
+    },
+    {
+      "arm": "combined",
+      "fold": 5,
+      "sampled": 93,
+      "basis": "original_in_process"
+    }
+  ]
+}

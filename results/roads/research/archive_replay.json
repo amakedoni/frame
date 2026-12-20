@@ -1,0 +1,25 @@
+{
+  "images": 8817,
+  "exact_manifests": 18,
+  "manifests_same_ordered_ids": 30,
+  "updated_review_manifests": 18,
+  "control_removed": {
+    "1": 15,
+    "2": 15,
+    "3": 16,
+    "4": 15,
+    "5": 15,
+    "test": 14
+  },
+  "data": {
+    "archives": [
+      "ff0235f8d06726bff8531a44693963c4a25e612e4393d43a5c5c823a24145e14",
+      "7334c432dc497b7678d2724e1c6fe8d4ceb1afc17746fc8e68fd72c06fdea192"
+    ],
+    "review": "191ed26f34a374bde1809d1f518b5d0a7b8109c46c8937b5ae9fe1fdb96211eb"
+  },
+  "preparation": {
+    "images": 8817,
+    "wall_seconds": 27.036220300011337
+  }
+}

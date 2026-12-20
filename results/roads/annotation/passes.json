@@ -1,0 +1,6276 @@
+{
+  "A": [
+    {
+      "id": "REAL-R0001",
+      "sha256": "508d8df99a31beed22058d433ac0fcc361ad9c278df870e8bf787672d90ae65b",
+      "width": 1152,
+      "height": 710,
+      "confirmed_in_export": true,
+      "status": "discuss",
+      "reasons": [
+        "В правой полосе видны кромка и светлое дно маленького углубления, но даже при увеличении форма дна читается слабо. Нижние границы обеих сеток обрезаны кадром."
+      ],
+      "active_seconds": null,
+      "lead_time": 9.675,
+      "estimated_time_seconds": 600,
+      "boxes": [
+        {
+          "index": 1,
+          "label": "D20",
+          "xyxy": [
+            501.12,
+            457.95,
+            783.36,
+            710.0
+          ]
+        },
+        {
+          "index": 2,
+          "label": "D20",
+          "xyxy": [
+            0.0,
+            539.6,
+            316.8,
+            710.0
+          ]
+        },
+        {
+          "index": 3,
+          "label": "D40",
+          "xyxy": [
+            620.928,
+            438.07,
+            652.032,
+            455.11
+          ]
+        }
+      ],
+      "corrected_after_draft": false
+    },
+    {
+      "id": "REAL-R0002",
+      "sha256": "41683ff9a035ea3caeb9bddb6faccb9d880c65cfea025a2359a8a13dd46a1540",
+      "width": 1152,
+      "height": 750,
+      "confirmed_in_export": true,
+      "status": "discuss",
+      "reasons": [
+        "Выбоина читается ясно. Слева от неё тонкие трещины проходят через тёмную полосу покрытия, поэтому граница сетки и её связь с выбоиной местами теряются."
+      ],
+      "active_seconds": null,
+      "lead_time": null,
+      "estimated_time_seconds": 600,
+      "boxes": [
+        {
+          "index": 1,
+          "label": "D40",
+          "xyxy": [
+            542.592,
+            482.25,
+            791.424,
+            597.75
+          ]
+        },
+        {
+          "index": 2,
+          "label": "D20",
+          "xyxy": [
+            0.0,
+            513.75,
+            547.2,
+            678.75
+          ]
+        },
+        {
+          "index": 3,
+          "label": "D20",
+          "xyxy": [
+            702.72,
+            502.5,
+            935.424,
+            750.0
+          ]
+        },
+        {
+          "index": 4,
+          "label": "D10",
+          "xyxy": [
+            943.488,
+            519.75,
+            1152.0,
+            688.5
+          ]
+        },
+        {
+          "index": 5,
+          "label": "D10",
+          "xyxy": [
+            1044.864,
+            440.25,
+            1152.0,
+            564.0
+          ]
+        }
+      ],
+      "corrected_after_draft": false
+    },
+    {
+      "id": "REAL-R0003",
+      "sha256": "7a42b2afc58e14e6c6ff214fd4d33157b55e2478af735520ff38053f66834eb9",
+      "width": 1152,
+      "height": 780,
+      "confirmed_in_export": true,
+      "status": "discuss",
+      "reasons": [
+        "Густые участки сетки внизу соединены длинными более редкими ветвями, часть которых бледнеет у верхней выбоины. Границу общей сетки надо уточнить."
+      ],
+      "active_seconds": null,
+      "lead_time": 7.924,
+      "estimated_time_seconds": 600,
+      "boxes": [
+        {
+          "index": 1,
+          "label": "D40",
+          "xyxy": [
+            364.032,
+            127.14,
+            603.648,
+            237.12
+          ]
+        },
+        {
+          "index": 2,
+          "label": "D40",
+          "xyxy": [
+            410.112,
+            388.44,
+            536.832,
+            470.34
+          ]
+        },
+        {
+          "index": 3,
+          "label": "D20",
+          "xyxy": [
+            0.0,
+            93.6,
+            1152.0,
+            780.0
+          ]
+        }
+      ],
+      "corrected_after_draft": false
+    },
+    {
+      "id": "REAL-R0004",
+      "sha256": "ff3af1d3e5d07fdf86dd22899748a6bc1a002fc6f78902ec27f584c5131aad47",
+      "width": 1152,
+      "height": 740,
+      "confirmed_in_export": true,
+      "status": "discuss",
+      "reasons": [
+        "У жёлтой линии отчётливо видна потеря материала. Выше неё трещины образуют ячейки, но тонкие ветви слева теряются на зернистом покрытии."
+      ],
+      "active_seconds": null,
+      "lead_time": null,
+      "estimated_time_seconds": 600,
+      "boxes": [
+        {
+          "index": 1,
+          "label": "D40",
+          "xyxy": [
+            798.336,
+            454.36,
+            1071.36,
+            525.4
+          ]
+        },
+        {
+          "index": 2,
+          "label": "D20",
+          "xyxy": [
+            342.144,
+            326.34,
+            1117.44,
+            610.5
+          ]
+        }
+      ],
+      "corrected_after_draft": false
+    },
+    {
+      "id": "REAL-R0005",
+      "sha256": "9af9f779480edfefb66b89c2e04cae2884e357b5e214ca3d7ce71cf00357567f",
+      "width": 934,
+      "height": 1152,
+      "confirmed_in_export": true,
+      "status": "discuss",
+      "reasons": [
+        "Центральная сетка отчётлива внизу; на повороте её верхняя ветвь слабеет. Слева от осевой линии тёмный продольный след прерывается."
+      ],
+      "active_seconds": null,
+      "lead_time": null,
+      "estimated_time_seconds": 600,
+      "boxes": [
+        {
+          "index": 1,
+          "label": "D20",
+          "xyxy": [
+            0.0,
+            301.824,
+            663.14,
+            1152.0
+          ]
+        },
+        {
+          "index": 2,
+          "label": "D00",
+          "xyxy": [
+            80.324,
+            207.36,
+            349.316,
+            415.872
+          ]
+        },
+        {
+          "index": 3,
+          "label": "D00",
+          "xyxy": [
+            677.15,
+            157.824,
+            707.038,
+            211.968
+          ]
+        }
+      ],
+      "corrected_after_draft": false
+    },
+    {
+      "id": "REAL-R0006",
+      "sha256": "0d976bec78d8621a1da5b930379a33e1a25ea5c558fc3665620331d638c9ec04",
+      "width": 1152,
+      "height": 760,
+      "confirmed_in_export": true,
+      "status": "discuss",
+      "reasons": [
+        "Выбоина обрезана снизу. Справа её дно переходит в светлую шероховатую полосу, и там кромка различима хуже, чем слева."
+      ],
+      "active_seconds": null,
+      "lead_time": null,
+      "estimated_time_seconds": 600,
+      "boxes": [
+        {
+          "index": 1,
+          "label": "D40",
+          "xyxy": [
+            407.808,
+            494.0,
+            785.664,
+            760.0
+          ]
+        },
+        {
+          "index": 2,
+          "label": "D20",
+          "xyxy": [
+            144.0,
+            197.6,
+            1152.0,
+            760.0
+          ]
+        }
+      ],
+      "corrected_after_draft": false
+    },
+    {
+      "id": "REAL-R0007",
+      "sha256": "23ebf3591412a34c8e372f4228ebc4a9bdcc98f4b357c3c8fc6bb779d118f420",
+      "width": 1152,
+      "height": 755,
+      "confirmed_in_export": true,
+      "status": "discuss",
+      "reasons": [
+        "У выбоины хорошо видна верхняя ступенька. Внизу рыхлый материал местами сливается с изношенным покрытием, поэтому нижняя и правая границы ориентировочны."
+      ],
+      "active_seconds": null,
+      "lead_time": null,
+      "estimated_time_seconds": 600,
+      "boxes": [
+        {
+          "index": 1,
+          "label": "D40",
+          "xyxy": [
+            144.0,
+            333.71,
+            743.04,
+            755.0
+          ]
+        },
+        {
+          "index": 2,
+          "label": "D20",
+          "xyxy": [
+            0.0,
+            373.725,
+            373.248,
+            755.0
+          ]
+        },
+        {
+          "index": 3,
+          "label": "D20",
+          "xyxy": [
+            0.0,
+            0.0,
+            979.2,
+            302.0
+          ]
+        }
+      ],
+      "corrected_after_draft": false
+    },
+    {
+      "id": "REAL-R0008",
+      "sha256": "526898db0933cceb5288bc3e3625f4c8def8dabf3e6584e66d7544ad06897324",
+      "width": 1152,
+      "height": 648,
+      "confirmed_in_export": true,
+      "status": "discuss",
+      "reasons": [
+        "У осевой линии виден выкрашенный участок. Слева от него небольшое углубление имеет тёмную кромку, но его дно читается слабо даже на увеличении."
+      ],
+      "active_seconds": null,
+      "lead_time": null,
+      "estimated_time_seconds": 600,
+      "boxes": [
+        {
+          "index": 1,
+          "label": "D40",
+          "xyxy": [
+            523.008,
+            468.504,
+            681.984,
+            629.208
+          ]
+        },
+        {
+          "index": 2,
+          "label": "D40",
+          "xyxy": [
+            337.536,
+            487.296,
+            387.072,
+            517.104
+          ]
+        },
+        {
+          "index": 3,
+          "label": "D20",
+          "xyxy": [
+            218.88,
+            401.76,
+            764.928,
+            648.0
+          ]
+        },
+        {
+          "index": 4,
+          "label": "D20",
+          "xyxy": [
+            907.776,
+            259.2,
+            1152.0,
+            502.2
+          ]
+        }
+      ],
+      "corrected_after_draft": false
+    },
+    {
+      "id": "REAL-R0009",
+      "sha256": "44cb9b150cf0bc11e28af211637313e7faf23675bbb4bfe5c67deef66e31bed7",
+      "width": 455,
+      "height": 442,
+      "confirmed_in_export": true,
+      "status": "accept",
+      "reasons": [],
+      "active_seconds": null,
+      "lead_time": null,
+      "estimated_time_seconds": 600,
+      "boxes": [
+        {
+          "index": 1,
+          "label": "D00",
+          "xyxy": [
+            0.0,
+            34.476,
+            455.0,
+            64.09
+          ]
+        },
+        {
+          "index": 2,
+          "label": "D10",
+          "xyxy": [
+            97.825,
+            139.23,
+            168.35,
+            442.0
+          ]
+        },
+        {
+          "index": 3,
+          "label": "D10",
+          "xyxy": [
+            303.94,
+            137.904,
+            363.09,
+            418.574
+          ]
+        }
+      ],
+      "corrected_after_draft": false
+    },
+    {
+      "id": "REAL-R0010",
+      "sha256": "e2e2f72959de2ab462297f6d5c50d0634c17ae418c75b58ffd1742b937b654c0",
+      "width": 951,
+      "height": 1152,
+      "confirmed_in_export": true,
+      "status": "discuss",
+      "reasons": [
+        "Справа на повороте сетка видна отдельным участком. Из-за перспективы трудно проследить, соединяется ли она с длинными нижними трещинами."
+      ],
+      "active_seconds": null,
+      "lead_time": null,
+      "estimated_time_seconds": 600,
+      "boxes": [
+        {
+          "index": 1,
+          "label": "D20",
+          "xyxy": [
+            0.0,
+            207.36,
+            951.0,
+            1094.4
+          ]
+        },
+        {
+          "index": 2,
+          "label": "D20",
+          "xyxy": [
+            556.335,
+            230.4,
+            951.0,
+            483.84
+          ]
+        }
+      ],
+      "corrected_after_draft": false
+    },
+    {
+      "id": "REAL-R0011",
+      "sha256": "1a2c014eabfe4557e5db084c575d2a9b350841896df0ee62c3fc31be7e73e5ea",
+      "width": 976,
+      "height": 1152,
+      "confirmed_in_export": true,
+      "status": "discuss",
+      "reasons": [
+        "Справа внутри сетки видна неглубокая щербина. Светлый участок с осыпью уходит к краю кадра, и его границу трудно отделить от окружающего износа."
+      ],
+      "active_seconds": null,
+      "lead_time": null,
+      "estimated_time_seconds": 600,
+      "boxes": [
+        {
+          "index": 1,
+          "label": "D40",
+          "xyxy": [
+            727.12,
+            340.992,
+            976.0,
+            456.192
+          ]
+        },
+        {
+          "index": 2,
+          "label": "D20",
+          "xyxy": [
+            224.48,
+            205.056,
+            976.0,
+            536.832
+          ]
+        },
+        {
+          "index": 3,
+          "label": "D10",
+          "xyxy": [
+            629.52,
+            631.296,
+            944.768,
+            1128.96
+          ]
+        }
+      ],
+      "corrected_after_draft": false
+    },
+    {
+      "id": "REAL-R0012",
+      "sha256": "ec04c33cab6f927df9d45bd83b516d9e8cd210add61c424f04b229ecf9c510ed",
+      "width": 1152,
+      "height": 696,
+      "confirmed_in_export": true,
+      "status": "discuss",
+      "reasons": [
+        "Трещина слева пересекает жёлтую линию и бледнеет у нижней сетки. После увеличения место возможного соединения всё равно читается слабо."
+      ],
+      "active_seconds": null,
+      "lead_time": null,
+      "estimated_time_seconds": 600,
+      "boxes": [
+        {
+          "index": 1,
+          "label": "D40",
+          "xyxy": [
+            550.656,
+            406.464,
+            828.288,
+            500.424
+          ]
+        },
+        {
+          "index": 2,
+          "label": "D20",
+          "xyxy": [
+            0.0,
+            188.616,
+            1152.0,
+            696.0
+          ]
+        },
+        {
+          "index": 3,
+          "label": "D10",
+          "xyxy": [
+            131.328,
+            167.04,
+            266.112,
+            327.12
+          ]
+        }
+      ],
+      "corrected_after_draft": false
+    },
+    {
+      "id": "REAL-R0013",
+      "sha256": "a2c148e21541982c7b6c2b42bab8b8914ac1ed5638e6df02dc0dcf4afbfd1ee5",
+      "width": 1152,
+      "height": 775,
+      "confirmed_in_export": true,
+      "status": "accept",
+      "reasons": [],
+      "active_seconds": null,
+      "lead_time": null,
+      "estimated_time_seconds": 600,
+      "boxes": [
+        {
+          "index": 1,
+          "label": "D40",
+          "xyxy": [
+            541.44,
+            252.65,
+            834.048,
+            400.675
+          ]
+        },
+        {
+          "index": 2,
+          "label": "D20",
+          "xyxy": [
+            0.0,
+            137.95,
+            1152.0,
+            713.775
+          ]
+        }
+      ],
+      "corrected_after_draft": false
+    },
+    {
+      "id": "REAL-R0014",
+      "sha256": "a69f834515f8cc696cc33bb9bd40d975b20cae352d677e74049ede8e47dae9d8",
+      "width": 964,
+      "height": 1152,
+      "confirmed_in_export": true,
+      "status": "discuss",
+      "reasons": [
+        "В узкой колее различимы две явные выбоины. У маленького повреждения чуть выше средней выбоины виден ободок, но дно едва выделяется на зернистом покрытии."
+      ],
+      "active_seconds": null,
+      "lead_time": null,
+      "estimated_time_seconds": 600,
+      "boxes": [
+        {
+          "index": 1,
+          "label": "D40",
+          "xyxy": [
+            526.344,
+            432.0,
+            601.536,
+            472.32
+          ]
+        },
+        {
+          "index": 2,
+          "label": "D40",
+          "xyxy": [
+            106.04,
+            1090.944,
+            218.828,
+            1152.0
+          ]
+        },
+        {
+          "index": 3,
+          "label": "D40",
+          "xyxy": [
+            588.04,
+            400.896,
+            623.708,
+            429.696
+          ]
+        },
+        {
+          "index": 4,
+          "label": "D20",
+          "xyxy": [
+            86.76,
+            256.896,
+            751.92,
+            1152.0
+          ]
+        }
+      ],
+      "corrected_after_draft": false
+    },
+    {
+      "id": "REAL-R0015",
+      "sha256": "e7016f4b35bb0a965ba4f871ddd9be089241c9fce7cc8ce2267915ffe3055d73",
+      "width": 970,
+      "height": 1152,
+      "confirmed_in_export": true,
+      "status": "accept",
+      "reasons": [],
+      "active_seconds": null,
+      "lead_time": null,
+      "estimated_time_seconds": 600,
+      "boxes": [
+        {
+          "index": 1,
+          "label": "D20",
+          "xyxy": [
+            83.42,
+            210.816,
+            696.46,
+            1152.0
+          ]
+        },
+        {
+          "index": 2,
+          "label": "D00",
+          "xyxy": [
+            0.0,
+            337.536,
+            370.54,
+            623.232
+          ]
+        }
+      ],
+      "corrected_after_draft": false
+    },
+    {
+      "id": "REAL-R0016",
+      "sha256": "b4542fa49e081822bb9d4d060e316ae53c5660bc836d0255a7c31b48c43c3e4a",
+      "width": 1152,
+      "height": 780,
+      "confirmed_in_export": true,
+      "status": "discuss",
+      "reasons": [
+        "На повороте видна полоса выкрашивания с тёмными углублениями, но дальний край размыт. У ближнего углубления справа кромка переходит в истёртую поверхность."
+      ],
+      "active_seconds": null,
+      "lead_time": null,
+      "estimated_time_seconds": 600,
+      "boxes": [
+        {
+          "index": 1,
+          "label": "D20",
+          "xyxy": [
+            0.0,
+            265.2,
+            840.96,
+            780.0
+          ]
+        },
+        {
+          "index": 2,
+          "label": "D40",
+          "xyxy": [
+            359.424,
+            370.5,
+            578.304,
+            517.92
+          ]
+        },
+        {
+          "index": 3,
+          "label": "D40",
+          "xyxy": [
+            862.848,
+            131.82,
+            1041.408,
+            177.06
+          ]
+        }
+      ],
+      "corrected_after_draft": false
+    },
+    {
+      "id": "REAL-R0017",
+      "sha256": "cf16dd842d10813471ac9d723f6724ca2ba9d4746746074002ad30b143417f7a",
+      "width": 1152,
+      "height": 864,
+      "confirmed_in_export": true,
+      "status": "discuss",
+      "reasons": [
+        "Рядом с жёлтой разметкой у выемки видна разрушенная кромка. Нижняя граница выемки переходит в осыпь вдоль трещины."
+      ],
+      "active_seconds": null,
+      "lead_time": null,
+      "estimated_time_seconds": 600,
+      "boxes": [
+        {
+          "index": 1,
+          "label": "D40",
+          "xyxy": [
+            326.016,
+            340.416,
+            423.936,
+            426.816
+          ]
+        },
+        {
+          "index": 2,
+          "label": "D20",
+          "xyxy": [
+            0.0,
+            342.144,
+            933.12,
+            864.0
+          ]
+        },
+        {
+          "index": 3,
+          "label": "D10",
+          "xyxy": [
+            672.768,
+            376.704,
+            760.32,
+            438.048
+          ]
+        }
+      ],
+      "corrected_after_draft": false
+    },
+    {
+      "id": "REAL-R0018",
+      "sha256": "70f1a3388084844b405ed6109f53f03f657ce3c31dbffdb5f3bf1601f1939647",
+      "width": 940,
+      "height": 1152,
+      "confirmed_in_export": true,
+      "status": "discuss",
+      "reasons": [
+        "Вдали видна небольшая выемка с тёмной верхней кромкой. Светлое место на ближней заплате имеет сходный цвет с обнажённым заполнителем, но замкнутая кромка по увеличению не прослеживается."
+      ],
+      "active_seconds": null,
+      "lead_time": null,
+      "estimated_time_seconds": 600,
+      "boxes": [
+        {
+          "index": 1,
+          "label": "D40",
+          "xyxy": [
+            460.6,
+            343.296,
+            517.94,
+            359.424
+          ]
+        },
+        {
+          "index": 2,
+          "label": "D20",
+          "xyxy": [
+            0.0,
+            324.864,
+            940.0,
+            1152.0
+          ]
+        }
+      ],
+      "corrected_after_draft": false
+    },
+    {
+      "id": "REAL-R0019",
+      "sha256": "b7e318d6f144b743e535e5fad9e7f3546f50cb0929ea6933353c4c11b1e3005b",
+      "width": 951,
+      "height": 1152,
+      "confirmed_in_export": true,
+      "status": "accept",
+      "reasons": [],
+      "active_seconds": null,
+      "lead_time": null,
+      "estimated_time_seconds": 600,
+      "boxes": [
+        {
+          "index": 1,
+          "label": "D40",
+          "xyxy": [
+            409.881,
+            655.488,
+            472.647,
+            730.368
+          ]
+        },
+        {
+          "index": 2,
+          "label": "D20",
+          "xyxy": [
+            0.0,
+            182.016,
+            675.21,
+            1152.0
+          ]
+        }
+      ],
+      "corrected_after_draft": false
+    },
+    {
+      "id": "REAL-R0020",
+      "sha256": "5b6c3f7f9fdf9e94aeeb06b670dc2c4109f861213bae6dca1df57360d7dcee48",
+      "width": 957,
+      "height": 1152,
+      "confirmed_in_export": true,
+      "status": "discuss",
+      "reasons": [
+        "Ближняя сетка читается по поперечным перемычкам. Малый участок выше неё слабо виден, а у поворота тёмные участки смешиваются с тенью ветвей."
+      ],
+      "active_seconds": null,
+      "lead_time": null,
+      "estimated_time_seconds": 600,
+      "boxes": [
+        {
+          "index": 1,
+          "label": "D20",
+          "xyxy": [
+            189.486,
+            352.512,
+            931.161,
+            1125.504
+          ]
+        },
+        {
+          "index": 2,
+          "label": "D20",
+          "xyxy": [
+            483.285,
+            261.504,
+            516.78,
+            304.128
+          ]
+        }
+      ],
+      "corrected_after_draft": false
+    },
+    {
+      "id": "REAL-R0021",
+      "sha256": "a4fa9c1aa1281d6de57ab792449181a92a7880c4cd379a5fe6fb3fedd0730d93",
+      "width": 983,
+      "height": 1152,
+      "confirmed_in_export": true,
+      "status": "discuss",
+      "reasons": [
+        "На жёлтой линии виден короткий скол с тёмным углублением. Из-за наложения разметки трудно определить, какая часть следа относится к потере материала."
+      ],
+      "active_seconds": null,
+      "lead_time": null,
+      "estimated_time_seconds": 600,
+      "boxes": [
+        {
+          "index": 1,
+          "label": "D20",
+          "xyxy": [
+            0.0,
+            210.816,
+            707.76,
+            1152.0
+          ]
+        },
+        {
+          "index": 2,
+          "label": "D40",
+          "xyxy": [
+            66.844,
+            521.856,
+            111.079,
+            570.24
+          ]
+        }
+      ],
+      "corrected_after_draft": false
+    },
+    {
+      "id": "REAL-R0022",
+      "sha256": "49a4da674bbba3dc3720dc2a51121a4bc1f51e6ed6add77a5ac37b06ddc285e3",
+      "width": 1152,
+      "height": 780,
+      "confirmed_in_export": true,
+      "status": "accept",
+      "reasons": [],
+      "active_seconds": null,
+      "lead_time": null,
+      "estimated_time_seconds": 600,
+      "boxes": [
+        {
+          "index": 1,
+          "label": "D20",
+          "xyxy": [
+            0.0,
+            36.66,
+            1117.44,
+            780.0
+          ]
+        }
+      ],
+      "corrected_after_draft": false
+    },
+    {
+      "id": "REAL-R0023",
+      "sha256": "8c9045cc85452807dd7dc81d38b5edc33d3a27e8c1050b602cbf758ca881073b",
+      "width": 1152,
+      "height": 636,
+      "confirmed_in_export": true,
+      "status": "accept",
+      "reasons": [],
+      "active_seconds": null,
+      "lead_time": null,
+      "estimated_time_seconds": 600,
+      "boxes": [
+        {
+          "index": 1,
+          "label": "D40",
+          "xyxy": [
+            444.672,
+            178.716,
+            862.848,
+            239.772
+          ]
+        },
+        {
+          "index": 2,
+          "label": "D20",
+          "xyxy": [
+            0.0,
+            176.172,
+            1152.0,
+            636.0
+          ]
+        }
+      ],
+      "corrected_after_draft": false
+    },
+    {
+      "id": "REAL-R0024",
+      "sha256": "a1f15f7e23a5676b7aba2cecf62d5368bc10b81f74f340a750b2abd355e73f10",
+      "width": 964,
+      "height": 1152,
+      "confirmed_in_export": true,
+      "status": "accept",
+      "reasons": [],
+      "active_seconds": null,
+      "lead_time": null,
+      "estimated_time_seconds": 600,
+      "boxes": [
+        {
+          "index": 1,
+          "label": "D20",
+          "xyxy": [
+            0.0,
+            224.64,
+            964.0,
+            631.296
+          ]
+        },
+        {
+          "index": 2,
+          "label": "D00",
+          "xyxy": [
+            0.0,
+            846.72,
+            657.448,
+            961.92
+          ]
+        },
+        {
+          "index": 3,
+          "label": "D00",
+          "xyxy": [
+            826.148,
+            830.592,
+            925.44,
+            857.088
+          ]
+        }
+      ],
+      "corrected_after_draft": false
+    },
+    {
+      "id": "REAL-R0025",
+      "sha256": "0005a37a58deccf67b993faa34fbda73441e66864eb775264ef0f86d36849de0",
+      "width": 1152,
+      "height": 780,
+      "confirmed_in_export": true,
+      "status": "discuss",
+      "reasons": [
+        "В верхней полосе рядом с выбоиной читается отдельная группа ячеек. Тонкая линия между ней и сеткой у осевой разметки пропадает на светлом асфальте."
+      ],
+      "active_seconds": null,
+      "lead_time": null,
+      "estimated_time_seconds": 600,
+      "boxes": [
+        {
+          "index": 1,
+          "label": "D40",
+          "xyxy": [
+            823.68,
+            14.04,
+            956.16,
+            82.68
+          ]
+        },
+        {
+          "index": 2,
+          "label": "D20",
+          "xyxy": [
+            495.36,
+            0.0,
+            1152.0,
+            196.56
+          ]
+        },
+        {
+          "index": 3,
+          "label": "D20",
+          "xyxy": [
+            0.0,
+            235.56,
+            1152.0,
+            780.0
+          ]
+        }
+      ],
+      "corrected_after_draft": false
+    },
+    {
+      "id": "REAL-R0026",
+      "sha256": "4dfe90b821a261887500c727bbc17743f4ad48670a9ce8387dc785bac438d1ce",
+      "width": 989,
+      "height": 1152,
+      "confirmed_in_export": true,
+      "status": "accept",
+      "reasons": [],
+      "active_seconds": null,
+      "lead_time": null,
+      "estimated_time_seconds": 600,
+      "boxes": [
+        {
+          "index": 1,
+          "label": "D20",
+          "xyxy": [
+            75.164,
+            0.0,
+            887.133,
+            589.824
+          ]
+        },
+        {
+          "index": 2,
+          "label": "D10",
+          "xyxy": [
+            584.499,
+            725.76,
+            855.485,
+            815.616
+          ]
+        },
+        {
+          "index": 3,
+          "label": "D00",
+          "xyxy": [
+            684.388,
+            805.248,
+            741.75,
+            1037.952
+          ]
+        }
+      ],
+      "corrected_after_draft": false
+    },
+    {
+      "id": "REAL-R0028",
+      "sha256": "fdc19f23db941a8672fe873071e7c8882d776de42c31c13c03d4e3afb8ec1e8e",
+      "width": 970,
+      "height": 1152,
+      "confirmed_in_export": true,
+      "status": "discuss",
+      "reasons": [
+        "Вверху колеи светлый прямоугольный участок имеет разрушенные линии по краям. Увеличение подтверждает трещины вокруг него, но глубину и край возможной выемки рассмотреть трудно."
+      ],
+      "active_seconds": null,
+      "lead_time": null,
+      "estimated_time_seconds": 600,
+      "boxes": [
+        {
+          "index": 1,
+          "label": "D20",
+          "xyxy": [
+            201.76,
+            187.776,
+            627.59,
+            1152.0
+          ]
+        },
+        {
+          "index": 2,
+          "label": "D00",
+          "xyxy": [
+            768.24,
+            210.816,
+            873.0,
+            297.216
+          ]
+        }
+      ],
+      "corrected_after_draft": false
+    },
+    {
+      "id": "REAL-R0029",
+      "sha256": "2e27ccdc7fa46b32f687b81d77b27297649c8b728082e9014bb5519506c25b4b",
+      "width": 957,
+      "height": 1152,
+      "confirmed_in_export": true,
+      "status": "accept",
+      "reasons": [],
+      "active_seconds": null,
+      "lead_time": null,
+      "estimated_time_seconds": 600,
+      "boxes": [
+        {
+          "index": 1,
+          "label": "D20",
+          "xyxy": [
+            0.0,
+            62.208,
+            957.0,
+            1152.0
+          ]
+        }
+      ],
+      "corrected_after_draft": false
+    },
+    {
+      "id": "REAL-R0030",
+      "sha256": "b2b562f81409a804ab71960a9e0553c8d4fe97ab40ccfacf43cc02feb2572b30",
+      "width": 1152,
+      "height": 611,
+      "confirmed_in_export": true,
+      "status": "accept",
+      "reasons": [],
+      "active_seconds": null,
+      "lead_time": null,
+      "estimated_time_seconds": 600,
+      "boxes": [
+        {
+          "index": 1,
+          "label": "D40",
+          "xyxy": [
+            596.736,
+            373.321,
+            815.616,
+            457.639
+          ]
+        },
+        {
+          "index": 2,
+          "label": "D20",
+          "xyxy": [
+            0.0,
+            309.777,
+            1152.0,
+            611.0
+          ]
+        }
+      ],
+      "corrected_after_draft": false
+    },
+    {
+      "id": "REAL-R0031",
+      "sha256": "fada9401e63177143d82a9d7f74ccc45f21272634d113972005ef68f03dc201a",
+      "width": 1152,
+      "height": 755,
+      "confirmed_in_export": true,
+      "status": "discuss",
+      "reasons": [
+        "Тонкая поперечная трещина у жёлтой линии бледнеет после пересечения разметки. Продолжение до правого края указано ориентировочно."
+      ],
+      "active_seconds": null,
+      "lead_time": null,
+      "estimated_time_seconds": 600,
+      "boxes": [
+        {
+          "index": 1,
+          "label": "D00",
+          "xyxy": [
+            0.0,
+            443.94,
+            640.512,
+            606.265
+          ]
+        },
+        {
+          "index": 2,
+          "label": "D00",
+          "xyxy": [
+            349.056,
+            465.835,
+            849.024,
+            619.855
+          ]
+        },
+        {
+          "index": 3,
+          "label": "D10",
+          "xyxy": [
+            821.376,
+            463.57,
+            1152.0,
+            495.28
+          ]
+        },
+        {
+          "index": 4,
+          "label": "D10",
+          "xyxy": [
+            661.248,
+            667.42,
+            861.696,
+            747.45
+          ]
+        }
+      ],
+      "corrected_after_draft": false
+    },
+    {
+      "id": "REAL-R0034",
+      "sha256": "96a05c3f20292be287a78d78e8eaf4c2580bcc7be3f259314d03d18cbfcc30c0",
+      "width": 1152,
+      "height": 770,
+      "confirmed_in_export": true,
+      "status": "discuss",
+      "reasons": [
+        "Ниже выбоины поперечная трещина ветвится. В нижней части снимка тонкие ответвления различимы, но замыкание рёбер в ячейки проследить трудно."
+      ],
+      "active_seconds": null,
+      "lead_time": null,
+      "estimated_time_seconds": 600,
+      "boxes": [
+        {
+          "index": 1,
+          "label": "D40",
+          "xyxy": [
+            344.448,
+            386.54,
+            529.92,
+            432.74
+          ]
+        },
+        {
+          "index": 2,
+          "label": "D00",
+          "xyxy": [
+            0.0,
+            398.09,
+            1085.184,
+            460.46
+          ]
+        },
+        {
+          "index": 3,
+          "label": "D10",
+          "xyxy": [
+            443.52,
+            429.66,
+            590.976,
+            770.0
+          ]
+        },
+        {
+          "index": 4,
+          "label": "D00",
+          "xyxy": [
+            737.28,
+            696.08,
+            1152.0,
+            739.2
+          ]
+        }
+      ],
+      "corrected_after_draft": false
+    },
+    {
+      "id": "REAL-R0035",
+      "sha256": "c0d6afdd591046cde0ab8915c44343cf11f76689440a40ddc070fc9598a24b65",
+      "width": 964,
+      "height": 1152,
+      "confirmed_in_export": true,
+      "status": "accept",
+      "reasons": [],
+      "active_seconds": null,
+      "lead_time": null,
+      "estimated_time_seconds": 600,
+      "boxes": [
+        {
+          "index": 1,
+          "label": "D20",
+          "xyxy": [
+            0.0,
+            328.32,
+            964.0,
+            981.504
+          ]
+        }
+      ],
+      "corrected_after_draft": false
+    },
+    {
+      "id": "REAL-R0036",
+      "sha256": "868b0d08479809f2b618d75e1149cfb48023362934889478457969cbd1d80a1b",
+      "width": 1152,
+      "height": 750,
+      "confirmed_in_export": true,
+      "status": "accept",
+      "reasons": [],
+      "active_seconds": null,
+      "lead_time": null,
+      "estimated_time_seconds": 600,
+      "boxes": [
+        {
+          "index": 1,
+          "label": "D40",
+          "xyxy": [
+            670.464,
+            432.0,
+            793.728,
+            478.5
+          ]
+        },
+        {
+          "index": 2,
+          "label": "D40",
+          "xyxy": [
+            617.472,
+            466.5,
+            677.376,
+            492.0
+          ]
+        },
+        {
+          "index": 3,
+          "label": "D20",
+          "xyxy": [
+            178.56,
+            344.25,
+            1123.2,
+            750.0
+          ]
+        }
+      ],
+      "corrected_after_draft": false
+    },
+    {
+      "id": "REAL-R0037",
+      "sha256": "80742f5df05480dc3d6b34a91cdd8618f9b06e0c8956adea418b6f037db8b5ed",
+      "width": 1152,
+      "height": 744,
+      "confirmed_in_export": true,
+      "status": "discuss",
+      "reasons": [
+        "Вдоль правой кромки при увеличении различимы замкнутые ячейки. Вдали обе полосы трещин светлеют, и их верхние границы приблизительны."
+      ],
+      "active_seconds": null,
+      "lead_time": null,
+      "estimated_time_seconds": 600,
+      "boxes": [
+        {
+          "index": 1,
+          "label": "D20",
+          "xyxy": [
+            73.728,
+            129.456,
+            715.392,
+            704.568
+          ]
+        },
+        {
+          "index": 2,
+          "label": "D20",
+          "xyxy": [
+            720.0,
+            145.08,
+            1009.152,
+            744.0
+          ]
+        }
+      ],
+      "corrected_after_draft": false
+    },
+    {
+      "id": "REAL-R0038",
+      "sha256": "208e90b6beb22d3ab0215f31528b31c227dee6aceca92ba3782779b14082f072",
+      "width": 1152,
+      "height": 660,
+      "confirmed_in_export": true,
+      "status": "discuss",
+      "reasons": [
+        "Выемка в правом нижнем углу обрезана с двух сторон. Направление диагональной трещины в середине неоднозначно из-за изгиба полосы."
+      ],
+      "active_seconds": null,
+      "lead_time": null,
+      "estimated_time_seconds": 600,
+      "boxes": [
+        {
+          "index": 1,
+          "label": "D40",
+          "xyxy": [
+            1064.448,
+            622.38,
+            1152.0,
+            660.0
+          ]
+        },
+        {
+          "index": 2,
+          "label": "D10",
+          "xyxy": [
+            87.552,
+            368.28,
+            1001.088,
+            458.7
+          ]
+        },
+        {
+          "index": 3,
+          "label": "D00",
+          "xyxy": [
+            433.152,
+            418.44,
+            1141.632,
+            642.18
+          ]
+        },
+        {
+          "index": 4,
+          "label": "D00",
+          "xyxy": [
+            100.224,
+            354.42,
+            251.136,
+            481.8
+          ]
+        }
+      ],
+      "corrected_after_draft": false
+    },
+    {
+      "id": "REAL-R0039",
+      "sha256": "df7fb3cc74a49dfa2f54d2af17c93b88146cccb8363ccd1e214ca05112d331b3",
+      "width": 951,
+      "height": 1152,
+      "confirmed_in_export": true,
+      "status": "discuss",
+      "reasons": [
+        "Вдали справа сетка заметна слабо. В левой полосе на повороте видна тёмная прерывистая линия; отдельную кромку выемки там рассмотреть не удаётся."
+      ],
+      "active_seconds": null,
+      "lead_time": null,
+      "estimated_time_seconds": 600,
+      "boxes": [
+        {
+          "index": 1,
+          "label": "D20",
+          "xyxy": [
+            0.0,
+            453.888,
+            796.938,
+            1152.0
+          ]
+        },
+        {
+          "index": 2,
+          "label": "D10",
+          "xyxy": [
+            326.193,
+            344.448,
+            498.324,
+            414.72
+          ]
+        },
+        {
+          "index": 3,
+          "label": "D20",
+          "xyxy": [
+            461.235,
+            138.24,
+            617.199,
+            224.64
+          ]
+        },
+        {
+          "index": 4,
+          "label": "D00",
+          "xyxy": [
+            64.668,
+            183.168,
+            230.142,
+            238.464
+          ]
+        }
+      ],
+      "corrected_after_draft": false
+    },
+    {
+      "id": "REAL-R0041",
+      "sha256": "dea2d4dd804803ce12d42e5edee00a967cde57754ae3a734d2efdaadf71b3f81",
+      "width": 1152,
+      "height": 780,
+      "confirmed_in_export": true,
+      "status": "accept",
+      "reasons": [],
+      "active_seconds": null,
+      "lead_time": null,
+      "estimated_time_seconds": 600,
+      "boxes": [
+        {
+          "index": 1,
+          "label": "D20",
+          "xyxy": [
+            0.0,
+            254.28,
+            1152.0,
+            724.62
+          ]
+        }
+      ],
+      "corrected_after_draft": false
+    },
+    {
+      "id": "REAL-R0042",
+      "sha256": "2629d7a129fe9e1f8de662ce75ea0d8d1a6325ee4b284beebe1df0732e8532e8",
+      "width": 964,
+      "height": 1152,
+      "confirmed_in_export": true,
+      "status": "discuss",
+      "reasons": [
+        "Средняя и нижняя выемки лежат на одной крошащейся ветви. На увеличении кромки видны отрывками, поэтому границы между локальными выемками и выкрашенной трещиной приблизительны."
+      ],
+      "active_seconds": null,
+      "lead_time": null,
+      "estimated_time_seconds": 600,
+      "boxes": [
+        {
+          "index": 1,
+          "label": "D20",
+          "xyxy": [
+            0.0,
+            187.776,
+            964.0,
+            1152.0
+          ]
+        },
+        {
+          "index": 2,
+          "label": "D40",
+          "xyxy": [
+            525.38,
+            301.824,
+            569.724,
+            354.816
+          ]
+        },
+        {
+          "index": 3,
+          "label": "D40",
+          "xyxy": [
+            504.172,
+            646.272,
+            554.3,
+            703.872
+          ]
+        },
+        {
+          "index": 4,
+          "label": "D40",
+          "xyxy": [
+            449.224,
+            843.264,
+            536.948,
+            961.92
+          ]
+        }
+      ],
+      "corrected_after_draft": false
+    },
+    {
+      "id": "REAL-R0043",
+      "sha256": "845036d54c0ab19180bc03fa5468045f2cca241afcfa41777b17cc66fb56c54d",
+      "width": 1152,
+      "height": 744,
+      "confirmed_in_export": true,
+      "status": "discuss",
+      "reasons": [
+        "Слева видна кромка протяжённой выемки. Справа трещины пересекаются, но тонкие перемычки затухают, поэтому связь с трещинами слева и граница сетки приблизительны."
+      ],
+      "active_seconds": null,
+      "lead_time": null,
+      "estimated_time_seconds": 600,
+      "boxes": [
+        {
+          "index": 1,
+          "label": "D40",
+          "xyxy": [
+            123.264,
+            471.696,
+            337.536,
+            534.192
+          ]
+        },
+        {
+          "index": 2,
+          "label": "D20",
+          "xyxy": [
+            0.0,
+            418.128,
+            1042.56,
+            744.0
+          ]
+        }
+      ],
+      "corrected_after_draft": false
+    },
+    {
+      "id": "REAL-R0044",
+      "sha256": "1666471ff48e2e1715b04218198b487cd0005fd379dca56ebbed64cd8ba6d81d",
+      "width": 957,
+      "height": 1152,
+      "confirmed_in_export": true,
+      "status": "discuss",
+      "reasons": [
+        "У ближней выемки читается кромка. Выше по полосе мелкие тёмные участки и продолжение сетки теряются в перспективе, даже на увеличении отдельных кромок там не видно."
+      ],
+      "active_seconds": null,
+      "lead_time": null,
+      "estimated_time_seconds": 600,
+      "boxes": [
+        {
+          "index": 1,
+          "label": "D40",
+          "xyxy": [
+            468.93,
+            385.92,
+            570.372,
+            446.976
+          ]
+        },
+        {
+          "index": 2,
+          "label": "D20",
+          "xyxy": [
+            239.25,
+            279.936,
+            622.05,
+            996.48
+          ]
+        }
+      ],
+      "corrected_after_draft": false
+    },
+    {
+      "id": "REAL-R0045",
+      "sha256": "2378f4b33c6205f55fe8bae4581359ad9523038fb1e8f199399f59a23543b0ea",
+      "width": 1152,
+      "height": 655,
+      "confirmed_in_export": true,
+      "status": "discuss",
+      "reasons": [
+        "Тёмная верхняя кромка у жёлтой линии просматривается, но дно узкой выемки сливается с зернистой поверхностью дальше по полосе."
+      ],
+      "active_seconds": null,
+      "lead_time": null,
+      "estimated_time_seconds": 600,
+      "boxes": [
+        {
+          "index": 1,
+          "label": "D40",
+          "xyxy": [
+            579.456,
+            222.7,
+            663.552,
+            244.97
+          ]
+        },
+        {
+          "index": 2,
+          "label": "D20",
+          "xyxy": [
+            0.0,
+            214.185,
+            1110.528,
+            655.0
+          ]
+        }
+      ],
+      "corrected_after_draft": false
+    },
+    {
+      "id": "REAL-R0046",
+      "sha256": "10bc09c60fa100f80ec7c02a4370ad6bc05f1797a964b7b26d83748400274b31",
+      "width": 957,
+      "height": 1152,
+      "confirmed_in_export": true,
+      "status": "discuss",
+      "reasons": [
+        "У ближней выемки слева виден перепад покрытия. Справа светлая поверхность постепенно сливается с истёртой колеёй, поэтому рамка охватывает участок с наиболее различимой кромкой."
+      ],
+      "active_seconds": null,
+      "lead_time": null,
+      "estimated_time_seconds": 600,
+      "boxes": [
+        {
+          "index": 1,
+          "label": "D20",
+          "xyxy": [
+            0.0,
+            138.24,
+            622.05,
+            1152.0
+          ]
+        },
+        {
+          "index": 2,
+          "label": "D40",
+          "xyxy": [
+            65.076,
+            764.928,
+            221.067,
+            918.144
+          ]
+        }
+      ],
+      "corrected_after_draft": false
+    },
+    {
+      "id": "REAL-R0047",
+      "sha256": "09053144a6fd41250bb96aec840fd741355647f44f4793be713372037e315a98",
+      "width": 1152,
+      "height": 750,
+      "confirmed_in_export": true,
+      "status": "discuss",
+      "reasons": [
+        "Насыпь из грунта и камней закрывает часть покрытия. В ближней зоне различима разрушенная кромка, но границы обеих выемок местами проходят под рыхлым материалом."
+      ],
+      "active_seconds": null,
+      "lead_time": null,
+      "estimated_time_seconds": 600,
+      "boxes": [
+        {
+          "index": 1,
+          "label": "D40",
+          "xyxy": [
+            754.56,
+            577.5,
+            1152.0,
+            750.0
+          ]
+        },
+        {
+          "index": 2,
+          "label": "D40",
+          "xyxy": [
+            797.184,
+            500.25,
+            904.32,
+            545.25
+          ]
+        },
+        {
+          "index": 3,
+          "label": "D20",
+          "xyxy": [
+            408.96,
+            418.5,
+            1152.0,
+            750.0
+          ]
+        }
+      ],
+      "corrected_after_draft": false
+    },
+    {
+      "id": "REAL-R0048",
+      "sha256": "fa267871bbaa958665dd4a740f5ed99a93165d3a67a2175367d31b832b8f00f5",
+      "width": 1152,
+      "height": 785,
+      "confirmed_in_export": true,
+      "status": "accept",
+      "reasons": [],
+      "active_seconds": null,
+      "lead_time": null,
+      "estimated_time_seconds": 600,
+      "boxes": [
+        {
+          "index": 1,
+          "label": "D40",
+          "xyxy": [
+            422.784,
+            487.485,
+            504.576,
+            534.585
+          ]
+        },
+        {
+          "index": 2,
+          "label": "D20",
+          "xyxy": [
+            87.552,
+            302.225,
+            1152.0,
+            712.78
+          ]
+        }
+      ],
+      "corrected_after_draft": false
+    },
+    {
+      "id": "REAL-R0049",
+      "sha256": "30e6fbb69b9433c5884982c05decf4f99350bd7f5bb577b3ea0c0e5239c45a5b",
+      "width": 970,
+      "height": 1152,
+      "confirmed_in_export": true,
+      "status": "discuss",
+      "reasons": [
+        "В центре колеи различимы локальное выкрашивание и несколько коротких кромок. Выше по колее шероховатая поверхность сливается с сеткой, границы возможных мелких выемок там не читаются."
+      ],
+      "active_seconds": null,
+      "lead_time": null,
+      "estimated_time_seconds": 600,
+      "boxes": [
+        {
+          "index": 1,
+          "label": "D20",
+          "xyxy": [
+            0.0,
+            96.768,
+            809.95,
+            1152.0
+          ]
+        },
+        {
+          "index": 2,
+          "label": "D40",
+          "xyxy": [
+            501.49,
+            384.768,
+            603.34,
+            466.56
+          ]
+        }
+      ],
+      "corrected_after_draft": false
+    },
+    {
+      "id": "REAL-R0050",
+      "sha256": "ad738353149d8ae7cd22394b67014e7398c4d84fd49de773dbef837d93eaac00",
+      "width": 1152,
+      "height": 775,
+      "confirmed_in_export": true,
+      "status": "discuss",
+      "reasons": [
+        "Справа видны кромка и камни в выбоине. Слева в той же полосе тёмная прерывистая линия местами сливается с истёртым покрытием."
+      ],
+      "active_seconds": null,
+      "lead_time": null,
+      "estimated_time_seconds": 600,
+      "boxes": [
+        {
+          "index": 1,
+          "label": "D40",
+          "xyxy": [
+            656.64,
+            396.8,
+            880.128,
+            471.975
+          ]
+        },
+        {
+          "index": 2,
+          "label": "D00",
+          "xyxy": [
+            0.0,
+            419.275,
+            486.144,
+            473.525
+          ]
+        },
+        {
+          "index": 3,
+          "label": "D00",
+          "xyxy": [
+            854.784,
+            397.575,
+            1152.0,
+            452.6
+          ]
+        }
+      ],
+      "corrected_after_draft": false
+    },
+    {
+      "id": "REAL-R0052",
+      "sha256": "e2025ae7146cde8c53acf370311ff2a09aa0806d4b325e1fcf42bd7ec473bd58",
+      "width": 1152,
+      "height": 770,
+      "confirmed_in_export": true,
+      "status": "discuss",
+      "reasons": [
+        "Грунт закрывает часть границ двух ближних выемок. Тёмный след дальше по осевой линии попадает в тень, и отдельная кромка там не читается."
+      ],
+      "active_seconds": null,
+      "lead_time": null,
+      "estimated_time_seconds": 600,
+      "boxes": [
+        {
+          "index": 1,
+          "label": "D40",
+          "xyxy": [
+            724.608,
+            593.67,
+            868.608,
+            651.42
+          ]
+        },
+        {
+          "index": 2,
+          "label": "D40",
+          "xyxy": [
+            876.672,
+            582.12,
+            1052.928,
+            649.11
+          ]
+        },
+        {
+          "index": 3,
+          "label": "D20",
+          "xyxy": [
+            288.0,
+            451.99,
+            1152.0,
+            770.0
+          ]
+        }
+      ],
+      "corrected_after_draft": false
+    },
+    {
+      "id": "REAL-R0053",
+      "sha256": "0b3c8c661afcf2c737787d61aac441d6d31067ca96eec1f034e5a34d2ebfee14",
+      "width": 970,
+      "height": 1152,
+      "confirmed_in_export": true,
+      "status": "accept",
+      "reasons": [],
+      "active_seconds": null,
+      "lead_time": null,
+      "estimated_time_seconds": 600,
+      "boxes": [
+        {
+          "index": 1,
+          "label": "D40",
+          "xyxy": [
+            345.32,
+            550.656,
+            471.42,
+            608.256
+          ]
+        },
+        {
+          "index": 2,
+          "label": "D20",
+          "xyxy": [
+            0.0,
+            279.936,
+            970.0,
+            1126.656
+          ]
+        }
+      ],
+      "corrected_after_draft": false
+    },
+    {
+      "id": "REAL-R0054",
+      "sha256": "c191c5331e4d1265423620b1468fda4d16e53e0aeba588b69ee11f23de269706",
+      "width": 1152,
+      "height": 660,
+      "confirmed_in_export": true,
+      "status": "discuss",
+      "reasons": [
+        "Выбоина внизу обрезана кадром. У истёртой осевой линии перемычки между трещинами слева и справа местами видны только на увеличении и остаются прерывистыми."
+      ],
+      "active_seconds": null,
+      "lead_time": null,
+      "estimated_time_seconds": 600,
+      "boxes": [
+        {
+          "index": 1,
+          "label": "D40",
+          "xyxy": [
+            558.72,
+            631.62,
+            692.352,
+            660.0
+          ]
+        },
+        {
+          "index": 2,
+          "label": "D20",
+          "xyxy": [
+            0.0,
+            224.4,
+            1152.0,
+            660.0
+          ]
+        }
+      ],
+      "corrected_after_draft": false
+    },
+    {
+      "id": "REAL-R0055",
+      "sha256": "b3b072f6844ace3ab688373134546fdb7b02c4799aca12c484753216bb4bfc4e",
+      "width": 964,
+      "height": 1152,
+      "confirmed_in_export": true,
+      "status": "accept",
+      "reasons": [],
+      "active_seconds": null,
+      "lead_time": null,
+      "estimated_time_seconds": 600,
+      "boxes": [
+        {
+          "index": 1,
+          "label": "D40",
+          "xyxy": [
+            226.54,
+            755.712,
+            425.124,
+            919.296
+          ]
+        },
+        {
+          "index": 2,
+          "label": "D40",
+          "xyxy": [
+            400.06,
+            548.352,
+            472.36,
+            610.56
+          ]
+        },
+        {
+          "index": 3,
+          "label": "D20",
+          "xyxy": [
+            0.0,
+            137.088,
+            724.928,
+            1152.0
+          ]
+        }
+      ],
+      "corrected_after_draft": false
+    },
+    {
+      "id": "REAL-R0057",
+      "sha256": "681106939c778ec60a24394c75c01a8e5f7aba190780da2bf209cc47bed8f012",
+      "width": 1152,
+      "height": 720,
+      "confirmed_in_export": true,
+      "status": "accept",
+      "reasons": [],
+      "active_seconds": null,
+      "lead_time": null,
+      "estimated_time_seconds": 600,
+      "boxes": [
+        {
+          "index": 1,
+          "label": "D20",
+          "xyxy": [
+            0.0,
+            186.48,
+            1152.0,
+            720.0
+          ]
+        }
+      ],
+      "corrected_after_draft": false
+    },
+    {
+      "id": "REAL-R0058",
+      "sha256": "37bc20d0571c041602394d79b7073db1d0cf78f411467e2a2d2c25a1f06342e0",
+      "width": 970,
+      "height": 1152,
+      "confirmed_in_export": true,
+      "status": "discuss",
+      "reasons": [
+        "Обе полосы трещин различимы. В верхней части диагональные перемычки между полосой у жёлтой линии и основной сеткой размыты перспективой."
+      ],
+      "active_seconds": null,
+      "lead_time": null,
+      "estimated_time_seconds": 600,
+      "boxes": [
+        {
+          "index": 1,
+          "label": "D20",
+          "xyxy": [
+            209.52,
+            64.512,
+            726.53,
+            1152.0
+          ]
+        },
+        {
+          "index": 2,
+          "label": "D20",
+          "xyxy": [
+            207.58,
+            165.888,
+            613.04,
+            528.768
+          ]
+        }
+      ],
+      "corrected_after_draft": false
+    },
+    {
+      "id": "REAL-R0059",
+      "sha256": "51b486a307a3606abf2d3e784babe0f70caa30daff705037e7f775315f30937a",
+      "width": 1152,
+      "height": 755,
+      "confirmed_in_export": true,
+      "status": "discuss",
+      "reasons": [
+        "У жёлтой линии короткие трещины формируют ячейки вокруг тёмного участка. Кромка возможной выемки там сливается с изношенной поверхностью, а тонкая отдельная трещина справа видна прерывисто."
+      ],
+      "active_seconds": null,
+      "lead_time": null,
+      "estimated_time_seconds": 600,
+      "boxes": [
+        {
+          "index": 1,
+          "label": "D20",
+          "xyxy": [
+            448.128,
+            420.535,
+            643.968,
+            586.635
+          ]
+        },
+        {
+          "index": 2,
+          "label": "D10",
+          "xyxy": [
+            693.504,
+            372.97,
+            793.728,
+            524.725
+          ]
+        }
+      ],
+      "corrected_after_draft": false
+    },
+    {
+      "id": "REAL-R0060",
+      "sha256": "615cb0b6d076c238e328742476800ff401e92a8367fc7f4ccff595503c81338f",
+      "width": 1152,
+      "height": 665,
+      "confirmed_in_export": true,
+      "status": "accept",
+      "reasons": [],
+      "active_seconds": null,
+      "lead_time": null,
+      "estimated_time_seconds": 600,
+      "boxes": [
+        {
+          "index": 1,
+          "label": "D20",
+          "xyxy": [
+            732.672,
+            339.15,
+            1152.0,
+            665.0
+          ]
+        },
+        {
+          "index": 2,
+          "label": "D10",
+          "xyxy": [
+            317.952,
+            595.84,
+            632.448,
+            665.0
+          ]
+        }
+      ],
+      "corrected_after_draft": false
+    },
+    {
+      "id": "REAL-R0061",
+      "sha256": "8056b678a0f3ac88c0fb18cd84dbe292108095b7d6c2ac65fef6a72ab3277098",
+      "width": 1152,
+      "height": 760,
+      "confirmed_in_export": true,
+      "status": "accept",
+      "reasons": [],
+      "active_seconds": null,
+      "lead_time": null,
+      "estimated_time_seconds": 600,
+      "boxes": [
+        {
+          "index": 1,
+          "label": "D40",
+          "xyxy": [
+            642.816,
+            362.52,
+            828.288,
+            456.76
+          ]
+        },
+        {
+          "index": 2,
+          "label": "D20",
+          "xyxy": [
+            274.176,
+            290.32,
+            933.12,
+            760.0
+          ]
+        }
+      ],
+      "corrected_after_draft": false
+    },
+    {
+      "id": "REAL-R0062",
+      "sha256": "040e57ba86ede04ee17a617dd4d4bcd4596e378159edeb573fb1913df26fc173",
+      "width": 989,
+      "height": 1152,
+      "confirmed_in_export": true,
+      "status": "discuss",
+      "reasons": [
+        "В правом верхнем углу виден обрезанный отрезок трещины. В крупном плане края полосы отсутствуют, поэтому направление этого отрезка относительно движения определено приблизительно."
+      ],
+      "active_seconds": null,
+      "lead_time": null,
+      "estimated_time_seconds": 600,
+      "boxes": [
+        {
+          "index": 1,
+          "label": "D40",
+          "xyxy": [
+            489.555,
+            495.36,
+            568.675,
+            547.2
+          ]
+        },
+        {
+          "index": 2,
+          "label": "D20",
+          "xyxy": [
+            0.0,
+            165.888,
+            801.09,
+            965.376
+          ]
+        },
+        {
+          "index": 3,
+          "label": "D10",
+          "xyxy": [
+            899.99,
+            0.0,
+            969.22,
+            58.752
+          ]
+        }
+      ],
+      "corrected_after_draft": false
+    },
+    {
+      "id": "REAL-R0063",
+      "sha256": "46aac3eb03b6bf7fd8ea3406dccab23a0770f2e15befd10e28d4987a80632be5",
+      "width": 1152,
+      "height": 636,
+      "confirmed_in_export": true,
+      "status": "discuss",
+      "reasons": [
+        "На повороте две тёмные полосы имеют местами осыпавшуюся кромку. Пыль скрывает границу ближних краёв, а направление диагональных трещин зависит от участка изгиба."
+      ],
+      "active_seconds": null,
+      "lead_time": null,
+      "estimated_time_seconds": 600,
+      "boxes": [
+        {
+          "index": 1,
+          "label": "D40",
+          "xyxy": [
+            464.256,
+            304.644,
+            584.064,
+            330.084
+          ]
+        },
+        {
+          "index": 2,
+          "label": "D40",
+          "xyxy": [
+            639.36,
+            305.916,
+            724.608,
+            342.168
+          ]
+        },
+        {
+          "index": 3,
+          "label": "D10",
+          "xyxy": [
+            337.536,
+            393.048,
+            440.064,
+            636.0
+          ]
+        },
+        {
+          "index": 4,
+          "label": "D10",
+          "xyxy": [
+            508.032,
+            351.708,
+            658.944,
+            490.356
+          ]
+        }
+      ],
+      "corrected_after_draft": false
+    },
+    {
+      "id": "REAL-R0064",
+      "sha256": "b79a39a8ae085406190ae1ceb926731cf455211d53ba11762b27d5355bc0b74f",
+      "width": 1152,
+      "height": 864,
+      "confirmed_in_export": true,
+      "status": "discuss",
+      "reasons": [
+        "Группы трещин лежат по обе стороны жёлтой линии. Часть пересечений видна на краске, а связь через неё и продолжение под тенью справа прослеживаются слабо."
+      ],
+      "active_seconds": null,
+      "lead_time": null,
+      "estimated_time_seconds": 600,
+      "boxes": [
+        {
+          "index": 1,
+          "label": "D20",
+          "xyxy": [
+            455.04,
+            463.104,
+            852.48,
+            768.96
+          ]
+        },
+        {
+          "index": 2,
+          "label": "D20",
+          "xyxy": [
+            840.96,
+            343.872,
+            1152.0,
+            864.0
+          ]
+        },
+        {
+          "index": 3,
+          "label": "D00",
+          "xyxy": [
+            172.8,
+            196.128,
+            737.28,
+            455.328
+          ]
+        }
+      ],
+      "corrected_after_draft": false
+    },
+    {
+      "id": "REAL-R0065",
+      "sha256": "9c9f68e8b046b2f3abfa7a2f18860ba764a34809973392e8d1655b78418225ae",
+      "width": 1152,
+      "height": 775,
+      "confirmed_in_export": true,
+      "status": "discuss",
+      "reasons": [
+        "Выбоина с камнями имеет отчётливую кромку. Тонкие трещины вокруг неё образуют несколько групп, связи которых слева и у нижнего края местами бледнеют."
+      ],
+      "active_seconds": null,
+      "lead_time": null,
+      "estimated_time_seconds": 600,
+      "boxes": [
+        {
+          "index": 1,
+          "label": "D40",
+          "xyxy": [
+            696.96,
+            494.45,
+            1009.152,
+            661.075
+          ]
+        },
+        {
+          "index": 2,
+          "label": "D20",
+          "xyxy": [
+            155.52,
+            286.75,
+            1152.0,
+            775.0
+          ]
+        },
+        {
+          "index": 3,
+          "label": "D10",
+          "xyxy": [
+            161.28,
+            317.75,
+            259.2,
+            396.8
+          ]
+        }
+      ],
+      "corrected_after_draft": false
+    },
+    {
+      "id": "REAL-R0067",
+      "sha256": "624e485c9b70231fb10c6342e6004fc3dfdb12a98185315e9a41d9d8597b73f4",
+      "width": 648,
+      "height": 1152,
+      "confirmed_in_export": true,
+      "status": "discuss",
+      "reasons": [
+        "У поперечной полосы ремонта виден маленький скол с открытой кромкой. Из-за пыли и удалённости трудно отличить фактическую выемку от осыпи на стыке."
+      ],
+      "active_seconds": null,
+      "lead_time": null,
+      "estimated_time_seconds": 600,
+      "boxes": [
+        {
+          "index": 1,
+          "label": "D40",
+          "xyxy": [
+            215.784,
+            684.288,
+            245.592,
+            701.568
+          ]
+        }
+      ],
+      "corrected_after_draft": false
+    },
+    {
+      "id": "REAL-R0068",
+      "sha256": "151377cbd02c02cb3c31573f4003604d7eef2bd640dc1615555989072f42f83c",
+      "width": 550,
+      "height": 385,
+      "confirmed_in_export": true,
+      "status": "accept",
+      "reasons": [],
+      "active_seconds": null,
+      "lead_time": null,
+      "estimated_time_seconds": 600,
+      "boxes": [
+        {
+          "index": 1,
+          "label": "D10",
+          "xyxy": [
+            213.4,
+            319.55,
+            386.65,
+            345.73
+          ]
+        }
+      ],
+      "corrected_after_draft": false
+    },
+    {
+      "id": "REAL-R0069",
+      "sha256": "1eb94c93abedab8931a9b97386bf58920b4e4630fbc1541e45ed4021a1e9e998",
+      "width": 1152,
+      "height": 775,
+      "confirmed_in_export": true,
+      "status": "discuss",
+      "reasons": [
+        "Верхняя поперечная трещина доходит до жёлтой линии. Под разметкой соединение с нижней сеткой различимо только фрагментами."
+      ],
+      "active_seconds": null,
+      "lead_time": null,
+      "estimated_time_seconds": 600,
+      "boxes": [
+        {
+          "index": 1,
+          "label": "D20",
+          "xyxy": [
+            0.0,
+            317.75,
+            1152.0,
+            775.0
+          ]
+        },
+        {
+          "index": 2,
+          "label": "D10",
+          "xyxy": [
+            683.136,
+            122.45,
+            758.016,
+            353.4
+          ]
+        }
+      ],
+      "corrected_after_draft": false
+    },
+    {
+      "id": "REAL-R0070",
+      "sha256": "9eb101dada575ddeacbe1f4a023a03975cbb5383548ac677246ba64888933eb2",
+      "width": 1152,
+      "height": 775,
+      "confirmed_in_export": true,
+      "status": "discuss",
+      "reasons": [
+        "У выбоины видна кромка. Тонкие трещины вокруг неё и правее местами сливаются с фактурой асфальта, поэтому границы сеток приблизительны."
+      ],
+      "active_seconds": null,
+      "lead_time": null,
+      "estimated_time_seconds": 600,
+      "boxes": [
+        {
+          "index": 1,
+          "label": "D40",
+          "xyxy": [
+            243.072,
+            330.15,
+            410.112,
+            398.35
+          ]
+        },
+        {
+          "index": 2,
+          "label": "D20",
+          "xyxy": [
+            0.0,
+            249.55,
+            714.24,
+            626.2
+          ]
+        },
+        {
+          "index": 3,
+          "label": "D20",
+          "xyxy": [
+            755.712,
+            321.625,
+            1152.0,
+            775.0
+          ]
+        }
+      ],
+      "corrected_after_draft": false
+    },
+    {
+      "id": "REAL-R0071",
+      "sha256": "259522d37b1b3ac011f9ed5d803cbdd5445958770006f2f337f6a5453634ab83",
+      "width": 946,
+      "height": 1152,
+      "confirmed_in_export": true,
+      "status": "discuss",
+      "reasons": [
+        "В левой части сетки возле крупной ячейки видны щебень и короткая кромка. Из-за размытия граница локального скола с разрушенной трещиной читается слабо."
+      ],
+      "active_seconds": null,
+      "lead_time": null,
+      "estimated_time_seconds": 600,
+      "boxes": [
+        {
+          "index": 1,
+          "label": "D20",
+          "xyxy": [
+            206.228,
+            210.816,
+            901.538,
+            905.472
+          ]
+        },
+        {
+          "index": 2,
+          "label": "D40",
+          "xyxy": [
+            373.67,
+            638.208,
+            425.7,
+            692.352
+          ]
+        }
+      ],
+      "corrected_after_draft": false
+    },
+    {
+      "id": "REAL-R0072",
+      "sha256": "a7af4a3034edd33b78cfad32bb06350319ad02ea68bf42a4e0df7cd298364839",
+      "width": 1152,
+      "height": 785,
+      "confirmed_in_export": true,
+      "status": "discuss",
+      "reasons": [
+        "Трещины в нижней части соединены в сетку. Вверху поперечная линия местами сливается с истёртой полосой, а начало закрыто автомобилем и его тенью."
+      ],
+      "active_seconds": null,
+      "lead_time": null,
+      "estimated_time_seconds": 600,
+      "boxes": [
+        {
+          "index": 1,
+          "label": "D20",
+          "xyxy": [
+            0.0,
+            235.5,
+            1152.0,
+            785.0
+          ]
+        },
+        {
+          "index": 2,
+          "label": "D10",
+          "xyxy": [
+            550.656,
+            99.695,
+            1152.0,
+            127.955
+          ]
+        },
+        {
+          "index": 3,
+          "label": "D00",
+          "xyxy": [
+            1004.544,
+            18.84,
+            1108.224,
+            233.93
+          ]
+        }
+      ],
+      "corrected_after_draft": false
+    },
+    {
+      "id": "REAL-R0073",
+      "sha256": "7005fae8d93d030fcb6add197ea176ff5db1226b1f7a3199f467b94e218b5bc7",
+      "width": 1152,
+      "height": 765,
+      "confirmed_in_export": true,
+      "status": "discuss",
+      "reasons": [
+        "Две крупные выемки читаются ясно. У жёлтой линии осыпь между двумя мелкими выемками скрывает разделяющую кромку. Левая ближняя выемка частично за кадром."
+      ],
+      "active_seconds": null,
+      "lead_time": null,
+      "estimated_time_seconds": 600,
+      "boxes": [
+        {
+          "index": 1,
+          "label": "D40",
+          "xyxy": [
+            326.016,
+            533.97,
+            595.584,
+            632.655
+          ]
+        },
+        {
+          "index": 2,
+          "label": "D40",
+          "xyxy": [
+            637.056,
+            505.665,
+            1086.336,
+            633.42
+          ]
+        },
+        {
+          "index": 3,
+          "label": "D40",
+          "xyxy": [
+            120.96,
+            459.0,
+            238.464,
+            494.955
+          ]
+        },
+        {
+          "index": 4,
+          "label": "D40",
+          "xyxy": [
+            246.528,
+            446.76,
+            440.064,
+            501.84
+          ]
+        },
+        {
+          "index": 5,
+          "label": "D40",
+          "xyxy": [
+            0.0,
+            631.125,
+            152.064,
+            691.56
+          ]
+        },
+        {
+          "index": 6,
+          "label": "D20",
+          "xyxy": [
+            0.0,
+            365.67,
+            1152.0,
+            765.0
+          ]
+        }
+      ],
+      "corrected_after_draft": false
+    },
+    {
+      "id": "REAL-R0074",
+      "sha256": "5d639a7534293bb840537f1f85de26d9609c39014bda560ac5f06a8bbc97075d",
+      "width": 1152,
+      "height": 765,
+      "confirmed_in_export": true,
+      "status": "accept",
+      "reasons": [],
+      "active_seconds": null,
+      "lead_time": null,
+      "estimated_time_seconds": 600,
+      "boxes": [
+        {
+          "index": 1,
+          "label": "D40",
+          "xyxy": [
+            753.408,
+            592.11,
+            875.52,
+            654.84
+          ]
+        },
+        {
+          "index": 2,
+          "label": "D40",
+          "xyxy": [
+            746.496,
+            550.8,
+            796.032,
+            569.16
+          ]
+        },
+        {
+          "index": 3,
+          "label": "D40",
+          "xyxy": [
+            700.416,
+            531.675,
+            739.584,
+            549.27
+          ]
+        },
+        {
+          "index": 4,
+          "label": "D20",
+          "xyxy": [
+            263.808,
+            324.36,
+            933.12,
+            765.0
+          ]
+        }
+      ],
+      "corrected_after_draft": false
+    },
+    {
+      "id": "REAL-R0075",
+      "sha256": "92558055ff3d7af245749989d9c617d563b45a1dc4de592706d65f61ede474d5",
+      "width": 1152,
+      "height": 770,
+      "confirmed_in_export": true,
+      "status": "accept",
+      "reasons": [],
+      "active_seconds": null,
+      "lead_time": null,
+      "estimated_time_seconds": 600,
+      "boxes": [
+        {
+          "index": 1,
+          "label": "D20",
+          "xyxy": [
+            0.0,
+            381.15,
+            1022.976,
+            546.7
+          ]
+        },
+        {
+          "index": 2,
+          "label": "D20",
+          "xyxy": [
+            529.92,
+            579.04,
+            1152.0,
+            770.0
+          ]
+        }
+      ],
+      "corrected_after_draft": false
+    },
+    {
+      "id": "REAL-R0076",
+      "sha256": "9d5e8f0a0880673e5449a6bd953c7f251a2f76317a09ddd639daf4b528b9cf4e",
+      "width": 1152,
+      "height": 685,
+      "confirmed_in_export": true,
+      "status": "discuss",
+      "reasons": [
+        "Слева и ближе к центру видны неглубокие выемки с короткими кромками. Между ними проходит полоса выкрашивания, у которой трудно проследить границу."
+      ],
+      "active_seconds": null,
+      "lead_time": null,
+      "estimated_time_seconds": 600,
+      "boxes": [
+        {
+          "index": 1,
+          "label": "D40",
+          "xyxy": [
+            78.336,
+            571.975,
+            187.776,
+            605.54
+          ]
+        },
+        {
+          "index": 2,
+          "label": "D40",
+          "xyxy": [
+            298.368,
+            553.48,
+            414.72,
+            585.675
+          ]
+        },
+        {
+          "index": 3,
+          "label": "D20",
+          "xyxy": [
+            167.04,
+            545.945,
+            506.88,
+            595.265
+          ]
+        },
+        {
+          "index": 4,
+          "label": "D20",
+          "xyxy": [
+            740.736,
+            499.365,
+            1009.152,
+            532.245
+          ]
+        }
+      ],
+      "corrected_after_draft": false
+    },
+    {
+      "id": "REAL-R0077",
+      "sha256": "9799aaf9f047ff823a6454b4395edbd51182c56971a56d5c40e136f4670b1cb0",
+      "width": 1152,
+      "height": 760,
+      "confirmed_in_export": true,
+      "status": "discuss",
+      "reasons": [
+        "Вдоль жёлтой разметки ячейки отчётливы. Справа внизу трещины слабые, и на увеличении соединения мелких ячеек видны только фрагментами."
+      ],
+      "active_seconds": null,
+      "lead_time": null,
+      "estimated_time_seconds": 600,
+      "boxes": [
+        {
+          "index": 1,
+          "label": "D20",
+          "xyxy": [
+            0.0,
+            82.08,
+            1152.0,
+            611.04
+          ]
+        },
+        {
+          "index": 2,
+          "label": "D20",
+          "xyxy": [
+            967.68,
+            501.6,
+            1152.0,
+            760.0
+          ]
+        }
+      ],
+      "corrected_after_draft": false
+    },
+    {
+      "id": "REAL-R0079",
+      "sha256": "4578af10a4ce559a8812f686d8c16b7e27ad2e0e50c27b5862e2c4088df2ca5e",
+      "width": 983,
+      "height": 1152,
+      "confirmed_in_export": true,
+      "status": "discuss",
+      "reasons": [
+        "Ближняя и дальняя сетки различимы. Светлая полоска у ноги человека имеет размытый край, поэтому глубину и наличие локальной выемки по этому кадру определить трудно."
+      ],
+      "active_seconds": null,
+      "lead_time": null,
+      "estimated_time_seconds": 600,
+      "boxes": [
+        {
+          "index": 1,
+          "label": "D20",
+          "xyxy": [
+            200.532,
+            711.936,
+            501.33,
+            1097.856
+          ]
+        },
+        {
+          "index": 2,
+          "label": "D20",
+          "xyxy": [
+            424.656,
+            232.704,
+            708.743,
+            536.832
+          ]
+        },
+        {
+          "index": 3,
+          "label": "D00",
+          "xyxy": [
+            258.529,
+            396.288,
+            312.594,
+            518.4
+          ]
+        }
+      ],
+      "corrected_after_draft": false
+    },
+    {
+      "id": "REAL-R0080",
+      "sha256": "bb0916cb3cb4fa3fbed4cabb7554acf72d165b4386da5596b0cecc1f6bed5385",
+      "width": 432,
+      "height": 383,
+      "confirmed_in_export": true,
+      "status": "discuss",
+      "reasons": [
+        "В левой части кадра видны тонкие пересечения, но из-за низкого разрешения часть перемычек теряется. Связь ближней продольной трещины с дальней сеткой неясна."
+      ],
+      "active_seconds": null,
+      "lead_time": null,
+      "estimated_time_seconds": 600,
+      "boxes": [
+        {
+          "index": 1,
+          "label": "D20",
+          "xyxy": [
+            0.0,
+            127.156,
+            142.56,
+            219.842
+          ]
+        },
+        {
+          "index": 2,
+          "label": "D00",
+          "xyxy": [
+            0.0,
+            206.82,
+            62.208,
+            256.993
+          ]
+        }
+      ],
+      "corrected_after_draft": false
+    },
+    {
+      "id": "REAL-R0082",
+      "sha256": "829a8af4696d9b71f142c632c0a0aa19c21c7c4306aa1eeab9171a5340d0a3b2",
+      "width": 1152,
+      "height": 655,
+      "confirmed_in_export": true,
+      "status": "discuss",
+      "reasons": [
+        "Кромки нижней сетки смещены. В самом тёмном участке виден локальный скол, но граница выемки с раскрытой трещиной читается слабо. Дальний продольный след частично закрыт грунтом."
+      ],
+      "active_seconds": null,
+      "lead_time": null,
+      "estimated_time_seconds": 600,
+      "boxes": [
+        {
+          "index": 1,
+          "label": "D20",
+          "xyxy": [
+            0.0,
+            370.075,
+            1034.496,
+            655.0
+          ]
+        },
+        {
+          "index": 2,
+          "label": "D00",
+          "xyxy": [
+            142.848,
+            343.22,
+            837.504,
+            415.27
+          ]
+        },
+        {
+          "index": 3,
+          "label": "D40",
+          "xyxy": [
+            709.632,
+            446.055,
+            821.376,
+            487.32
+          ]
+        }
+      ],
+      "corrected_after_draft": false
+    }
+  ],
+  "B": [
+    {
+      "id": "REAL-R0001",
+      "sha256": "508d8df99a31beed22058d433ac0fcc361ad9c278df870e8bf787672d90ae65b",
+      "width": 1152,
+      "height": 710,
+      "confirmed_in_export": true,
+      "status": "discuss",
+      "reasons": [
+        "Две сетки в переднем плане различимы. У небольшой тёмной дуги вдалеке справа от оси даже при увеличении не читается полный край возможной выемки."
+      ],
+      "active_seconds": null,
+      "lead_time": null,
+      "estimated_time_seconds": null,
+      "boxes": [
+        {
+          "index": 1,
+          "label": "D20",
+          "xyxy": [
+            0.0,
+            539.6,
+            322.56,
+            710.0
+          ]
+        },
+        {
+          "index": 2,
+          "label": "D20",
+          "xyxy": [
+            506.88,
+            482.8,
+            840.96,
+            710.0
+          ]
+        }
+      ],
+      "corrected_after_draft": false
+    },
+    {
+      "id": "REAL-R0002",
+      "sha256": "41683ff9a035ea3caeb9bddb6faccb9d880c65cfea025a2359a8a13dd46a1540",
+      "width": 1152,
+      "height": 750,
+      "confirmed_in_export": true,
+      "status": "accept",
+      "reasons": [],
+      "active_seconds": null,
+      "lead_time": null,
+      "estimated_time_seconds": null,
+      "boxes": [
+        {
+          "index": 1,
+          "label": "D40",
+          "xyxy": [
+            541.44,
+            480.0,
+            794.88,
+            600.0
+          ]
+        },
+        {
+          "index": 2,
+          "label": "D20",
+          "xyxy": [
+            0.0,
+            517.5,
+            541.44,
+            667.5
+          ]
+        },
+        {
+          "index": 3,
+          "label": "D20",
+          "xyxy": [
+            714.24,
+            442.5,
+            1152.0,
+            750.0
+          ]
+        }
+      ],
+      "corrected_after_draft": false
+    },
+    {
+      "id": "REAL-R0003",
+      "sha256": "7a42b2afc58e14e6c6ff214fd4d33157b55e2478af735520ff38053f66834eb9",
+      "width": 1152,
+      "height": 780,
+      "confirmed_in_export": true,
+      "status": "discuss",
+      "reasons": [
+        "Обе зоны потери материала имеют видимую кромку. Связанные трещины проходят почти через всё полотно, несколько слабых соединений возле правого края и верхней выбоины затрудняют уточнение границ сети."
+      ],
+      "active_seconds": null,
+      "lead_time": null,
+      "estimated_time_seconds": null,
+      "boxes": [
+        {
+          "index": 1,
+          "label": "D40",
+          "xyxy": [
+            357.12,
+            124.8,
+            610.56,
+            241.8
+          ]
+        },
+        {
+          "index": 2,
+          "label": "D40",
+          "xyxy": [
+            408.96,
+            386.1,
+            529.92,
+            444.6
+          ]
+        },
+        {
+          "index": 3,
+          "label": "D20",
+          "xyxy": [
+            0.0,
+            85.8,
+            1152.0,
+            748.8
+          ]
+        }
+      ],
+      "corrected_after_draft": false
+    },
+    {
+      "id": "REAL-R0004",
+      "sha256": "ff3af1d3e5d07fdf86dd22899748a6bc1a002fc6f78902ec27f584c5131aad47",
+      "width": 1152,
+      "height": 740,
+      "confirmed_in_export": true,
+      "status": "discuss",
+      "reasons": [
+        "У осевой линии виден скол с открытым основанием. Слабые трещины слева от него местами теряются в зернистом покрытии, поэтому примыкание левого участка к основной сетке неясно."
+      ],
+      "active_seconds": null,
+      "lead_time": null,
+      "estimated_time_seconds": null,
+      "boxes": [
+        {
+          "index": 1,
+          "label": "D40",
+          "xyxy": [
+            800.64,
+            455.1,
+            1077.12,
+            525.4
+          ]
+        },
+        {
+          "index": 2,
+          "label": "D20",
+          "xyxy": [
+            368.64,
+            318.2,
+            1128.96,
+            592.0
+          ]
+        },
+        {
+          "index": 3,
+          "label": "D00",
+          "xyxy": [
+            0.0,
+            392.2,
+            311.04,
+            481.0
+          ]
+        }
+      ],
+      "corrected_after_draft": false
+    },
+    {
+      "id": "REAL-R0005",
+      "sha256": "9af9f779480edfefb66b89c2e04cae2884e357b5e214ca3d7ce71cf00357567f",
+      "width": 934,
+      "height": 1152,
+      "confirmed_in_export": true,
+      "status": "discuss",
+      "reasons": [
+        "Основная сетка видна от переднего плана до середины полосы. Слева продольные разрывы местами исчезают на изношенном покрытии, поэтому их дальнюю границу трудно провести."
+      ],
+      "active_seconds": null,
+      "lead_time": null,
+      "estimated_time_seconds": null,
+      "boxes": [
+        {
+          "index": 1,
+          "label": "D20",
+          "xyxy": [
+            0.0,
+            305.28,
+            658.47,
+            1152.0
+          ]
+        },
+        {
+          "index": 2,
+          "label": "D00",
+          "xyxy": [
+            84.06,
+            207.36,
+            345.58,
+            414.72
+          ]
+        },
+        {
+          "index": 3,
+          "label": "D00",
+          "xyxy": [
+            677.15,
+            149.76,
+            705.17,
+            247.68
+          ]
+        }
+      ],
+      "corrected_after_draft": false
+    },
+    {
+      "id": "REAL-R0006",
+      "sha256": "0d976bec78d8621a1da5b930379a33e1a25ea5c558fc3665620331d638c9ec04",
+      "width": 1152,
+      "height": 760,
+      "confirmed_in_export": true,
+      "status": "discuss",
+      "reasons": [
+        "У крупной обрезанной снизу выбоины хорошо видна левая кромка. Справа основание постепенно переходит в участок с потерей зерна, поэтому правая граница приблизительна."
+      ],
+      "active_seconds": null,
+      "lead_time": null,
+      "estimated_time_seconds": null,
+      "boxes": [
+        {
+          "index": 1,
+          "label": "D40",
+          "xyxy": [
+            408.96,
+            532.0,
+            829.44,
+            760.0
+          ]
+        },
+        {
+          "index": 2,
+          "label": "D20",
+          "xyxy": [
+            46.08,
+            182.4,
+            1152.0,
+            760.0
+          ]
+        },
+        {
+          "index": 3,
+          "label": "D00",
+          "xyxy": [
+            0.0,
+            342.0,
+            138.24,
+            425.6
+          ]
+        }
+      ],
+      "corrected_after_draft": false
+    },
+    {
+      "id": "REAL-R0007",
+      "sha256": "23ebf3591412a34c8e372f4228ebc4a9bdcc98f4b357c3c8fc6bb779d118f420",
+      "width": 1152,
+      "height": 755,
+      "confirmed_in_export": true,
+      "status": "discuss",
+      "reasons": [
+        "Скол у осевой разметки раскрыт по верхнему уступу. Внизу видимое основание смешивается с зернистым износом, поэтому нижняя и правая границы выбоины менее чёткие."
+      ],
+      "active_seconds": null,
+      "lead_time": null,
+      "estimated_time_seconds": null,
+      "boxes": [
+        {
+          "index": 1,
+          "label": "D40",
+          "xyxy": [
+            120.96,
+            339.75,
+            748.8,
+            755.0
+          ]
+        },
+        {
+          "index": 2,
+          "label": "D20",
+          "xyxy": [
+            0.0,
+            385.05,
+            449.28,
+            755.0
+          ]
+        },
+        {
+          "index": 3,
+          "label": "D20",
+          "xyxy": [
+            0.0,
+            0.0,
+            979.2,
+            407.7
+          ]
+        }
+      ],
+      "corrected_after_draft": false
+    },
+    {
+      "id": "REAL-R0008",
+      "sha256": "526898db0933cceb5288bc3e3625f4c8def8dabf3e6584e66d7544ad06897324",
+      "width": 1152,
+      "height": 648,
+      "confirmed_in_export": true,
+      "status": "discuss",
+      "reasons": [
+        "У жёлтой линии есть выкрашенный участок с уступом. У небольшой тёмной щербины ближе к левой обочине даже при увеличении не читается отдельная кромка по всему контуру."
+      ],
+      "active_seconds": null,
+      "lead_time": null,
+      "estimated_time_seconds": null,
+      "boxes": [
+        {
+          "index": 1,
+          "label": "D40",
+          "xyxy": [
+            529.92,
+            511.92,
+            650.88,
+            615.6
+          ]
+        },
+        {
+          "index": 2,
+          "label": "D20",
+          "xyxy": [
+            264.96,
+            401.76,
+            760.32,
+            648.0
+          ]
+        },
+        {
+          "index": 3,
+          "label": "D20",
+          "xyxy": [
+            956.16,
+            246.24,
+            1152.0,
+            505.44
+          ]
+        }
+      ],
+      "corrected_after_draft": false
+    },
+    {
+      "id": "REAL-R0009",
+      "sha256": "44cb9b150cf0bc11e28af211637313e7faf23675bbb4bfe5c67deef66e31bed7",
+      "width": 455,
+      "height": 442,
+      "confirmed_in_export": true,
+      "status": "discuss",
+      "reasons": [
+        "По обеим поперечным сторонам старого ремонта видны раскрытые неровные трещины. Нижний конец правой трещины теряется там, где шов светлеет и сливается с фактурой заплаты."
+      ],
+      "active_seconds": null,
+      "lead_time": null,
+      "estimated_time_seconds": null,
+      "boxes": [
+        {
+          "index": 1,
+          "label": "D10",
+          "xyxy": [
+            95.55,
+            139.23,
+            159.25,
+            442.0
+          ]
+        },
+        {
+          "index": 2,
+          "label": "D10",
+          "xyxy": [
+            304.85,
+            141.44,
+            366.275,
+            377.91
+          ]
+        },
+        {
+          "index": 3,
+          "label": "D00",
+          "xyxy": [
+            0.0,
+            35.36,
+            159.25,
+            66.3
+          ]
+        }
+      ],
+      "corrected_after_draft": false
+    },
+    {
+      "id": "REAL-R0010",
+      "sha256": "e2e2f72959de2ab462297f6d5c50d0634c17ae418c75b58ffd1742b937b654c0",
+      "width": 951,
+      "height": 1152,
+      "confirmed_in_export": true,
+      "status": "discuss",
+      "reasons": [
+        "На переднем плане две продольные линии соединены несколькими поперечными. На правой стороне поворота слабая связка у изношенной полосы не позволяет уверенно объединить её с основной сетью."
+      ],
+      "active_seconds": null,
+      "lead_time": null,
+      "estimated_time_seconds": null,
+      "boxes": [
+        {
+          "index": 1,
+          "label": "D20",
+          "xyxy": [
+            0.0,
+            207.36,
+            951.0,
+            1117.44
+          ]
+        },
+        {
+          "index": 2,
+          "label": "D20",
+          "xyxy": [
+            551.58,
+            207.36,
+            951.0,
+            495.36
+          ]
+        }
+      ],
+      "corrected_after_draft": false
+    },
+    {
+      "id": "REAL-R0011",
+      "sha256": "1a2c014eabfe4557e5db084c575d2a9b350841896df0ee62c3fc31be7e73e5ea",
+      "width": 976,
+      "height": 1152,
+      "confirmed_in_export": true,
+      "status": "discuss",
+      "reasons": [
+        "Справа видны скол и обнажившееся основание. Разрушение обрезано кадром, а нижняя граница местами сливается с зернистой поверхностью."
+      ],
+      "active_seconds": null,
+      "lead_time": null,
+      "estimated_time_seconds": null,
+      "boxes": [
+        {
+          "index": 1,
+          "label": "D40",
+          "xyxy": [
+            722.24,
+            345.6,
+            976.0,
+            449.28
+          ]
+        },
+        {
+          "index": 2,
+          "label": "D20",
+          "xyxy": [
+            224.48,
+            213.12,
+            976.0,
+            558.72
+          ]
+        },
+        {
+          "index": 3,
+          "label": "D10",
+          "xyxy": [
+            629.52,
+            708.48,
+            946.72,
+            1117.44
+          ]
+        },
+        {
+          "index": 4,
+          "label": "D00",
+          "xyxy": [
+            644.16,
+            622.08,
+            761.28,
+            714.24
+          ]
+        }
+      ],
+      "corrected_after_draft": false
+    },
+    {
+      "id": "REAL-R0012",
+      "sha256": "ec04c33cab6f927df9d45bd83b516d9e8cd210add61c424f04b229ecf9c510ed",
+      "width": 1152,
+      "height": 696,
+      "confirmed_in_export": true,
+      "status": "accept",
+      "reasons": [],
+      "active_seconds": null,
+      "lead_time": null,
+      "estimated_time_seconds": null,
+      "boxes": [
+        {
+          "index": 1,
+          "label": "D40",
+          "xyxy": [
+            581.76,
+            410.64,
+            791.424,
+            490.68
+          ]
+        },
+        {
+          "index": 2,
+          "label": "D20",
+          "xyxy": [
+            0.0,
+            187.92,
+            1152.0,
+            696.0
+          ]
+        },
+        {
+          "index": 3,
+          "label": "D10",
+          "xyxy": [
+            144.0,
+            170.52,
+            264.96,
+            292.32
+          ]
+        }
+      ],
+      "corrected_after_draft": false
+    },
+    {
+      "id": "REAL-R0013",
+      "sha256": "a2c148e21541982c7b6c2b42bab8b8914ac1ed5638e6df02dc0dcf4afbfd1ee5",
+      "width": 1152,
+      "height": 775,
+      "confirmed_in_export": true,
+      "status": "accept",
+      "reasons": [],
+      "active_seconds": null,
+      "lead_time": null,
+      "estimated_time_seconds": null,
+      "boxes": [
+        {
+          "index": 1,
+          "label": "D40",
+          "xyxy": [
+            547.2,
+            255.75,
+            840.96,
+            410.75
+          ]
+        },
+        {
+          "index": 2,
+          "label": "D20",
+          "xyxy": [
+            0.0,
+            124.0,
+            1152.0,
+            689.75
+          ]
+        }
+      ],
+      "corrected_after_draft": false
+    },
+    {
+      "id": "REAL-R0014",
+      "sha256": "a69f834515f8cc696cc33bb9bd40d975b20cae352d677e74049ede8e47dae9d8",
+      "width": 964,
+      "height": 1152,
+      "confirmed_in_export": true,
+      "status": "discuss",
+      "reasons": [
+        "Выбоина в колее и скол у нижней границы имеют видимую кромку. У маленького тёмного кольца выше в колее форма читается, но глубину и потерю материала по снимку определить трудно."
+      ],
+      "active_seconds": null,
+      "lead_time": null,
+      "estimated_time_seconds": null,
+      "boxes": [
+        {
+          "index": 1,
+          "label": "D40",
+          "xyxy": [
+            525.38,
+            432.0,
+            599.608,
+            466.56
+          ]
+        },
+        {
+          "index": 2,
+          "label": "D40",
+          "xyxy": [
+            101.22,
+            1088.64,
+            212.08,
+            1152.0
+          ]
+        },
+        {
+          "index": 3,
+          "label": "D20",
+          "xyxy": [
+            125.32,
+            253.44,
+            626.6,
+            1128.96
+          ]
+        }
+      ],
+      "corrected_after_draft": false
+    },
+    {
+      "id": "REAL-R0015",
+      "sha256": "e7016f4b35bb0a965ba4f871ddd9be089241c9fce7cc8ce2267915ffe3055d73",
+      "width": 970,
+      "height": 1152,
+      "confirmed_in_export": true,
+      "status": "accept",
+      "reasons": [],
+      "active_seconds": null,
+      "lead_time": null,
+      "estimated_time_seconds": null,
+      "boxes": [
+        {
+          "index": 1,
+          "label": "D20",
+          "xyxy": [
+            82.45,
+            210.816,
+            688.7,
+            1152.0
+          ]
+        },
+        {
+          "index": 2,
+          "label": "D00",
+          "xyxy": [
+            0.0,
+            320.256,
+            407.4,
+            616.32
+          ]
+        }
+      ],
+      "corrected_after_draft": false
+    },
+    {
+      "id": "REAL-R0016",
+      "sha256": "b4542fa49e081822bb9d4d060e316ae53c5660bc836d0255a7c31b48c43c3e4a",
+      "width": 1152,
+      "height": 780,
+      "confirmed_in_export": true,
+      "status": "discuss",
+      "reasons": [
+        "В ближней сетке выделен вылом с видимым уступом. У дальнего повреждения поперёк жёлтой линии края размыты перспективой, особенно справа."
+      ],
+      "active_seconds": null,
+      "lead_time": null,
+      "estimated_time_seconds": null,
+      "boxes": [
+        {
+          "index": 1,
+          "label": "D40",
+          "xyxy": [
+            357.12,
+            386.1,
+            610.56,
+            507.0
+          ]
+        },
+        {
+          "index": 2,
+          "label": "D40",
+          "xyxy": [
+            869.76,
+            120.9,
+            1059.84,
+            175.5
+          ]
+        },
+        {
+          "index": 3,
+          "label": "D20",
+          "xyxy": [
+            0.0,
+            265.2,
+            829.44,
+            780.0
+          ]
+        },
+        {
+          "index": 4,
+          "label": "D20",
+          "xyxy": [
+            512.64,
+            456.3,
+            864.0,
+            780.0
+          ]
+        }
+      ],
+      "corrected_after_draft": false
+    },
+    {
+      "id": "REAL-R0017",
+      "sha256": "cf16dd842d10813471ac9d723f6724ca2ba9d4746746074002ad30b143417f7a",
+      "width": 1152,
+      "height": 864,
+      "confirmed_in_export": true,
+      "status": "discuss",
+      "reasons": [
+        "У осевой линии в начале разрыва видно открытое основание. Правая граница вылома постепенно сливается с широкой просадкой, под общей просадкой отдельную выбоину не размечал."
+      ],
+      "active_seconds": null,
+      "lead_time": null,
+      "estimated_time_seconds": null,
+      "boxes": [
+        {
+          "index": 1,
+          "label": "D40",
+          "xyxy": [
+            334.08,
+            339.552,
+            449.28,
+            406.08
+          ]
+        },
+        {
+          "index": 2,
+          "label": "D20",
+          "xyxy": [
+            0.0,
+            336.96,
+            921.6,
+            864.0
+          ]
+        },
+        {
+          "index": 3,
+          "label": "D10",
+          "xyxy": [
+            673.92,
+            367.2,
+            777.6,
+            432.0
+          ]
+        }
+      ],
+      "corrected_after_draft": false
+    },
+    {
+      "id": "REAL-R0018",
+      "sha256": "70f1a3388084844b405ed6109f53f03f657ce3c31dbffdb5f3bf1601f1939647",
+      "width": 940,
+      "height": 1152,
+      "confirmed_in_export": true,
+      "status": "discuss",
+      "reasons": [
+        "У дальнего углубления различимы край и дно. В ближнем ремонте светлая зона плоская, а у небольшой щербины наверху этой зоны заметна только одна сторона возможного вылома."
+      ],
+      "active_seconds": null,
+      "lead_time": null,
+      "estimated_time_seconds": null,
+      "boxes": [
+        {
+          "index": 1,
+          "label": "D40",
+          "xyxy": [
+            465.3,
+            343.296,
+            517.0,
+            357.12
+          ]
+        },
+        {
+          "index": 2,
+          "label": "D20",
+          "xyxy": [
+            0.0,
+            311.04,
+            940.0,
+            1152.0
+          ]
+        },
+        {
+          "index": 3,
+          "label": "D00",
+          "xyxy": [
+            0.0,
+            299.52,
+            244.4,
+            368.64
+          ]
+        }
+      ],
+      "corrected_after_draft": false
+    },
+    {
+      "id": "REAL-R0019",
+      "sha256": "b7e318d6f144b743e535e5fad9e7f3546f50cb0929ea6933353c4c11b1e3005b",
+      "width": 951,
+      "height": 1152,
+      "confirmed_in_export": true,
+      "status": "discuss",
+      "reasons": [
+        "В ближней сетке виден скол с дном. У мелких тёмных штрихов дальше вдоль колеи при увеличении различимы трещины, но контуры возможных выломов сливаются с фактурой."
+      ],
+      "active_seconds": null,
+      "lead_time": null,
+      "estimated_time_seconds": null,
+      "boxes": [
+        {
+          "index": 1,
+          "label": "D40",
+          "xyxy": [
+            408.93,
+            655.488,
+            470.745,
+            708.48
+          ]
+        },
+        {
+          "index": 2,
+          "label": "D20",
+          "xyxy": [
+            0.0,
+            178.56,
+            694.23,
+            1152.0
+          ]
+        }
+      ],
+      "corrected_after_draft": false
+    },
+    {
+      "id": "REAL-R0020",
+      "sha256": "5b6c3f7f9fdf9e94aeeb06b670dc2c4109f861213bae6dca1df57360d7dcee48",
+      "width": 957,
+      "height": 1152,
+      "confirmed_in_export": true,
+      "status": "discuss",
+      "reasons": [
+        "Ближние продольные и поперечные трещины образуют сетку. Тёмный участок на повороте частично совпадает с тенью дерева и не даёт уверенно провести край возможного вылома."
+      ],
+      "active_seconds": null,
+      "lead_time": null,
+      "estimated_time_seconds": null,
+      "boxes": [
+        {
+          "index": 1,
+          "label": "D20",
+          "xyxy": [
+            205.755,
+            374.4,
+            918.72,
+            1105.92
+          ]
+        },
+        {
+          "index": 2,
+          "label": "D00",
+          "xyxy": [
+            483.285,
+            261.504,
+            516.78,
+            305.28
+          ]
+        }
+      ],
+      "corrected_after_draft": false
+    },
+    {
+      "id": "REAL-R0021",
+      "sha256": "a4fa9c1aa1281d6de57ab792449181a92a7880c4cd379a5fe6fb3fedd0730d93",
+      "width": 983,
+      "height": 1152,
+      "confirmed_in_export": true,
+      "status": "discuss",
+      "reasons": [
+        "Широкая связанная сетка видна хорошо. Отдельная продолговатая отметина на жёлтой разметке может быть повреждённым элементом разметки, у неё не читается излом самого покрытия."
+      ],
+      "active_seconds": null,
+      "lead_time": null,
+      "estimated_time_seconds": null,
+      "boxes": [
+        {
+          "index": 1,
+          "label": "D20",
+          "xyxy": [
+            0.0,
+            201.6,
+            697.93,
+            1152.0
+          ]
+        }
+      ],
+      "corrected_after_draft": false
+    },
+    {
+      "id": "REAL-R0022",
+      "sha256": "49a4da674bbba3dc3720dc2a51121a4bc1f51e6ed6add77a5ac37b06ddc285e3",
+      "width": 1152,
+      "height": 780,
+      "confirmed_in_export": true,
+      "status": "accept",
+      "reasons": [],
+      "active_seconds": null,
+      "lead_time": null,
+      "estimated_time_seconds": null,
+      "boxes": [
+        {
+          "index": 1,
+          "label": "D20",
+          "xyxy": [
+            0.0,
+            50.7,
+            1117.44,
+            780.0
+          ]
+        }
+      ],
+      "corrected_after_draft": false
+    },
+    {
+      "id": "REAL-R0023",
+      "sha256": "8c9045cc85452807dd7dc81d38b5edc33d3a27e8c1050b602cbf758ca881073b",
+      "width": 1152,
+      "height": 636,
+      "confirmed_in_export": true,
+      "status": "accept",
+      "reasons": [],
+      "active_seconds": null,
+      "lead_time": null,
+      "estimated_time_seconds": null,
+      "boxes": [
+        {
+          "index": 1,
+          "label": "D40",
+          "xyxy": [
+            437.76,
+            181.26,
+            748.8,
+            238.5
+          ]
+        },
+        {
+          "index": 2,
+          "label": "D20",
+          "xyxy": [
+            0.0,
+            190.8,
+            1152.0,
+            636.0
+          ]
+        },
+        {
+          "index": 3,
+          "label": "D00",
+          "xyxy": [
+            0.0,
+            146.28,
+            426.24,
+            273.48
+          ]
+        }
+      ],
+      "corrected_after_draft": false
+    },
+    {
+      "id": "REAL-R0024",
+      "sha256": "a1f15f7e23a5676b7aba2cecf62d5368bc10b81f74f340a750b2abd355e73f10",
+      "width": 964,
+      "height": 1152,
+      "confirmed_in_export": true,
+      "status": "discuss",
+      "reasons": [
+        "Связанная сетка под осевой линией различима. Ближе к камере между фрагментами продольной трещины имеются слабо читаемые промежутки, поэтому фрагменты отмечены отдельными рамками."
+      ],
+      "active_seconds": null,
+      "lead_time": null,
+      "estimated_time_seconds": null,
+      "boxes": [
+        {
+          "index": 1,
+          "label": "D20",
+          "xyxy": [
+            0.0,
+            213.12,
+            964.0,
+            645.12
+          ]
+        },
+        {
+          "index": 2,
+          "label": "D00",
+          "xyxy": [
+            0.0,
+            884.736,
+            157.132,
+            921.6
+          ]
+        },
+        {
+          "index": 3,
+          "label": "D00",
+          "xyxy": [
+            154.24,
+            866.304,
+            457.9,
+            961.92
+          ]
+        },
+        {
+          "index": 4,
+          "label": "D00",
+          "xyxy": [
+            482.0,
+            919.296,
+            659.376,
+            959.616
+          ]
+        },
+        {
+          "index": 5,
+          "label": "D00",
+          "xyxy": [
+            0.0,
+            806.4,
+            91.58,
+            857.088
+          ]
+        }
+      ],
+      "corrected_after_draft": false
+    },
+    {
+      "id": "REAL-R0025",
+      "sha256": "0005a37a58deccf67b993faa34fbda73441e66864eb775264ef0f86d36849de0",
+      "width": 1152,
+      "height": 780,
+      "confirmed_in_export": true,
+      "status": "discuss",
+      "reasons": [
+        "На дальней полосе виден вылом с неровным уступом. В нижней правой сетке трещин местное выкрашивание видно, но у него трудно выделить отдельный контур."
+      ],
+      "active_seconds": null,
+      "lead_time": null,
+      "estimated_time_seconds": null,
+      "boxes": [
+        {
+          "index": 1,
+          "label": "D40",
+          "xyxy": [
+            823.68,
+            15.6,
+            961.92,
+            70.2
+          ]
+        },
+        {
+          "index": 2,
+          "label": "D20",
+          "xyxy": [
+            518.4,
+            0.0,
+            1152.0,
+            187.2
+          ]
+        },
+        {
+          "index": 3,
+          "label": "D20",
+          "xyxy": [
+            0.0,
+            163.8,
+            1152.0,
+            780.0
+          ]
+        }
+      ],
+      "corrected_after_draft": false
+    },
+    {
+      "id": "REAL-R0026",
+      "sha256": "4dfe90b821a261887500c727bbc17743f4ad48670a9ce8387dc785bac438d1ce",
+      "width": 989,
+      "height": 1152,
+      "confirmed_in_export": true,
+      "status": "accept",
+      "reasons": [],
+      "active_seconds": null,
+      "lead_time": null,
+      "estimated_time_seconds": null,
+      "boxes": [
+        {
+          "index": 1,
+          "label": "D20",
+          "xyxy": [
+            79.12,
+            0.0,
+            909.88,
+            581.76
+          ]
+        },
+        {
+          "index": 2,
+          "label": "D10",
+          "xyxy": [
+            593.4,
+            720.0,
+            860.43,
+            817.92
+          ]
+        },
+        {
+          "index": 3,
+          "label": "D00",
+          "xyxy": [
+            684.388,
+            804.096,
+            743.728,
+            1054.08
+          ]
+        }
+      ],
+      "corrected_after_draft": false
+    },
+    {
+      "id": "REAL-R0028",
+      "sha256": "fdc19f23db941a8672fe873071e7c8882d776de42c31c13c03d4e3afb8ec1e8e",
+      "width": 970,
+      "height": 1152,
+      "confirmed_in_export": true,
+      "status": "discuss",
+      "reasons": [
+        "В центре сетки виден небольшой вылом под кромкой. Светлые участки ниже распадаются на несколько пятен выкрашивания, у самого дальнего участка заметны тёмные линии по краям старого ремонта."
+      ],
+      "active_seconds": null,
+      "lead_time": null,
+      "estimated_time_seconds": null,
+      "boxes": [
+        {
+          "index": 1,
+          "label": "D20",
+          "xyxy": [
+            208.55,
+            86.4,
+            601.4,
+            1152.0
+          ]
+        },
+        {
+          "index": 2,
+          "label": "D40",
+          "xyxy": [
+            417.1,
+            499.968,
+            460.75,
+            529.92
+          ]
+        },
+        {
+          "index": 3,
+          "label": "D00",
+          "xyxy": [
+            771.15,
+            218.88,
+            882.7,
+            313.344
+          ]
+        },
+        {
+          "index": 4,
+          "label": "D10",
+          "xyxy": [
+            615.95,
+            455.04,
+            785.7,
+            483.84
+          ]
+        },
+        {
+          "index": 5,
+          "label": "D10",
+          "xyxy": [
+            776.0,
+            662.4,
+            902.1,
+            708.48
+          ]
+        }
+      ],
+      "corrected_after_draft": false
+    },
+    {
+      "id": "REAL-R0029",
+      "sha256": "2e27ccdc7fa46b32f687b81d77b27297649c8b728082e9014bb5519506c25b4b",
+      "width": 957,
+      "height": 1152,
+      "confirmed_in_export": true,
+      "status": "accept",
+      "reasons": [],
+      "active_seconds": null,
+      "lead_time": null,
+      "estimated_time_seconds": null,
+      "boxes": [
+        {
+          "index": 1,
+          "label": "D20",
+          "xyxy": [
+            0.0,
+            66.816,
+            957.0,
+            1105.92
+          ]
+        }
+      ],
+      "corrected_after_draft": false
+    },
+    {
+      "id": "REAL-R0030",
+      "sha256": "b2b562f81409a804ab71960a9e0553c8d4fe97ab40ccfacf43cc02feb2572b30",
+      "width": 1152,
+      "height": 611,
+      "confirmed_in_export": true,
+      "status": "accept",
+      "reasons": [],
+      "active_seconds": null,
+      "lead_time": null,
+      "estimated_time_seconds": null,
+      "boxes": [
+        {
+          "index": 1,
+          "label": "D40",
+          "xyxy": [
+            593.28,
+            372.71,
+            783.36,
+            455.195
+          ]
+        },
+        {
+          "index": 2,
+          "label": "D20",
+          "xyxy": [
+            0.0,
+            189.41,
+            1152.0,
+            611.0
+          ]
+        },
+        {
+          "index": 3,
+          "label": "D10",
+          "xyxy": [
+            414.72,
+            116.09,
+            466.56,
+            299.39
+          ]
+        }
+      ],
+      "corrected_after_draft": false
+    },
+    {
+      "id": "REAL-R0031",
+      "sha256": "fada9401e63177143d82a9d7f74ccc45f21272634d113972005ef68f03dc201a",
+      "width": 1152,
+      "height": 755,
+      "confirmed_in_export": true,
+      "status": "discuss",
+      "reasons": [
+        "Длинные трещины проходят почти параллельно краю дороги. У слабых перемычек между ними слева края местами пропадают, поэтому связь отдельных линий в сетку не подтверждается."
+      ],
+      "active_seconds": null,
+      "lead_time": null,
+      "estimated_time_seconds": null,
+      "boxes": [
+        {
+          "index": 1,
+          "label": "D00",
+          "xyxy": [
+            0.0,
+            464.325,
+            506.88,
+            596.45
+          ]
+        },
+        {
+          "index": 2,
+          "label": "D00",
+          "xyxy": [
+            0.0,
+            488.485,
+            472.32,
+            645.525
+          ]
+        },
+        {
+          "index": 3,
+          "label": "D00",
+          "xyxy": [
+            0.0,
+            464.325,
+            1013.76,
+            724.8
+          ]
+        },
+        {
+          "index": 4,
+          "label": "D20",
+          "xyxy": [
+            587.52,
+            626.65,
+            956.16,
+            755.0
+          ]
+        }
+      ],
+      "corrected_after_draft": false
+    },
+    {
+      "id": "REAL-R0034",
+      "sha256": "96a05c3f20292be287a78d78e8eaf4c2580bcc7be3f259314d03d18cbfcc30c0",
+      "width": 1152,
+      "height": 770,
+      "confirmed_in_export": true,
+      "status": "discuss",
+      "reasons": [
+        "Открытая кромка выбоины видна. Тонкие ветви под ней местами пропадают в светлой фактуре, поэтому граница сетки и её соединение с продольными линиями приблизительны."
+      ],
+      "active_seconds": null,
+      "lead_time": null,
+      "estimated_time_seconds": null,
+      "boxes": [
+        {
+          "index": 1,
+          "label": "D40",
+          "xyxy": [
+            347.904,
+            385.0,
+            525.312,
+            431.2
+          ]
+        },
+        {
+          "index": 2,
+          "label": "D20",
+          "xyxy": [
+            213.12,
+            415.8,
+            1152.0,
+            770.0
+          ]
+        },
+        {
+          "index": 3,
+          "label": "D00",
+          "xyxy": [
+            0.0,
+            405.79,
+            351.36,
+            423.5
+          ]
+        },
+        {
+          "index": 4,
+          "label": "D00",
+          "xyxy": [
+            524.16,
+            405.79,
+            1082.88,
+            469.7
+          ]
+        },
+        {
+          "index": 5,
+          "label": "D10",
+          "xyxy": [
+            305.28,
+            342.65,
+            368.64,
+            396.55
+          ]
+        }
+      ],
+      "corrected_after_draft": false
+    },
+    {
+      "id": "REAL-R0035",
+      "sha256": "c0d6afdd591046cde0ab8915c44343cf11f76689440a40ddc070fc9598a24b65",
+      "width": 964,
+      "height": 1152,
+      "confirmed_in_export": true,
+      "status": "discuss",
+      "reasons": [
+        "На ближнем участке видна связанная сетка. На повороте тонкие линии частично совпадают с краями выцветших ремонтов, поэтому верхний предел сетки приблизителен."
+      ],
+      "active_seconds": null,
+      "lead_time": null,
+      "estimated_time_seconds": null,
+      "boxes": [
+        {
+          "index": 1,
+          "label": "D20",
+          "xyxy": [
+            0.0,
+            334.08,
+            964.0,
+            967.68
+          ]
+        }
+      ],
+      "corrected_after_draft": false
+    },
+    {
+      "id": "REAL-R0036",
+      "sha256": "868b0d08479809f2b618d75e1149cfb48023362934889478457969cbd1d80a1b",
+      "width": 1152,
+      "height": 750,
+      "confirmed_in_export": true,
+      "status": "accept",
+      "reasons": [],
+      "active_seconds": null,
+      "lead_time": null,
+      "estimated_time_seconds": null,
+      "boxes": [
+        {
+          "index": 1,
+          "label": "D40",
+          "xyxy": [
+            673.92,
+            431.25,
+            800.64,
+            471.0
+          ]
+        },
+        {
+          "index": 2,
+          "label": "D40",
+          "xyxy": [
+            616.32,
+            468.0,
+            672.768,
+            486.75
+          ]
+        },
+        {
+          "index": 3,
+          "label": "D20",
+          "xyxy": [
+            172.8,
+            322.5,
+            1025.28,
+            750.0
+          ]
+        },
+        {
+          "index": 4,
+          "label": "D10",
+          "xyxy": [
+            846.72,
+            555.0,
+            1152.0,
+            686.25
+          ]
+        }
+      ],
+      "corrected_after_draft": false
+    },
+    {
+      "id": "REAL-R0037",
+      "sha256": "80742f5df05480dc3d6b34a91cdd8618f9b06e0c8956adea418b6f037db8b5ed",
+      "width": 1152,
+      "height": 744,
+      "confirmed_in_export": true,
+      "status": "discuss",
+      "reasons": [
+        "В средней части полосы связанные трещины различимы. Справа рваная продольная линия проходит внутри асфальта, но её дальний конец и часть отводов на светлой кромке видны слабо."
+      ],
+      "active_seconds": null,
+      "lead_time": null,
+      "estimated_time_seconds": null,
+      "boxes": [
+        {
+          "index": 1,
+          "label": "D20",
+          "xyxy": [
+            97.92,
+            126.48,
+            668.16,
+            691.92
+          ]
+        },
+        {
+          "index": 2,
+          "label": "D00",
+          "xyxy": [
+            714.24,
+            141.36,
+            1025.28,
+            744.0
+          ]
+        }
+      ],
+      "corrected_after_draft": false
+    },
+    {
+      "id": "REAL-R0038",
+      "sha256": "208e90b6beb22d3ab0215f31528b31c227dee6aceca92ba3782779b14082f072",
+      "width": 1152,
+      "height": 660,
+      "confirmed_in_export": true,
+      "status": "discuss",
+      "reasons": [
+        "В правом нижнем углу виден обрезанный вылом с основанием. Кривизна полосы и соединение тонких линий в середине затрудняют уверенную ориентацию двух крупных трещин."
+      ],
+      "active_seconds": null,
+      "lead_time": null,
+      "estimated_time_seconds": null,
+      "boxes": [
+        {
+          "index": 1,
+          "label": "D40",
+          "xyxy": [
+            1071.36,
+            619.08,
+            1152.0,
+            660.0
+          ]
+        },
+        {
+          "index": 2,
+          "label": "D10",
+          "xyxy": [
+            80.64,
+            372.9,
+            921.6,
+            452.76
+          ]
+        },
+        {
+          "index": 3,
+          "label": "D00",
+          "xyxy": [
+            483.84,
+            442.2,
+            933.12,
+            600.6
+          ]
+        },
+        {
+          "index": 4,
+          "label": "D00",
+          "xyxy": [
+            52.992,
+            336.6,
+            264.96,
+            495.0
+          ]
+        }
+      ],
+      "corrected_after_draft": false
+    },
+    {
+      "id": "REAL-R0039",
+      "sha256": "df7fb3cc74a49dfa2f54d2af17c93b88146cccb8363ccd1e214ca05112d331b3",
+      "width": 951,
+      "height": 1152,
+      "confirmed_in_export": true,
+      "status": "discuss",
+      "reasons": [
+        "Ближние трещины образуют сетку. Тёмная полоса у противоположной обочины на увеличении выглядит линейной, но из-за расстояния не видно, раскрыта ли она или относится к изношенному участку."
+      ],
+      "active_seconds": null,
+      "lead_time": null,
+      "estimated_time_seconds": null,
+      "boxes": [
+        {
+          "index": 1,
+          "label": "D20",
+          "xyxy": [
+            0.0,
+            455.04,
+            789.33,
+            1152.0
+          ]
+        },
+        {
+          "index": 2,
+          "label": "D10",
+          "xyxy": [
+            342.36,
+            337.536,
+            513.54,
+            414.72
+          ]
+        },
+        {
+          "index": 3,
+          "label": "D00",
+          "xyxy": [
+            570.6,
+            224.64,
+            703.74,
+            495.36
+          ]
+        },
+        {
+          "index": 4,
+          "label": "D00",
+          "xyxy": [
+            76.08,
+            184.32,
+            228.24,
+            236.16
+          ]
+        }
+      ],
+      "corrected_after_draft": false
+    },
+    {
+      "id": "REAL-R0041",
+      "sha256": "dea2d4dd804803ce12d42e5edee00a967cde57754ae3a734d2efdaadf71b3f81",
+      "width": 1152,
+      "height": 780,
+      "confirmed_in_export": true,
+      "status": "accept",
+      "reasons": [],
+      "active_seconds": null,
+      "lead_time": null,
+      "estimated_time_seconds": null,
+      "boxes": [
+        {
+          "index": 1,
+          "label": "D20",
+          "xyxy": [
+            0.0,
+            253.5,
+            1152.0,
+            717.6
+          ]
+        },
+        {
+          "index": 2,
+          "label": "D00",
+          "xyxy": [
+            1048.32,
+            319.8,
+            1152.0,
+            363.48
+          ]
+        }
+      ],
+      "corrected_after_draft": false
+    },
+    {
+      "id": "REAL-R0042",
+      "sha256": "2629d7a129fe9e1f8de662ce75ea0d8d1a6325ee4b284beebe1df0732e8532e8",
+      "width": 964,
+      "height": 1152,
+      "confirmed_in_export": true,
+      "status": "discuss",
+      "reasons": [
+        "В трёх местах у связанной сетки можно выделить кромку отдельного вылома. У самых мелких светлых участков выше и между ними кромка сливается с рассыпавшимися краями трещины."
+      ],
+      "active_seconds": null,
+      "lead_time": null,
+      "estimated_time_seconds": null,
+      "boxes": [
+        {
+          "index": 1,
+          "label": "D20",
+          "xyxy": [
+            0.0,
+            172.8,
+            964.0,
+            1152.0
+          ]
+        },
+        {
+          "index": 2,
+          "label": "D40",
+          "xyxy": [
+            520.56,
+            301.824,
+            578.4,
+            357.12
+          ]
+        },
+        {
+          "index": 3,
+          "label": "D40",
+          "xyxy": [
+            508.028,
+            642.816,
+            562.976,
+            696.96
+          ]
+        },
+        {
+          "index": 4,
+          "label": "D40",
+          "xyxy": [
+            446.332,
+            845.568,
+            527.308,
+            961.92
+          ]
+        }
+      ],
+      "corrected_after_draft": false
+    },
+    {
+      "id": "REAL-R0043",
+      "sha256": "845036d54c0ab19180bc03fa5468045f2cca241afcfa41777b17cc66fb56c54d",
+      "width": 1152,
+      "height": 744,
+      "confirmed_in_export": true,
+      "status": "accept",
+      "reasons": [],
+      "active_seconds": null,
+      "lead_time": null,
+      "estimated_time_seconds": null,
+      "boxes": [
+        {
+          "index": 1,
+          "label": "D40",
+          "xyxy": [
+            109.44,
+            470.208,
+            334.08,
+            545.352
+          ]
+        },
+        {
+          "index": 2,
+          "label": "D20",
+          "xyxy": [
+            0.0,
+            420.36,
+            979.2,
+            744.0
+          ]
+        }
+      ],
+      "corrected_after_draft": false
+    },
+    {
+      "id": "REAL-R0044",
+      "sha256": "1666471ff48e2e1715b04218198b487cd0005fd379dca56ebbed64cd8ba6d81d",
+      "width": 957,
+      "height": 1152,
+      "confirmed_in_export": true,
+      "status": "discuss",
+      "reasons": [
+        "У главной выбоины виден тёмный верхний уступ и открытое основание. Мелкие дальние следы перед поворотом слишком размыты даже при увеличении, чтобы по ним надёжно определить кромку."
+      ],
+      "active_seconds": null,
+      "lead_time": null,
+      "estimated_time_seconds": null,
+      "boxes": [
+        {
+          "index": 1,
+          "label": "D40",
+          "xyxy": [
+            473.715,
+            389.376,
+            566.544,
+            440.064
+          ]
+        },
+        {
+          "index": 2,
+          "label": "D20",
+          "xyxy": [
+            229.68,
+            307.584,
+            622.05,
+            1002.24
+          ]
+        }
+      ],
+      "corrected_after_draft": false
+    },
+    {
+      "id": "REAL-R0045",
+      "sha256": "2378f4b33c6205f55fe8bae4581359ad9523038fb1e8f199399f59a23543b0ea",
+      "width": 1152,
+      "height": 655,
+      "confirmed_in_export": true,
+      "status": "discuss",
+      "reasons": [
+        "Поперёк жёлтой линии различим узкий вылом под неровным уступом. За ним тёмные полоски на повороте частично совпадают с тенью и слишком мелки для подтверждения отдельных выбоин."
+      ],
+      "active_seconds": null,
+      "lead_time": null,
+      "estimated_time_seconds": null,
+      "boxes": [
+        {
+          "index": 1,
+          "label": "D40",
+          "xyxy": [
+            581.76,
+            223.355,
+            663.552,
+            238.42
+          ]
+        },
+        {
+          "index": 2,
+          "label": "D20",
+          "xyxy": [
+            0.0,
+            212.875,
+            1059.84,
+            655.0
+          ]
+        }
+      ],
+      "corrected_after_draft": false
+    },
+    {
+      "id": "REAL-R0046",
+      "sha256": "10bc09c60fa100f80ec7c02a4370ad6bc05f1797a964b7b26d83748400274b31",
+      "width": 957,
+      "height": 1152,
+      "confirmed_in_export": true,
+      "status": "discuss",
+      "reasons": [
+        "В колее много соединённых трещин. Светлая протёртая область внизу переходит в асфальт постепенно, а тёмные штрихи выше имеют рваную фактуру без отчётливого дна."
+      ],
+      "active_seconds": null,
+      "lead_time": null,
+      "estimated_time_seconds": null,
+      "boxes": [
+        {
+          "index": 1,
+          "label": "D20",
+          "xyxy": [
+            0.0,
+            149.76,
+            622.05,
+            1152.0
+          ]
+        }
+      ],
+      "corrected_after_draft": false
+    },
+    {
+      "id": "REAL-R0047",
+      "sha256": "09053144a6fd41250bb96aec840fd741355647f44f4793be713372037e315a98",
+      "width": 1152,
+      "height": 750,
+      "confirmed_in_export": true,
+      "status": "discuss",
+      "reasons": [
+        "В средней части виден локальный вылом с отломанными плитками асфальта. Россыпь грунта и камней закрывает большую часть правой полосы и мешает отделить другие кромки от наносов."
+      ],
+      "active_seconds": null,
+      "lead_time": null,
+      "estimated_time_seconds": null,
+      "boxes": [
+        {
+          "index": 1,
+          "label": "D40",
+          "xyxy": [
+            791.424,
+            495.75,
+            898.56,
+            532.5
+          ]
+        },
+        {
+          "index": 2,
+          "label": "D20",
+          "xyxy": [
+            403.2,
+            435.0,
+            1036.8,
+            750.0
+          ]
+        }
+      ],
+      "corrected_after_draft": false
+    },
+    {
+      "id": "REAL-R0048",
+      "sha256": "fa267871bbaa958665dd4a740f5ed99a93165d3a67a2175367d31b832b8f00f5",
+      "width": 1152,
+      "height": 785,
+      "confirmed_in_export": true,
+      "status": "discuss",
+      "reasons": [
+        "В середине сетки видна локальная потеря материала между фрагментами асфальта. У короткого уступа выше в той же сетке трудно отделить мелкий вылом от широко раскрытой трещины."
+      ],
+      "active_seconds": null,
+      "lead_time": null,
+      "estimated_time_seconds": null,
+      "boxes": [
+        {
+          "index": 1,
+          "label": "D40",
+          "xyxy": [
+            414.72,
+            488.27,
+            501.12,
+            533.015
+          ]
+        },
+        {
+          "index": 2,
+          "label": "D20",
+          "xyxy": [
+            92.16,
+            274.75,
+            1152.0,
+            698.65
+          ]
+        },
+        {
+          "index": 3,
+          "label": "D00",
+          "xyxy": [
+            468.864,
+            372.875,
+            550.656,
+            403.49
+          ]
+        }
+      ],
+      "corrected_after_draft": false
+    },
+    {
+      "id": "REAL-R0049",
+      "sha256": "30e6fbb69b9433c5884982c05decf4f99350bd7f5bb577b3ea0c0e5239c45a5b",
+      "width": 970,
+      "height": 1152,
+      "confirmed_in_export": true,
+      "status": "discuss",
+      "reasons": [
+        "В середине колеи видна самая выраженная потеря материала с кромкой. Выше несколько тёмных пятен сливаются с износом и остатками ремонта, поэтому отделить другие выломы нельзя."
+      ],
+      "active_seconds": null,
+      "lead_time": null,
+      "estimated_time_seconds": null,
+      "boxes": [
+        {
+          "index": 1,
+          "label": "D40",
+          "xyxy": [
+            511.19,
+            391.68,
+            590.73,
+            458.496
+          ]
+        },
+        {
+          "index": 2,
+          "label": "D20",
+          "xyxy": [
+            0.0,
+            97.92,
+            805.1,
+            1128.96
+          ]
+        }
+      ],
+      "corrected_after_draft": false
+    },
+    {
+      "id": "REAL-R0050",
+      "sha256": "ad738353149d8ae7cd22394b67014e7398c4d84fd49de773dbef837d93eaac00",
+      "width": 1152,
+      "height": 775,
+      "confirmed_in_export": true,
+      "status": "discuss",
+      "reasons": [
+        "У правой выбоины виден уступ и рыхлое основание. На длинной линии слева светлый участок с едва читаемой кромкой может быть мелким выломом вдоль самой трещины."
+      ],
+      "active_seconds": null,
+      "lead_time": null,
+      "estimated_time_seconds": null,
+      "boxes": [
+        {
+          "index": 1,
+          "label": "D40",
+          "xyxy": [
+            656.64,
+            400.675,
+            880.128,
+            473.525
+          ]
+        },
+        {
+          "index": 2,
+          "label": "D00",
+          "xyxy": [
+            0.0,
+            422.375,
+            552.96,
+            472.75
+          ]
+        },
+        {
+          "index": 3,
+          "label": "D20",
+          "xyxy": [
+            599.04,
+            379.75,
+            1152.0,
+            550.25
+          ]
+        }
+      ],
+      "corrected_after_draft": false
+    },
+    {
+      "id": "REAL-R0052",
+      "sha256": "e2025ae7146cde8c53acf370311ff2a09aa0806d4b325e1fcf42bd7ec473bd58",
+      "width": 1152,
+      "height": 770,
+      "confirmed_in_export": true,
+      "status": "discuss",
+      "reasons": [
+        "У разметки различимы две отдельные зоны вылома. Дальнее пятно совпадает с краем тени и даже при увеличении не даёт полного очертания возможной третьей выбоины."
+      ],
+      "active_seconds": null,
+      "lead_time": null,
+      "estimated_time_seconds": null,
+      "boxes": [
+        {
+          "index": 1,
+          "label": "D40",
+          "xyxy": [
+            720.0,
+            596.75,
+            866.304,
+            650.65
+          ]
+        },
+        {
+          "index": 2,
+          "label": "D40",
+          "xyxy": [
+            887.04,
+            585.2,
+            1048.32,
+            642.95
+          ]
+        },
+        {
+          "index": 3,
+          "label": "D20",
+          "xyxy": [
+            276.48,
+            492.8,
+            1152.0,
+            770.0
+          ]
+        }
+      ],
+      "corrected_after_draft": false
+    },
+    {
+      "id": "REAL-R0053",
+      "sha256": "0b3c8c661afcf2c737787d61aac441d6d31067ca96eec1f034e5a34d2ebfee14",
+      "width": 970,
+      "height": 1152,
+      "confirmed_in_export": true,
+      "status": "accept",
+      "reasons": [],
+      "active_seconds": null,
+      "lead_time": null,
+      "estimated_time_seconds": null,
+      "boxes": [
+        {
+          "index": 1,
+          "label": "D40",
+          "xyxy": [
+            344.35,
+            549.504,
+            470.45,
+            612.864
+          ]
+        },
+        {
+          "index": 2,
+          "label": "D20",
+          "xyxy": [
+            0.0,
+            293.76,
+            970.0,
+            1152.0
+          ]
+        }
+      ],
+      "corrected_after_draft": false
+    },
+    {
+      "id": "REAL-R0054",
+      "sha256": "c191c5331e4d1265423620b1468fda4d16e53e0aeba588b69ee11f23de269706",
+      "width": 1152,
+      "height": 660,
+      "confirmed_in_export": true,
+      "status": "discuss",
+      "reasons": [
+        "Выбоина внизу обрезана, её верхняя кромка различима. Выше мелкая сетка частично сливается с сильным износом у оси, поэтому её дальняя граница приблизительна."
+      ],
+      "active_seconds": null,
+      "lead_time": null,
+      "estimated_time_seconds": null,
+      "boxes": [
+        {
+          "index": 1,
+          "label": "D40",
+          "xyxy": [
+            558.72,
+            625.68,
+            711.936,
+            660.0
+          ]
+        },
+        {
+          "index": 2,
+          "label": "D20",
+          "xyxy": [
+            264.96,
+            237.6,
+            1152.0,
+            660.0
+          ]
+        },
+        {
+          "index": 3,
+          "label": "D00",
+          "xyxy": [
+            46.08,
+            267.3,
+            200.448,
+            402.6
+          ]
+        },
+        {
+          "index": 4,
+          "label": "D10",
+          "xyxy": [
+            0.0,
+            372.9,
+            218.88,
+            409.2
+          ]
+        }
+      ],
+      "corrected_after_draft": false
+    },
+    {
+      "id": "REAL-R0055",
+      "sha256": "b3b072f6844ace3ab688373134546fdb7b02c4799aca12c484753216bb4bfc4e",
+      "width": 964,
+      "height": 1152,
+      "confirmed_in_export": true,
+      "status": "discuss",
+      "reasons": [
+        "Две зоны с кромкой и обнажившимся основанием различимы. Светлые полоски ниже большой выбоины лежат в старом ремонте, там отдельные границы выломов не читаются."
+      ],
+      "active_seconds": null,
+      "lead_time": null,
+      "estimated_time_seconds": null,
+      "boxes": [
+        {
+          "index": 1,
+          "label": "D40",
+          "xyxy": [
+            236.18,
+            760.32,
+            424.16,
+            930.816
+          ]
+        },
+        {
+          "index": 2,
+          "label": "D40",
+          "xyxy": [
+            409.7,
+            552.96,
+            482.0,
+            619.776
+          ]
+        },
+        {
+          "index": 3,
+          "label": "D20",
+          "xyxy": [
+            0.0,
+            149.76,
+            701.792,
+            1152.0
+          ]
+        }
+      ],
+      "corrected_after_draft": false
+    },
+    {
+      "id": "REAL-R0057",
+      "sha256": "681106939c778ec60a24394c75c01a8e5f7aba190780da2bf209cc47bed8f012",
+      "width": 1152,
+      "height": 720,
+      "confirmed_in_export": true,
+      "status": "accept",
+      "reasons": [],
+      "active_seconds": null,
+      "lead_time": null,
+      "estimated_time_seconds": null,
+      "boxes": [
+        {
+          "index": 1,
+          "label": "D20",
+          "xyxy": [
+            0.0,
+            126.0,
+            1152.0,
+            720.0
+          ]
+        }
+      ],
+      "corrected_after_draft": false
+    },
+    {
+      "id": "REAL-R0058",
+      "sha256": "37bc20d0571c041602394d79b7073db1d0cf78f411467e2a2d2c25a1f06342e0",
+      "width": 970,
+      "height": 1152,
+      "confirmed_in_export": true,
+      "status": "discuss",
+      "reasons": [
+        "Длинная сетка в колее различима. Выше ближе к оси видна вторая группа более тонких трещин, её перемычки с основной сеткой и излом у тёмного участка плохо читаются."
+      ],
+      "active_seconds": null,
+      "lead_time": null,
+      "estimated_time_seconds": null,
+      "boxes": [
+        {
+          "index": 1,
+          "label": "D20",
+          "xyxy": [
+            213.4,
+            69.12,
+            717.8,
+            1152.0
+          ]
+        },
+        {
+          "index": 2,
+          "label": "D20",
+          "xyxy": [
+            218.25,
+            172.8,
+            566.48,
+            524.16
+          ]
+        }
+      ],
+      "corrected_after_draft": false
+    },
+    {
+      "id": "REAL-R0059",
+      "sha256": "51b486a307a3606abf2d3e784babe0f70caa30daff705037e7f775315f30937a",
+      "width": 1152,
+      "height": 755,
+      "confirmed_in_export": true,
+      "status": "discuss",
+      "reasons": [
+        "Выше жёлтой линии просматриваются короткие связанные трещины. Тёмные точки на шероховатой поверхности частично сливаются с зерном, а у скола краски на линии не видно устойчивой кромки вылома."
+      ],
+      "active_seconds": null,
+      "lead_time": null,
+      "estimated_time_seconds": null,
+      "boxes": [
+        {
+          "index": 1,
+          "label": "D20",
+          "xyxy": [
+            460.8,
+            385.05,
+            806.4,
+            581.35
+          ]
+        }
+      ],
+      "corrected_after_draft": false
+    },
+    {
+      "id": "REAL-R0060",
+      "sha256": "615cb0b6d076c238e328742476800ff401e92a8367fc7f4ccff595503c81338f",
+      "width": 1152,
+      "height": 665,
+      "confirmed_in_export": true,
+      "status": "accept",
+      "reasons": [],
+      "active_seconds": null,
+      "lead_time": null,
+      "estimated_time_seconds": null,
+      "boxes": [
+        {
+          "index": 1,
+          "label": "D20",
+          "xyxy": [
+            691.2,
+            365.75,
+            1152.0,
+            665.0
+          ]
+        },
+        {
+          "index": 2,
+          "label": "D10",
+          "xyxy": [
+            328.32,
+            588.525,
+            624.384,
+            661.675
+          ]
+        },
+        {
+          "index": 3,
+          "label": "D00",
+          "xyxy": [
+            639.36,
+            149.625,
+            789.12,
+            239.4
+          ]
+        }
+      ],
+      "corrected_after_draft": false
+    },
+    {
+      "id": "REAL-R0061",
+      "sha256": "8056b678a0f3ac88c0fb18cd84dbe292108095b7d6c2ac65fef6a72ab3277098",
+      "width": 1152,
+      "height": 760,
+      "confirmed_in_export": true,
+      "status": "accept",
+      "reasons": [],
+      "active_seconds": null,
+      "lead_time": null,
+      "estimated_time_seconds": null,
+      "boxes": [
+        {
+          "index": 1,
+          "label": "D40",
+          "xyxy": [
+            647.424,
+            363.28,
+            827.136,
+            458.28
+          ]
+        },
+        {
+          "index": 2,
+          "label": "D20",
+          "xyxy": [
+            138.24,
+            266.0,
+            933.12,
+            760.0
+          ]
+        }
+      ],
+      "corrected_after_draft": false
+    },
+    {
+      "id": "REAL-R0062",
+      "sha256": "040e57ba86ede04ee17a617dd4d4bcd4596e378159edeb573fb1913df26fc173",
+      "width": 989,
+      "height": 1152,
+      "confirmed_in_export": true,
+      "status": "discuss",
+      "reasons": [
+        "В центре связанной сетки видна светлая потеря материала под рваной кромкой. Нижняя сторона маленького вылома сливается с несколькими раскрытыми трещинами, поэтому граница приблизительна."
+      ],
+      "active_seconds": null,
+      "lead_time": null,
+      "estimated_time_seconds": null,
+      "boxes": [
+        {
+          "index": 1,
+          "label": "D40",
+          "xyxy": [
+            494.5,
+            503.424,
+            555.818,
+            536.832
+          ]
+        },
+        {
+          "index": 2,
+          "label": "D20",
+          "xyxy": [
+            0.0,
+            126.72,
+            880.21,
+            921.6
+          ]
+        },
+        {
+          "index": 3,
+          "label": "D10",
+          "xyxy": [
+            901.968,
+            0.0,
+            962.297,
+            46.08
+          ]
+        }
+      ],
+      "corrected_after_draft": false
+    },
+    {
+      "id": "REAL-R0063",
+      "sha256": "46aac3eb03b6bf7fd8ea3406dccab23a0770f2e15befd10e28d4987a80632be5",
+      "width": 1152,
+      "height": 636,
+      "confirmed_in_export": true,
+      "status": "discuss",
+      "reasons": [
+        "Две неровные поперечные линии лежат на участке широкой просадки. У дальнего тёмного уступа на увеличении видна рыхлая поверхность, а контур отдельной выбоины не прослеживается."
+      ],
+      "active_seconds": null,
+      "lead_time": null,
+      "estimated_time_seconds": null,
+      "boxes": [
+        {
+          "index": 1,
+          "label": "D00",
+          "xyxy": [
+            351.36,
+            394.32,
+            443.52,
+            636.0
+          ]
+        },
+        {
+          "index": 2,
+          "label": "D10",
+          "xyxy": [
+            512.64,
+            352.98,
+            656.64,
+            473.82
+          ]
+        },
+        {
+          "index": 3,
+          "label": "D10",
+          "xyxy": [
+            639.36,
+            308.46,
+            716.544,
+            344.076
+          ]
+        }
+      ],
+      "corrected_after_draft": false
+    },
+    {
+      "id": "REAL-R0064",
+      "sha256": "b79a39a8ae085406190ae1ceb926731cf455211d53ba11762b27d5355bc0b74f",
+      "width": 1152,
+      "height": 864,
+      "confirmed_in_export": true,
+      "status": "discuss",
+      "reasons": [
+        "В передней части различимы связанные трещины вокруг жёлтой линии. Часть правых ветвей уходит под тень автомобиля и надпись, поэтому их предел виден только приблизительно."
+      ],
+      "active_seconds": null,
+      "lead_time": null,
+      "estimated_time_seconds": null,
+      "boxes": [
+        {
+          "index": 1,
+          "label": "D20",
+          "xyxy": [
+            437.76,
+            388.8,
+            1152.0,
+            846.72
+          ]
+        },
+        {
+          "index": 2,
+          "label": "D00",
+          "xyxy": [
+            172.8,
+            198.72,
+            760.32,
+            483.84
+          ]
+        }
+      ],
+      "corrected_after_draft": false
+    },
+    {
+      "id": "REAL-R0065",
+      "sha256": "9c9f68e8b046b2f3abfa7a2f18860ba764a34809973392e8d1655b78418225ae",
+      "width": 1152,
+      "height": 775,
+      "confirmed_in_export": true,
+      "status": "accept",
+      "reasons": [],
+      "active_seconds": null,
+      "lead_time": null,
+      "estimated_time_seconds": null,
+      "boxes": [
+        {
+          "index": 1,
+          "label": "D40",
+          "xyxy": [
+            668.16,
+            496.0,
+            1008.0,
+            658.75
+          ]
+        },
+        {
+          "index": 2,
+          "label": "D20",
+          "xyxy": [
+            0.0,
+            279.0,
+            1152.0,
+            775.0
+          ]
+        },
+        {
+          "index": 3,
+          "label": "D10",
+          "xyxy": [
+            182.016,
+            325.5,
+            259.2,
+            396.8
+          ]
+        }
+      ],
+      "corrected_after_draft": false
+    },
+    {
+      "id": "REAL-R0067",
+      "sha256": "624e485c9b70231fb10c6342e6004fc3dfdb12a98185315e9a41d9d8597b73f4",
+      "width": 648,
+      "height": 1152,
+      "confirmed_in_export": true,
+      "status": "discuss",
+      "reasons": [
+        "На прямом стыке покрытия виден небольшой зубчатый скол со светлым основанием. У правой широкой шероховатой части стыка трудно отличить фактуру ремонтного материала от разрушенной кромки."
+      ],
+      "active_seconds": null,
+      "lead_time": null,
+      "estimated_time_seconds": null,
+      "boxes": [
+        {
+          "index": 1,
+          "label": "D40",
+          "xyxy": [
+            215.784,
+            684.288,
+            249.48,
+            703.872
+          ]
+        }
+      ],
+      "corrected_after_draft": false
+    },
+    {
+      "id": "REAL-R0068",
+      "sha256": "151377cbd02c02cb3c31573f4003604d7eef2bd640dc1615555989072f42f83c",
+      "width": 550,
+      "height": 385,
+      "confirmed_in_export": true,
+      "status": "accept",
+      "reasons": [],
+      "active_seconds": null,
+      "lead_time": null,
+      "estimated_time_seconds": null,
+      "boxes": [
+        {
+          "index": 1,
+          "label": "D10",
+          "xyxy": [
+            203.5,
+            322.63,
+            388.3,
+            341.88
+          ]
+        }
+      ],
+      "corrected_after_draft": false
+    },
+    {
+      "id": "REAL-R0069",
+      "sha256": "1eb94c93abedab8931a9b97386bf58920b4e4630fbc1541e45ed4021a1e9e998",
+      "width": 1152,
+      "height": 775,
+      "confirmed_in_export": true,
+      "status": "accept",
+      "reasons": [],
+      "active_seconds": null,
+      "lead_time": null,
+      "estimated_time_seconds": null,
+      "boxes": [
+        {
+          "index": 1,
+          "label": "D20",
+          "xyxy": [
+            0.0,
+            116.25,
+            1152.0,
+            775.0
+          ]
+        }
+      ],
+      "corrected_after_draft": false
+    },
+    {
+      "id": "REAL-R0070",
+      "sha256": "9eb101dada575ddeacbe1f4a023a03975cbb5383548ac677246ba64888933eb2",
+      "width": 1152,
+      "height": 775,
+      "confirmed_in_export": true,
+      "status": "discuss",
+      "reasons": [
+        "У выбоины слева отчётлива верхняя кромка. Вокруг неё и справа тонкие линии теряются в светлой зернистой фактуре, поэтому связь двух видимых групп трещин неясна."
+      ],
+      "active_seconds": null,
+      "lead_time": null,
+      "estimated_time_seconds": null,
+      "boxes": [
+        {
+          "index": 1,
+          "label": "D40",
+          "xyxy": [
+            238.464,
+            330.15,
+            405.504,
+            400.675
+          ]
+        },
+        {
+          "index": 2,
+          "label": "D20",
+          "xyxy": [
+            149.76,
+            193.75,
+            552.96,
+            689.75
+          ]
+        },
+        {
+          "index": 3,
+          "label": "D20",
+          "xyxy": [
+            495.36,
+            209.25,
+            1152.0,
+            775.0
+          ]
+        }
+      ],
+      "corrected_after_draft": false
+    },
+    {
+      "id": "REAL-R0071",
+      "sha256": "259522d37b1b3ac011f9ed5d803cbdd5445958770006f2f337f6a5453634ab83",
+      "width": 946,
+      "height": 1152,
+      "confirmed_in_export": true,
+      "status": "discuss",
+      "reasons": [
+        "Ближние замкнутые трещины соединяются с продольной линией. У рыхлых фрагментов слева и тёмного короткого разрыва ниже не читается отдельное дно вылома."
+      ],
+      "active_seconds": null,
+      "lead_time": null,
+      "estimated_time_seconds": null,
+      "boxes": [
+        {
+          "index": 1,
+          "label": "D20",
+          "xyxy": [
+            208.12,
+            207.36,
+            927.08,
+            910.08
+          ]
+        }
+      ],
+      "corrected_after_draft": false
+    },
+    {
+      "id": "REAL-R0072",
+      "sha256": "a7af4a3034edd33b78cfad32bb06350319ad02ea68bf42a4e0df7cd298364839",
+      "width": 1152,
+      "height": 785,
+      "confirmed_in_export": true,
+      "status": "discuss",
+      "reasons": [
+        "Крупные трещины в ближней полосе образуют сетку. Осевая разметка закрывает часть перемычек к левой группе, а верхняя поперечная линия местами совпадает с изношенной полоской покрытия."
+      ],
+      "active_seconds": null,
+      "lead_time": null,
+      "estimated_time_seconds": null,
+      "boxes": [
+        {
+          "index": 1,
+          "label": "D20",
+          "xyxy": [
+            264.96,
+            243.35,
+            1152.0,
+            785.0
+          ]
+        },
+        {
+          "index": 2,
+          "label": "D20",
+          "xyxy": [
+            0.0,
+            235.5,
+            345.6,
+            447.45
+          ]
+        },
+        {
+          "index": 3,
+          "label": "D10",
+          "xyxy": [
+            581.76,
+            98.125,
+            1152.0,
+            127.955
+          ]
+        },
+        {
+          "index": 4,
+          "label": "D00",
+          "xyxy": [
+            979.2,
+            0.0,
+            1111.68,
+            250.415
+          ]
+        }
+      ],
+      "corrected_after_draft": false
+    },
+    {
+      "id": "REAL-R0073",
+      "sha256": "7005fae8d93d030fcb6add197ea176ff5db1226b1f7a3199f467b94e218b5bc7",
+      "width": 1152,
+      "height": 765,
+      "confirmed_in_export": true,
+      "status": "discuss",
+      "reasons": [
+        "У двух крупных выбоин кромки читаются. У разрушений вверху возле оси и у левого края насыпь песка частично закрывает пологие границы выломов."
+      ],
+      "active_seconds": null,
+      "lead_time": null,
+      "estimated_time_seconds": null,
+      "boxes": [
+        {
+          "index": 1,
+          "label": "D40",
+          "xyxy": [
+            334.08,
+            533.97,
+            587.52,
+            634.95
+          ]
+        },
+        {
+          "index": 2,
+          "label": "D40",
+          "xyxy": [
+            639.36,
+            503.37,
+            1089.792,
+            634.95
+          ]
+        },
+        {
+          "index": 3,
+          "label": "D40",
+          "xyxy": [
+            119.808,
+            459.0,
+            224.64,
+            485.01
+          ]
+        },
+        {
+          "index": 4,
+          "label": "D40",
+          "xyxy": [
+            253.44,
+            443.7,
+            460.8,
+            494.955
+          ]
+        },
+        {
+          "index": 5,
+          "label": "D40",
+          "xyxy": [
+            0.0,
+            620.415,
+            149.76,
+            665.55
+          ]
+        },
+        {
+          "index": 6,
+          "label": "D20",
+          "xyxy": [
+            0.0,
+            374.85,
+            1152.0,
+            765.0
+          ]
+        }
+      ],
+      "corrected_after_draft": false
+    },
+    {
+      "id": "REAL-R0074",
+      "sha256": "5d639a7534293bb840537f1f85de26d9609c39014bda560ac5f06a8bbc97075d",
+      "width": 1152,
+      "height": 765,
+      "confirmed_in_export": true,
+      "status": "discuss",
+      "reasons": [
+        "Справа у двух выломов видны уступы. У ещё одного мелкого штриха чуть выше и левее линия слишком слаба, а перемычки между двумя колеями заметны лишь местами."
+      ],
+      "active_seconds": null,
+      "lead_time": null,
+      "estimated_time_seconds": null,
+      "boxes": [
+        {
+          "index": 1,
+          "label": "D40",
+          "xyxy": [
+            748.8,
+            592.875,
+            864.0,
+            654.075
+          ]
+        },
+        {
+          "index": 2,
+          "label": "D40",
+          "xyxy": [
+            752.256,
+            550.8,
+            791.424,
+            566.1
+          ]
+        },
+        {
+          "index": 3,
+          "label": "D20",
+          "xyxy": [
+            587.52,
+            374.85,
+            921.6,
+            765.0
+          ]
+        },
+        {
+          "index": 4,
+          "label": "D20",
+          "xyxy": [
+            276.48,
+            328.95,
+            622.08,
+            765.0
+          ]
+        }
+      ],
+      "corrected_after_draft": false
+    },
+    {
+      "id": "REAL-R0075",
+      "sha256": "92558055ff3d7af245749989d9c617d563b45a1dc4de592706d65f61ede474d5",
+      "width": 1152,
+      "height": 770,
+      "confirmed_in_export": true,
+      "status": "discuss",
+      "reasons": [
+        "Две области связанных трещин различимы. Тонкая линия в жёлтой разметке видна прерывисто и при увеличении местами совпадает с краем краски."
+      ],
+      "active_seconds": null,
+      "lead_time": null,
+      "estimated_time_seconds": null,
+      "boxes": [
+        {
+          "index": 1,
+          "label": "D20",
+          "xyxy": [
+            0.0,
+            373.45,
+            1036.8,
+            527.45
+          ]
+        },
+        {
+          "index": 2,
+          "label": "D20",
+          "xyxy": [
+            518.4,
+            562.1,
+            1152.0,
+            770.0
+          ]
+        }
+      ],
+      "corrected_after_draft": false
+    },
+    {
+      "id": "REAL-R0076",
+      "sha256": "9d5e8f0a0880673e5449a6bd953c7f251a2f76317a09ddd639daf4b528b9cf4e",
+      "width": 1152,
+      "height": 685,
+      "confirmed_in_export": true,
+      "status": "discuss",
+      "reasons": [
+        "Слева у двух углублений различимы рваные края и открытое основание. Справа дальняя сетка видна, но её тёмные участки на увеличении не дают отдельной кромки вылома."
+      ],
+      "active_seconds": null,
+      "lead_time": null,
+      "estimated_time_seconds": null,
+      "boxes": [
+        {
+          "index": 1,
+          "label": "D40",
+          "xyxy": [
+            78.336,
+            575.4,
+            196.992,
+            606.225
+          ]
+        },
+        {
+          "index": 2,
+          "label": "D40",
+          "xyxy": [
+            313.344,
+            567.18,
+            412.416,
+            587.045
+          ]
+        },
+        {
+          "index": 3,
+          "label": "D20",
+          "xyxy": [
+            51.84,
+            541.15,
+            506.88,
+            613.075
+          ]
+        },
+        {
+          "index": 4,
+          "label": "D20",
+          "xyxy": [
+            725.76,
+            500.05,
+            1002.24,
+            530.875
+          ]
+        }
+      ],
+      "corrected_after_draft": false
+    },
+    {
+      "id": "REAL-R0077",
+      "sha256": "9799aaf9f047ff823a6454b4395edbd51182c56971a56d5c40e136f4670b1cb0",
+      "width": 1152,
+      "height": 760,
+      "confirmed_in_export": true,
+      "status": "discuss",
+      "reasons": [
+        "Верхняя сетка чёткая. В правой нижней части отдельные тонкие ветви читаются, но их граница и возможное соединение с верхней сеткой теряются в фактуре."
+      ],
+      "active_seconds": null,
+      "lead_time": null,
+      "estimated_time_seconds": null,
+      "boxes": [
+        {
+          "index": 1,
+          "label": "D20",
+          "xyxy": [
+            0.0,
+            91.2,
+            1152.0,
+            615.6
+          ]
+        },
+        {
+          "index": 2,
+          "label": "D20",
+          "xyxy": [
+            806.4,
+            471.2,
+            1152.0,
+            760.0
+          ]
+        }
+      ],
+      "corrected_after_draft": false
+    },
+    {
+      "id": "REAL-R0079",
+      "sha256": "4578af10a4ce559a8812f686d8c16b7e27ad2e0e50c27b5862e2c4088df2ca5e",
+      "width": 983,
+      "height": 1152,
+      "confirmed_in_export": true,
+      "status": "discuss",
+      "reasons": [
+        "На переднем и среднем плане различимы две группы трещин. Светлая отметина у ноги человека даже при увеличении не показывает явного уступа покрытия."
+      ],
+      "active_seconds": null,
+      "lead_time": null,
+      "estimated_time_seconds": null,
+      "boxes": [
+        {
+          "index": 1,
+          "label": "D20",
+          "xyxy": [
+            0.0,
+            691.2,
+            540.65,
+            1082.88
+          ]
+        },
+        {
+          "index": 2,
+          "label": "D20",
+          "xyxy": [
+            422.69,
+            288.0,
+            678.27,
+            536.832
+          ]
+        },
+        {
+          "index": 3,
+          "label": "D00",
+          "xyxy": [
+            253.614,
+            418.176,
+            299.815,
+            524.16
+          ]
+        }
+      ],
+      "corrected_after_draft": false
+    },
+    {
+      "id": "REAL-R0080",
+      "sha256": "bb0916cb3cb4fa3fbed4cabb7554acf72d165b4386da5596b0cecc1f6bed5385",
+      "width": 432,
+      "height": 383,
+      "confirmed_in_export": true,
+      "status": "discuss",
+      "reasons": [
+        "На левой полосе видны неровные трещины. Из-за малого разрешения у дальней группы даже при увеличении размыты перемычки, поэтому граница сетки приблизительна."
+      ],
+      "active_seconds": null,
+      "lead_time": null,
+      "estimated_time_seconds": null,
+      "boxes": [
+        {
+          "index": 1,
+          "label": "D20",
+          "xyxy": [
+            0.0,
+            126.39,
+            131.76,
+            199.16
+          ]
+        },
+        {
+          "index": 2,
+          "label": "D00",
+          "xyxy": [
+            0.0,
+            196.479,
+            99.36,
+            252.78
+          ]
+        },
+        {
+          "index": 3,
+          "label": "D00",
+          "xyxy": [
+            90.72,
+            191.5,
+            129.6,
+            222.14
+          ]
+        }
+      ],
+      "corrected_after_draft": false
+    },
+    {
+      "id": "REAL-R0082",
+      "sha256": "829a8af4696d9b71f142c632c0a0aa19c21c7c4306aa1eeab9171a5340d0a3b2",
+      "width": 1152,
+      "height": 655,
+      "confirmed_in_export": true,
+      "status": "discuss",
+      "reasons": [
+        "По обеим сторонам поворота различимы отдельные сетки трещин. В ближней полосе тёмный уступ идёт вдоль разошедшихся кусков асфальта, но отдельное дно выемки по снимку не читается."
+      ],
+      "active_seconds": null,
+      "lead_time": null,
+      "estimated_time_seconds": null,
+      "boxes": [
+        {
+          "index": 1,
+          "label": "D20",
+          "xyxy": [
+            0.0,
+            370.075,
+            1013.76,
+            655.0
+          ]
+        },
+        {
+          "index": 2,
+          "label": "D20",
+          "xyxy": [
+            172.8,
+            337.325,
+            852.48,
+            402.825
+          ]
+        }
+      ],
+      "corrected_after_draft": false
+    }
+  ]
+}

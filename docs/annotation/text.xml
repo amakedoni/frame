@@ -1,0 +1,19 @@
+<View>
+  <Header value="$item_id"/>
+  <Text name="text" value="$text"/>
+  <Header value="Класс комментария"/>
+  <Choices name="label" toName="text" choice="single">
+    <Choice value="ham"/>
+    <Choice value="spam"/>
+  </Choices>
+  <Header value="Состояние проверки"/>
+  <Choices name="review" toName="text" choice="single" required="true">
+    <Choice value="accept"/>
+    <Choice value="discuss"/>
+    <Choice value="exclude"/>
+  </Choices>
+  <Header value="Активное время в секундах по секундомеру"/>
+  <Number name="time_seconds" toName="text" min="1" step="1" required="true"/>
+  <Header value="Поясните решение discuss или exclude"/>
+  <TextArea name="reason" toName="text" rows="3" maxSubmissions="1"/>
+</View>

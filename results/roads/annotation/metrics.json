@@ -1,0 +1,411 @@
+{
+  "mode": "assisted-review-v1",
+  "status": {
+    "n": 73,
+    "same": 60,
+    "marginal_products": [
+      418,
+      2754,
+      0,
+      0
+    ],
+    "labels": [
+      "accept",
+      "discuss",
+      "exclude",
+      "no_damage"
+    ],
+    "matrix": [
+      [
+        14,
+        8,
+        0,
+        0
+      ],
+      [
+        5,
+        46,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "counts_by_category": [
+      {
+        "label": "accept",
+        "A": 22,
+        "B": 19,
+        "matched_class": 14,
+        "fraction_A": 0.6363636363636364,
+        "fraction_B": 0.7368421052631579
+      },
+      {
+        "label": "discuss",
+        "A": 51,
+        "B": 54,
+        "matched_class": 46,
+        "fraction_A": 0.9019607843137255,
+        "fraction_B": 0.8518518518518519
+      },
+      {
+        "label": "exclude",
+        "A": 0,
+        "B": 0,
+        "matched_class": 0,
+        "fraction_A": null,
+        "fraction_B": null
+      },
+      {
+        "label": "no_damage",
+        "A": 0,
+        "B": 0,
+        "matched_class": 0,
+        "fraction_A": null,
+        "fraction_B": null
+      }
+    ],
+    "p_o": 0.821917808219178,
+    "p_e": 0.5952336273221993,
+    "percentage": 82.1917808219178,
+    "kappa": 0.5600370885489104
+  },
+  "class_on_pairs": {
+    "n": 152,
+    "same": 147,
+    "marginal_products": [
+      195,
+      225,
+      5256,
+      2550
+    ],
+    "labels": [
+      "D00",
+      "D10",
+      "D20",
+      "D40"
+    ],
+    "matrix": [
+      [
+        12,
+        0,
+        1,
+        0
+      ],
+      [
+        1,
+        14,
+        0,
+        0
+      ],
+      [
+        2,
+        0,
+        71,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        50
+      ]
+    ],
+    "counts_by_category": [
+      {
+        "label": "D00",
+        "A": 13,
+        "B": 15,
+        "matched_class": 12,
+        "fraction_A": 0.9230769230769231,
+        "fraction_B": 0.8
+      },
+      {
+        "label": "D10",
+        "A": 15,
+        "B": 15,
+        "matched_class": 14,
+        "fraction_A": 0.9333333333333333,
+        "fraction_B": 0.9333333333333333
+      },
+      {
+        "label": "D20",
+        "A": 73,
+        "B": 72,
+        "matched_class": 71,
+        "fraction_A": 0.9726027397260274,
+        "fraction_B": 0.9861111111111112
+      },
+      {
+        "label": "D40",
+        "A": 51,
+        "B": 50,
+        "matched_class": 50,
+        "fraction_A": 0.9803921568627451,
+        "fraction_B": 1.0
+      }
+    ],
+    "p_o": 0.9671052631578947,
+    "p_e": 0.356042243767313,
+    "percentage": 96.71052631578947,
+    "kappa": 0.9489178653044763
+  },
+  "coverage": {
+    "frames_total": 73,
+    "frames_with_match": 72,
+    "pairs": 152,
+    "unmatched_A": 38,
+    "unmatched_B": 45,
+    "coverage_A": 0.8,
+    "coverage_B": 0.7715736040609137,
+    "mean_iou": 0.8286929985010928,
+    "median_iou": 0.8507611598911626
+  },
+  "corrections": {
+    "A": 0,
+    "B": 0
+  },
+  "manifest_sha256": "3a11c52b2b2c4dcbd8e5a003398b13d601b845f217c664d1d5f2b1e54840f2fc",
+  "export_sha256": {
+    "A": "d3384501b605cd9dabe5c14a7885fff8dea462d9077dcfccdee5249f364495d7",
+    "B": "5152f0a8d00070622dbf5c6e8e7d34ba306183cc980407ea73e39386624965b0"
+  },
+  "A": {
+    "images": 73,
+    "boxes": 190,
+    "classes": {
+      "D00": 22,
+      "D10": 22,
+      "D20": 81,
+      "D40": 65
+    },
+    "frames_by_class": {
+      "D00": 16,
+      "D10": 18,
+      "D20": 65,
+      "D40": 46
+    },
+    "empty": [],
+    "statuses": {
+      "discuss": 51,
+      "accept": 22
+    }
+  },
+  "B": {
+    "images": 73,
+    "boxes": 197,
+    "classes": {
+      "D00": 37,
+      "D10": 21,
+      "D20": 84,
+      "D40": 55
+    },
+    "frames_by_class": {
+      "D00": 27,
+      "D10": 18,
+      "D20": 68,
+      "D40": 41
+    },
+    "empty": [],
+    "statuses": {
+      "discuss": 54,
+      "accept": 19
+    }
+  },
+  "timing": {
+    "A": {
+      "active_measurements": 0,
+      "native_lead_time": [
+        9.675,
+        7.924
+      ],
+      "estimates": 73,
+      "created_at_span_seconds": 8.708922
+    },
+    "B": {
+      "active_measurements": 0,
+      "native_lead_time": [],
+      "estimates": 0,
+      "created_at_span_seconds": 3.455796
+    }
+  },
+  "previous_final": {
+    "images": 73,
+    "boxes": 201,
+    "classes": {
+      "D00": 36,
+      "D10": 26,
+      "D20": 83,
+      "D40": 56
+    },
+    "frames_by_class": {
+      "D00": 24,
+      "D10": 21,
+      "D20": 66,
+      "D40": 40
+    },
+    "empty": [],
+    "statuses": {}
+  },
+  "current_final": {
+    "images": 73,
+    "boxes": 238,
+    "classes": {
+      "D00": 50,
+      "D10": 35,
+      "D20": 89,
+      "D40": 64
+    },
+    "frames_by_class": {
+      "D00": 31,
+      "D10": 28,
+      "D20": 66,
+      "D40": 45
+    },
+    "empty": [],
+    "statuses": {}
+  },
+  "adjudication": {
+    "status": "preliminary_independent_audit",
+    "third_agent": "independent_road_audit",
+    "previous_review_sha256": "0612eaa52a48016ea2cc24c19d5e45f567eb7665c72aff5680272889bafa9284",
+    "original_consensus_sha256": "e83c45b2f53be7d23c2d0ae99eae6e1ead41bcc4d7d2228e39d0132b01b22b34",
+    "review_sha256": "191ed26f34a374bde1809d1f518b5d0a7b8109c46c8937b5ae9fe1fdb96211eb",
+    "changed_ids": [
+      "REAL-R0001",
+      "REAL-R0002",
+      "REAL-R0003",
+      "REAL-R0004",
+      "REAL-R0005",
+      "REAL-R0006",
+      "REAL-R0007",
+      "REAL-R0008",
+      "REAL-R0009",
+      "REAL-R0014",
+      "REAL-R0015",
+      "REAL-R0017",
+      "REAL-R0018",
+      "REAL-R0020",
+      "REAL-R0021",
+      "REAL-R0023",
+      "REAL-R0026",
+      "REAL-R0028",
+      "REAL-R0030",
+      "REAL-R0031",
+      "REAL-R0034",
+      "REAL-R0036",
+      "REAL-R0038",
+      "REAL-R0041",
+      "REAL-R0043",
+      "REAL-R0044",
+      "REAL-R0046",
+      "REAL-R0047",
+      "REAL-R0050",
+      "REAL-R0052",
+      "REAL-R0054",
+      "REAL-R0058",
+      "REAL-R0069",
+      "REAL-R0070",
+      "REAL-R0071",
+      "REAL-R0074",
+      "REAL-R0076",
+      "REAL-R0082"
+    ],
+    "actions": {
+      "manual": 56,
+      "A": 7,
+      "C": 9,
+      "P": 161,
+      "B": 5
+    },
+    "reviewed_frames": 73,
+    "uncertain_ids": [
+      "REAL-R0003",
+      "REAL-R0004",
+      "REAL-R0005",
+      "REAL-R0006",
+      "REAL-R0007",
+      "REAL-R0008",
+      "REAL-R0009",
+      "REAL-R0010",
+      "REAL-R0015",
+      "REAL-R0016",
+      "REAL-R0017",
+      "REAL-R0018",
+      "REAL-R0020",
+      "REAL-R0023",
+      "REAL-R0024",
+      "REAL-R0028",
+      "REAL-R0030",
+      "REAL-R0031",
+      "REAL-R0034",
+      "REAL-R0036",
+      "REAL-R0038",
+      "REAL-R0039",
+      "REAL-R0044",
+      "REAL-R0046",
+      "REAL-R0047",
+      "REAL-R0049",
+      "REAL-R0050",
+      "REAL-R0052",
+      "REAL-R0054",
+      "REAL-R0059",
+      "REAL-R0060",
+      "REAL-R0062",
+      "REAL-R0063",
+      "REAL-R0064",
+      "REAL-R0067",
+      "REAL-R0068",
+      "REAL-R0069",
+      "REAL-R0070",
+      "REAL-R0071",
+      "REAL-R0073",
+      "REAL-R0074",
+      "REAL-R0075",
+      "REAL-R0077",
+      "REAL-R0079",
+      "REAL-R0080",
+      "REAL-R0082"
+    ],
+    "uncertain_entries": 54,
+    "thresholds": {
+      "matching_iou": 0.5,
+      "duplicate_review_iou": 0.5,
+      "cross_class_review_iou": 0.85
+    },
+    "duplicate_checks": {},
+    "cross_class_checks": {},
+    "source_decisions_sha256": "ff6ca9d429a470f520adf67475bbeaf46ebd7d3d1a4276c54e5292dcfb2ac3ae"
+  },
+  "original_final": {
+    "images": 73,
+    "boxes": 402,
+    "classes": {
+      "D00": 123,
+      "D10": 107,
+      "D20": 106,
+      "D40": 66
+    },
+    "frames_by_class": {
+      "D00": 56,
+      "D10": 53,
+      "D20": 53,
+      "D40": 42
+    },
+    "empty": [
+      "REAL-R0067",
+      "REAL-R0080"
+    ],
+    "statuses": {}
+  }
+}
