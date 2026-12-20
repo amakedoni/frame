@@ -1,8 +1,7 @@
 """Independent AP verification on saved predictions and preprocessing diagnostics."""
 import argparse
 from pathlib import Path
-
-from reproduce_research import notebook_scope
+import sys
 
 import numpy as np
 
@@ -104,18 +103,22 @@ def main():
     parser.add_argument('run_record',type=Path)
     parser.add_argument('prepared_dataset',type=Path)
     args=parser.parse_args()
-    core=notebook_scope()
-    run=core['read'](args.run_record)
+    root = Path(__file__).resolve().parents[2]
+    if str(root) not in sys.path:
+        sys.path.insert(0, str(root))
+    from scripts.roads.research_data import Geometry, LABELS, read
+
+    run = read(args.run_record)
     config=run['configuration']['settings']
-    geometry=core['Geometry'](config['size'],config['grid'],config['kernels'])
-    index=core['read'](args.prepared_dataset/'index.json')
+    geometry=Geometry(config['size'],config['grid'],config['kernels'])
+    index=read(args.prepared_dataset/'index.json')
     by_id={row['id']:row for row in index['rows']}
     ids,predictions=load_predictions(args.predictions)
     assert ids in (run['validation_ids'],run['external_ids'])
     rows=[dict(target=geometry.coordinates(by_id[i])) for i in ids]
     confidence=run['configuration'].get('reporting_score_threshold')
     ap,counts,scores=independent_ap(rows,predictions,confidence_point=confidence)
-    for i,(label,n) in enumerate(zip(core['LABELS'],counts)):
+    for i,(label,n) in enumerate(zip(LABELS,counts)):
         print(f'{label}: {n} objects, AP50={ap[i,0]:.10f}, AP50–95={ap[i].mean():.10f}')
     print(f'{len(ids)} images',scores)
 
