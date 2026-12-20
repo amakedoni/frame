@@ -15,6 +15,8 @@ def notebook_scope():
     book=json.loads(path.read_bytes())
     module=ModuleType('frame_road_notebook')
     sys.modules[module.__name__]=module
+    if str(ROOT) not in sys.path:
+        sys.path.insert(0,str(ROOT))
     scope=vars(module)
     scope['repeat']=True
     for i,cell in enumerate(book['cells'],1):
@@ -34,22 +36,26 @@ def main():
     args=parser.parse_args()
     os.environ.setdefault('YOLO_CONFIG_DIR',str(args.out.resolve()/'ultralytics'))
     os.environ.setdefault('YOLO_AUTOINSTALL','false')
-    core=notebook_scope()
-    product=core['read'](ROOT/'results/roads/research/model.json')
-    settings=core['Settings'](**product['settings'])
-    data=core['prepare_archives'](
+    if str(ROOT) not in sys.path:
+        sys.path.insert(0,str(ROOT))
+    from scripts.roads.research_data import ARMS, prepare_archives, read
+
+    product=read(ROOT/'results/roads/research/model.json')
+    data=prepare_archives(
         args.inputs/'data/Датасеты_итог_Македонский_Гурцев.zip',
         args.inputs/'data/Полные_исходные_выборки.zip',
         ROOT/'results/roads/annotation/road_reviewed.json',
         args.out/'dataset',args.out/'splits',
     )
     assert data.index['inputs']==product['data']
-    for arm in core['ARMS']:
+    for arm in ARMS:
         for fold in range(5):
             data.split(arm,fold)
     if args.stage=='prepare':
         print(f'{len(data.rows)} images, 30 verified CV manifests')
         return
+    core=notebook_scope()
+    settings=core['Settings'](**product['settings'])
     core['torch'].set_num_threads(2)
     device,name=core['hardware']()
     if args.stage=='cv':
