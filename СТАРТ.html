@@ -1070,49 +1070,51 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 </div>
 <p><strong>Результат и вывод.</strong> Исключили один повтор и одно совпадение с официальным тестом. Из 4 803 уникальных кадров оставили 950 для теста США, 3 853 для разработки. База содержит 3 000 снимков и 80 рамок D40. На каждом фолде 2 400 базовых снимков для обучения и 600 для проверки.</p>
 
-<h2>Согласие по статусам и классам рамок</h2>
-<p>Размечаем видимые повреждения. Швы, краску и тени пропускаем. Если трещина имеет отдельный ход рядом с сеткой, выделяем её отдельно. Александр и Владимир вели раздельные проходы с ИИ-ассистентами в Label Studio. Статусы сравниваем по снимкам, классы — у сопоставленных рамок. <a href="docs/annotation/codebook.md">Правила разметки</a>.</p>
-<p>IoU — площадь пересечения, делённая на площадь объединения рамок. Берём пары с IoU от 0,50, начиная с наибольшего. Каппа <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>κ</mi><mo>=</mo><mo stretchy="false">(</mo><msub><mi>p</mi><mi>o</mi></msub><mo>−</mo><msub><mi>p</mi><mi>e</mi></msub><mo stretchy="false">)</mo><mo>/</mo><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><msub><mi>p</mi><mi>e</mi></msub><mo stretchy="false">)</mo></mrow></math> сравнивает фактическую долю совпадений <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>p</mi><mi>o</mi></msub></mrow></math> со случайной <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>p</mi><mi>e</mi></msub></mrow></math> при тех же частотах ответов.</p>
+<h2>Согласие разметчиков</h2>
+<p>Мы проверяли снимки в Label Studio по отдельности. Александр вёл проход A, Владимир — проход B. Каждый работал со своим ассистентом на базе искусственного интеллекта (ИИ).</p>
+<p>Мы обводили видимые повреждения и пропускали швы, краску и тени. Для каждого снимка решали, можно ли принять разметку или нужна сверка. <a href="docs/annotation/codebook.md">Правила разметки</a>.</p>
+<p>В таблицах строки показывают ответы A, столбцы — ответы B. Совпадения находятся на диагонали.</p>
+<p>Каппа Коэна (<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>κ</mi></mrow></math>) показывает согласие с поправкой на случайные совпадения. <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>p</mi><mi>o</mi></msub></mrow></math> — доля совпавших ответов. <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>p</mi><mi>e</mi></msub></mrow></math> — доля совпадений, которую мы ожидали бы, если бы A и B выбирали ответы случайно с теми же частотами.</p>
+<div class="math-scroll"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>κ</mi><mo>=</mo><mfrac><mrow><msub><mi>p</mi><mi>o</mi></msub><mo>−</mo><msub><mi>p</mi><mi>e</mi></msub></mrow><mrow><mn>1</mn><mo>−</mo><msub><mi>p</mi><mi>e</mi></msub></mrow></mfrac></mrow></math></div>
 
-<details><summary>Код · Согласие по статусам и классам рамок</summary><div class="syntax"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">scripts.annotation_agreement</span><span class="w"> </span><span class="kn">import</span> <span class="n">pilot_pairs</span>
+<h3>Ноябрьский пилот — 60 снимков</h3>
+<p>Сравниваем статусы всех снимков. Рамки сравниваем на снимках, которые мы оба приняли. Степень перекрытия рамок показывает IoU (Intersection over Union). Делим площадь пересечения рамок на площадь их объединения.</p>
 
+<details><summary>Код · Ноябрьский пилот — 60 снимков</summary><div class="syntax"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">IPython.display</span><span class="w"> </span><span class="kn">import</span> <span class="n">HTML</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">scripts.annotation_agreement</span><span class="w"> </span><span class="kn">import</span> <span class="n">pilot_pairs</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">scripts.compare_boxes</span><span class="w"> </span><span class="kn">import</span> <span class="n">iou</span><span class="p">,</span> <span class="n">pairs</span>
 
-<span class="k">def</span><span class="w"> </span><span class="nf">agreement</span><span class="p">(</span><span class="n">table</span><span class="p">):</span>
-    <span class="n">n</span> <span class="o">=</span> <span class="n">table</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
-    <span class="n">observed</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">trace</span><span class="p">(</span><span class="n">table</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">())</span> <span class="o">/</span> <span class="n">n</span>
-    <span class="n">expected</span> <span class="o">=</span> <span class="p">(</span><span class="n">table</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span> <span class="o">*</span> <span class="n">table</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">))</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">/</span> <span class="n">n</span><span class="o">**</span><span class="mi">2</span>
-    <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">({</span><span class="s1">'N'</span><span class="p">:</span> <span class="n">n</span><span class="p">,</span> <span class="s1">'p_o'</span><span class="p">:</span> <span class="n">observed</span><span class="p">,</span> <span class="s1">'p_e'</span><span class="p">:</span> <span class="n">expected</span><span class="p">,</span>
-                      <span class="s1">'κ'</span><span class="p">:</span> <span class="p">(</span><span class="n">observed</span> <span class="o">-</span> <span class="n">expected</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">expected</span><span class="p">)</span> <span class="k">if</span> <span class="n">expected</span> <span class="o">&lt;</span> <span class="mi">1</span> <span class="k">else</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">})</span>
-
-
-<span class="k">def</span><span class="w"> </span><span class="nf">status_matrix</span><span class="p">(</span><span class="n">pairs</span><span class="p">):</span>
-    <span class="n">statuses</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'accept'</span><span class="p">,</span> <span class="s1">'discuss'</span><span class="p">]</span>
-    <span class="n">a</span> <span class="o">=</span> <span class="p">[</span><span class="n">left</span><span class="p">[</span><span class="s1">'review'</span><span class="p">]</span> <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">left</span><span class="p">,</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">pairs</span><span class="p">]</span>
-    <span class="n">b</span> <span class="o">=</span> <span class="p">[</span><span class="n">right</span><span class="p">[</span><span class="s1">'review'</span><span class="p">]</span> <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">right</span> <span class="ow">in</span> <span class="n">pairs</span><span class="p">]</span>
-    <span class="k">assert</span> <span class="nb">set</span><span class="p">(</span><span class="n">a</span> <span class="o">+</span> <span class="n">b</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="nb">set</span><span class="p">(</span><span class="n">statuses</span><span class="p">)</span>
-    <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">crosstab</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s1">'A'</span><span class="p">),</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">b</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s1">'B'</span><span class="p">))</span><span class="o">.</span><span class="n">reindex</span><span class="p">(</span>
-        <span class="n">index</span><span class="o">=</span><span class="n">statuses</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="n">statuses</span><span class="p">,</span> <span class="n">fill_value</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
-
-<span class="k">def</span><span class="w"> </span><span class="nf">iou</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">):</span>
-    <span class="n">dx</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nb">min</span><span class="p">(</span><span class="n">a</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span> <span class="n">b</span><span class="p">[</span><span class="mi">2</span><span class="p">])</span> <span class="o">-</span> <span class="nb">max</span><span class="p">(</span><span class="n">a</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">b</span><span class="p">[</span><span class="mi">0</span><span class="p">]))</span>
-    <span class="n">dy</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nb">min</span><span class="p">(</span><span class="n">a</span><span class="p">[</span><span class="mi">3</span><span class="p">],</span> <span class="n">b</span><span class="p">[</span><span class="mi">3</span><span class="p">])</span> <span class="o">-</span> <span class="nb">max</span><span class="p">(</span><span class="n">a</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">b</span><span class="p">[</span><span class="mi">1</span><span class="p">]))</span>
-    <span class="n">area_a</span> <span class="o">=</span> <span class="p">(</span><span class="n">a</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span> <span class="o">-</span> <span class="n">a</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="o">*</span> <span class="p">(</span><span class="n">a</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span> <span class="o">-</span> <span class="n">a</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
-    <span class="n">area_b</span> <span class="o">=</span> <span class="p">(</span><span class="n">b</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span> <span class="o">-</span> <span class="n">b</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="o">*</span> <span class="p">(</span><span class="n">b</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span> <span class="o">-</span> <span class="n">b</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
-    <span class="k">return</span> <span class="n">dx</span> <span class="o">*</span> <span class="n">dy</span> <span class="o">/</span> <span class="p">(</span><span class="n">area_a</span> <span class="o">+</span> <span class="n">area_b</span> <span class="o">-</span> <span class="n">dx</span> <span class="o">*</span> <span class="n">dy</span><span class="p">)</span>
+<span class="n">STATUS_NAMES</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s1">'accept'</span><span class="p">:</span> <span class="s1">'Принять'</span><span class="p">,</span>
+    <span class="s1">'discuss'</span><span class="p">:</span> <span class="s1">'Обсудить'</span><span class="p">,</span>
+    <span class="s1">'exclude'</span><span class="p">:</span> <span class="s1">'Исключить'</span><span class="p">,</span>
+    <span class="s1">'no_damage'</span><span class="p">:</span> <span class="s1">'Нет повреждения'</span><span class="p">,</span>
+<span class="p">}</span>
 
 
-<span class="k">def</span><span class="w"> </span><span class="nf">pairs</span><span class="p">(</span><span class="n">left</span><span class="p">,</span> <span class="n">right</span><span class="p">,</span> <span class="n">threshold</span><span class="o">=</span><span class="mf">0.5</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">"""Сначала ищем пересечения в одном кадре, затем проверяем класс."""</span>
-    <span class="n">candidates</span> <span class="o">=</span> <span class="p">[(</span><span class="n">iou</span><span class="p">(</span><span class="n">a</span><span class="p">[</span><span class="s1">'xyxy'</span><span class="p">],</span> <span class="n">b</span><span class="p">[</span><span class="s1">'xyxy'</span><span class="p">]),</span> <span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">)</span>
-                  <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">a</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">left</span><span class="p">)</span> <span class="k">for</span> <span class="n">j</span><span class="p">,</span> <span class="n">b</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">right</span><span class="p">)]</span>
-    <span class="n">used_a</span><span class="p">,</span> <span class="n">used_b</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(),</span> <span class="nb">set</span><span class="p">()</span>
-    <span class="k">for</span> <span class="n">overlap</span><span class="p">,</span> <span class="n">i</span><span class="p">,</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">candidates</span><span class="p">,</span> <span class="n">reverse</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
-        <span class="k">if</span> <span class="n">overlap</span> <span class="o">&lt;</span> <span class="n">threshold</span><span class="p">:</span>
-            <span class="k">break</span>
-        <span class="k">if</span> <span class="n">i</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">used_a</span> <span class="ow">and</span> <span class="n">j</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">used_b</span><span class="p">:</span>
-            <span class="n">used_a</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
-            <span class="n">used_b</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">j</span><span class="p">)</span>
-            <span class="k">yield</span> <span class="n">left</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">right</span><span class="p">[</span><span class="n">j</span><span class="p">],</span> <span class="n">overlap</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">tabulate</span><span class="p">(</span><span class="n">answers_a</span><span class="p">,</span> <span class="n">answers_b</span><span class="p">,</span> <span class="n">categories</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">crosstab</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">answers_a</span><span class="p">),</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">answers_b</span><span class="p">))</span><span class="o">.</span><span class="n">reindex</span><span class="p">(</span>
+        <span class="n">index</span><span class="o">=</span><span class="n">categories</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="n">categories</span><span class="p">,</span> <span class="n">fill_value</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">show_agreement</span><span class="p">(</span><span class="n">table</span><span class="p">,</span> <span class="n">row_title</span><span class="p">,</span> <span class="n">labels</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">note</span><span class="o">=</span><span class="s1">''</span><span class="p">):</span>
+    <span class="n">total</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">table</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
+    <span class="n">matches</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">trace</span><span class="p">(</span><span class="n">table</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()))</span>
+    <span class="n">p_o</span> <span class="o">=</span> <span class="n">matches</span> <span class="o">/</span> <span class="n">total</span>
+    <span class="n">p_e</span> <span class="o">=</span> <span class="p">(</span><span class="n">table</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span> <span class="o">*</span> <span class="n">table</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">))</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">/</span> <span class="n">total</span><span class="o">**</span><span class="mi">2</span>
+    <span class="n">kappa</span> <span class="o">=</span> <span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="p">(</span><span class="n">p_o</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">p_e</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">p_e</span><span class="p">)</span><span class="si">:</span><span class="s1">.3f</span><span class="si">}</span><span class="s1">'</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s1">'.'</span><span class="p">,</span> <span class="s1">','</span><span class="p">)</span> <span class="k">if</span> <span class="n">p_e</span> <span class="o">&lt;</span> <span class="mi">1</span> <span class="k">else</span> <span class="s1">'не определена'</span>
+
+    <span class="n">present</span> <span class="o">=</span> <span class="p">(</span><span class="n">table</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span> <span class="o">+</span> <span class="n">table</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">))</span> <span class="o">&gt;</span> <span class="mi">0</span>
+    <span class="n">names</span> <span class="o">=</span> <span class="n">labels</span> <span class="ow">or</span> <span class="p">{}</span>
+    <span class="n">shown</span> <span class="o">=</span> <span class="p">(</span><span class="n">table</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">present</span><span class="p">,</span> <span class="n">present</span><span class="p">]</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="n">names</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="n">names</span><span class="p">)</span>
+             <span class="o">.</span><span class="n">rename_axis</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="n">row_title</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span><span class="o">.</span><span class="n">reset_index</span><span class="p">())</span>
+    <span class="n">display</span><span class="p">(</span><span class="n">HTML</span><span class="p">(</span><span class="n">shown</span><span class="o">.</span><span class="n">to_html</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)))</span>
+    <span class="n">observed</span> <span class="o">=</span> <span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">p_o</span><span class="si">:</span><span class="s1">.2%</span><span class="si">}</span><span class="s1">'</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s1">'.'</span><span class="p">,</span> <span class="s1">','</span><span class="p">)</span>
+    <span class="n">chance</span> <span class="o">=</span> <span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">p_e</span><span class="si">:</span><span class="s1">.2%</span><span class="si">}</span><span class="s1">'</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s1">'.'</span><span class="p">,</span> <span class="s1">','</span><span class="p">)</span>
+    <span class="n">display</span><span class="p">(</span><span class="n">HTML</span><span class="p">(</span><span class="sa">f</span><span class="s1">'&lt;p&gt;Совпало &lt;strong&gt;</span><span class="si">{</span><span class="n">matches</span><span class="si">}</span><span class="s1"> из </span><span class="si">{</span><span class="n">total</span><span class="si">}</span><span class="s1"> (</span><span class="si">{</span><span class="n">observed</span><span class="si">}</span><span class="s1">)&lt;/strong&gt;. '</span>
+                 <span class="sa">f</span><span class="s1">'При случайном выборе мы ожидали </span><span class="si">{</span><span class="n">chance</span><span class="si">}</span><span class="s1"> совпадений. '</span>
+                 <span class="sa">f</span><span class="s1">'Каппа Коэна — &lt;strong&gt;</span><span class="si">{</span><span class="n">kappa</span><span class="si">}</span><span class="s1">&lt;/strong&gt;.&lt;/p&gt;'</span>
+                 <span class="o">+</span> <span class="p">(</span><span class="sa">f</span><span class="s1">'&lt;p&gt;</span><span class="si">{</span><span class="n">note</span><span class="si">}</span><span class="s1">&lt;/p&gt;'</span> <span class="k">if</span> <span class="n">note</span> <span class="k">else</span> <span class="s1">''</span><span class="p">)))</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">pilot_boxes</span><span class="p">(</span><span class="n">regions</span><span class="p">):</span>
@@ -1124,9 +1126,12 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
                           <span class="s1">'xyxy'</span><span class="p">:</span> <span class="p">[</span><span class="n">v</span><span class="p">[</span><span class="s1">'x'</span><span class="p">],</span> <span class="n">v</span><span class="p">[</span><span class="s1">'y'</span><span class="p">],</span> <span class="n">v</span><span class="p">[</span><span class="s1">'x'</span><span class="p">]</span> <span class="o">+</span> <span class="n">v</span><span class="p">[</span><span class="s1">'width'</span><span class="p">],</span> <span class="n">v</span><span class="p">[</span><span class="s1">'y'</span><span class="p">]</span> <span class="o">+</span> <span class="n">v</span><span class="p">[</span><span class="s1">'height'</span><span class="p">]]})</span>
     <span class="k">return</span> <span class="n">boxes</span>
 
+
+<span class="n">statuses</span> <span class="o">=</span> <span class="p">(</span><span class="s1">'accept'</span><span class="p">,</span> <span class="s1">'discuss'</span><span class="p">)</span>
 <span class="k">if</span> <span class="n">repeat</span><span class="p">:</span>
     <span class="n">pilot</span> <span class="o">=</span> <span class="n">pilot_pairs</span><span class="p">(</span><span class="n">inputs</span> <span class="o">/</span> <span class="s1">'annotation/november'</span><span class="p">,</span> <span class="s1">'road'</span><span class="p">)</span>
-    <span class="n">table</span> <span class="o">=</span> <span class="n">status_matrix</span><span class="p">(</span><span class="n">pilot</span><span class="p">)</span>
+    <span class="n">table</span> <span class="o">=</span> <span class="n">tabulate</span><span class="p">([</span><span class="n">a</span><span class="p">[</span><span class="s1">'review'</span><span class="p">]</span> <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">pilot</span><span class="p">],</span>
+                     <span class="p">[</span><span class="n">b</span><span class="p">[</span><span class="s1">'review'</span><span class="p">]</span> <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">pilot</span><span class="p">],</span> <span class="n">statuses</span><span class="p">)</span>
     <span class="n">accepted</span> <span class="o">=</span> <span class="p">[(</span><span class="n">pilot_boxes</span><span class="p">(</span><span class="n">a</span><span class="p">[</span><span class="s1">'regions'</span><span class="p">]),</span> <span class="n">pilot_boxes</span><span class="p">(</span><span class="n">b</span><span class="p">[</span><span class="s1">'regions'</span><span class="p">]))</span> <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">pilot</span>
                 <span class="k">if</span> <span class="n">a</span><span class="p">[</span><span class="s1">'review'</span><span class="p">]</span> <span class="o">==</span> <span class="n">b</span><span class="p">[</span><span class="s1">'review'</span><span class="p">]</span> <span class="o">==</span> <span class="s1">'accept'</span><span class="p">]</span>
     <span class="n">matches</span> <span class="o">=</span> <span class="p">[</span><span class="n">pair</span> <span class="k">for</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">accepted</span> <span class="k">for</span> <span class="n">pair</span> <span class="ow">in</span> <span class="n">pairs</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)]</span>
@@ -1134,231 +1139,155 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
                          <span class="n">same_class_matched</span><span class="o">=</span><span class="nb">sum</span><span class="p">(</span><span class="n">a</span><span class="p">[</span><span class="s1">'label'</span><span class="p">]</span> <span class="o">==</span> <span class="n">b</span><span class="p">[</span><span class="s1">'label'</span><span class="p">]</span> <span class="k">for</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">matches</span><span class="p">),</span>
                          <span class="n">mean_iou</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">([</span><span class="n">v</span> <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">matches</span><span class="p">]))</span>
 <span class="k">else</span><span class="p">:</span>
-    <span class="n">c</span> <span class="o">=</span> <span class="n">archived</span><span class="p">[</span><span class="s1">'import_counts'</span><span class="p">][</span><span class="s1">'pilot_review_status'</span><span class="p">]</span>
-    <span class="n">table</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">([[</span><span class="n">c</span><span class="p">[</span><span class="s1">'both_accept'</span><span class="p">],</span> <span class="n">c</span><span class="p">[</span><span class="s1">'only_A_accept'</span><span class="p">]],</span> <span class="p">[</span><span class="n">c</span><span class="p">[</span><span class="s1">'only_B_accept'</span><span class="p">],</span> <span class="n">c</span><span class="p">[</span><span class="s1">'both_discuss'</span><span class="p">]]],</span>
-                         <span class="n">index</span><span class="o">=</span><span class="p">[</span><span class="s1">'accept'</span><span class="p">,</span> <span class="s1">'discuss'</span><span class="p">],</span> <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s1">'accept'</span><span class="p">,</span> <span class="s1">'discuss'</span><span class="p">])</span>
+    <span class="n">counts</span> <span class="o">=</span> <span class="n">archived</span><span class="p">[</span><span class="s1">'import_counts'</span><span class="p">][</span><span class="s1">'pilot_review_status'</span><span class="p">]</span>
+    <span class="n">table</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">([[</span><span class="n">counts</span><span class="p">[</span><span class="s1">'both_accept'</span><span class="p">],</span> <span class="n">counts</span><span class="p">[</span><span class="s1">'only_A_accept'</span><span class="p">]],</span>
+                          <span class="p">[</span><span class="n">counts</span><span class="p">[</span><span class="s1">'only_B_accept'</span><span class="p">],</span> <span class="n">counts</span><span class="p">[</span><span class="s1">'both_discuss'</span><span class="p">]]],</span>
+                         <span class="n">index</span><span class="o">=</span><span class="n">statuses</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="n">statuses</span><span class="p">)</span>
     <span class="n">pilot_metrics</span> <span class="o">=</span> <span class="n">archived</span><span class="p">[</span><span class="s1">'pilot_labels'</span><span class="p">]</span>
-<span class="n">display</span><span class="p">(</span><span class="n">table</span><span class="o">.</span><span class="n">rename_axis</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="s1">'A'</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="s1">'B'</span><span class="p">),</span> <span class="n">agreement</span><span class="p">(</span><span class="n">table</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">6</span><span class="p">)</span><span class="o">.</span><span class="n">to_frame</span><span class="p">(</span><span class="s1">'По статусам'</span><span class="p">))</span>
-<span class="n">display</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">({</span><span class="n">title</span><span class="p">:</span> <span class="n">pilot_metrics</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">title</span> <span class="ow">in</span> <span class="p">[(</span><span class="s1">'matched_boxes'</span><span class="p">,</span> <span class="s1">'Пар рамок'</span><span class="p">),</span>
-                   <span class="p">(</span><span class="s1">'same_class_matched'</span><span class="p">,</span> <span class="s1">'Совпало по классу'</span><span class="p">),</span> <span class="p">(</span><span class="s1">'mean_iou'</span><span class="p">,</span> <span class="s1">'Средний IoU'</span><span class="p">)]})</span><span class="o">.</span><span class="n">to_frame</span><span class="p">(</span><span class="s1">'По рамкам'</span><span class="p">))</span>
 
-<span class="n">annotation_dir</span> <span class="o">=</span> <span class="n">root</span> <span class="o">/</span> <span class="s1">'results/roads/annotation'</span>
-<span class="n">passes</span> <span class="o">=</span> <span class="n">read_json</span><span class="p">(</span><span class="n">annotation_dir</span> <span class="o">/</span> <span class="s1">'passes.json'</span><span class="p">)</span>
-<span class="n">first</span><span class="p">,</span> <span class="n">second</span> <span class="o">=</span> <span class="p">({</span><span class="n">row</span><span class="p">[</span><span class="s1">'id'</span><span class="p">]:</span> <span class="n">row</span> <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">passes</span><span class="p">[</span><span class="n">side</span><span class="p">]}</span> <span class="k">for</span> <span class="n">side</span> <span class="ow">in</span> <span class="p">(</span><span class="s1">'A'</span><span class="p">,</span> <span class="s1">'B'</span><span class="p">))</span>
-
-<span class="k">def</span><span class="w"> </span><span class="nf">tabulate</span><span class="p">(</span><span class="n">left</span><span class="p">,</span> <span class="n">right</span><span class="p">,</span> <span class="n">levels</span><span class="p">):</span>
-    <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">crosstab</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">left</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s1">'A'</span><span class="p">),</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">right</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s1">'B'</span><span class="p">))</span><span class="o">.</span><span class="n">reindex</span><span class="p">(</span>
-        <span class="n">index</span><span class="o">=</span><span class="n">levels</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="n">levels</span><span class="p">,</span> <span class="n">fill_value</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
-
-<span class="k">def</span><span class="w"> </span><span class="nf">show_matrix</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">table</span><span class="p">):</span>
-    <span class="n">result</span> <span class="o">=</span> <span class="n">agreement</span><span class="p">(</span><span class="n">table</span><span class="p">)</span>
-    <span class="n">n</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">result</span><span class="p">[</span><span class="s1">'N'</span><span class="p">])</span>
-    <span class="n">correct</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">trace</span><span class="p">(</span><span class="n">table</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()))</span>
-    <span class="n">row_counts</span><span class="p">,</span> <span class="n">col_counts</span> <span class="o">=</span> <span class="n">table</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">),</span> <span class="n">table</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
-    <span class="n">products</span> <span class="o">=</span> <span class="s1">' + '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">a</span><span class="si">}</span><span class="s1"> × </span><span class="si">{</span><span class="n">b</span><span class="si">}</span><span class="s1">'</span> <span class="k">for</span> <span class="n">a</span><span class="p">,</span><span class="n">b</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">row_counts</span><span class="p">,</span><span class="n">col_counts</span><span class="p">)</span> <span class="k">if</span> <span class="n">a</span><span class="o">*</span><span class="n">b</span><span class="p">)</span>
-    <span class="nb">print</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
-    <span class="n">display</span><span class="p">(</span><span class="n">table</span><span class="p">)</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'p_o = </span><span class="si">{</span><span class="n">correct</span><span class="si">}</span><span class="s1">/</span><span class="si">{</span><span class="n">n</span><span class="si">}</span><span class="s1"> = </span><span class="si">{</span><span class="n">result</span><span class="p">[</span><span class="s2">"p_o"</span><span class="p">]</span><span class="si">:</span><span class="s1">.6f</span><span class="si">}</span><span class="s1"> (</span><span class="si">{</span><span class="n">result</span><span class="p">[</span><span class="s2">"p_o"</span><span class="p">]</span><span class="si">:</span><span class="s1">.2%</span><span class="si">}</span><span class="s1">)'</span><span class="p">)</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'p_e = (</span><span class="si">{</span><span class="n">products</span><span class="si">}</span><span class="s1">)/</span><span class="si">{</span><span class="n">n</span><span class="si">}</span><span class="s1">² = </span><span class="si">{</span><span class="n">result</span><span class="p">[</span><span class="s2">"p_e"</span><span class="p">]</span><span class="si">:</span><span class="s1">.6f</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'κ = (</span><span class="si">{</span><span class="n">result</span><span class="p">[</span><span class="s2">"p_o"</span><span class="p">]</span><span class="si">:</span><span class="s1">.6f</span><span class="si">}</span><span class="s1"> − </span><span class="si">{</span><span class="n">result</span><span class="p">[</span><span class="s2">"p_e"</span><span class="p">]</span><span class="si">:</span><span class="s1">.6f</span><span class="si">}</span><span class="s1">)/(1 − </span><span class="si">{</span><span class="n">result</span><span class="p">[</span><span class="s2">"p_e"</span><span class="p">]</span><span class="si">:</span><span class="s1">.6f</span><span class="si">}</span><span class="s1">) = </span><span class="si">{</span><span class="n">result</span><span class="p">[</span><span class="s2">"κ"</span><span class="p">]</span><span class="si">:</span><span class="s1">.6f</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
-
-<span class="n">status</span> <span class="o">=</span> <span class="n">tabulate</span><span class="p">([</span><span class="n">first</span><span class="p">[</span><span class="n">k</span><span class="p">][</span><span class="s1">'status'</span><span class="p">]</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">first</span><span class="p">],</span> <span class="p">[</span><span class="n">second</span><span class="p">[</span><span class="n">k</span><span class="p">][</span><span class="s1">'status'</span><span class="p">]</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">first</span><span class="p">],</span>
-                   <span class="p">(</span><span class="s1">'accept'</span><span class="p">,</span> <span class="s1">'discuss'</span><span class="p">,</span> <span class="s1">'exclude'</span><span class="p">,</span> <span class="s1">'no_damage'</span><span class="p">))</span>
-<span class="n">show_matrix</span><span class="p">(</span><span class="s1">'Статусы снимков'</span><span class="p">,</span> <span class="n">status</span><span class="p">)</span>
-<span class="n">joined</span> <span class="o">=</span> <span class="p">[(</span><span class="n">k</span><span class="p">,</span><span class="n">a</span><span class="p">,</span><span class="n">b</span><span class="p">,</span><span class="n">overlap</span><span class="p">)</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">first</span> <span class="k">for</span> <span class="n">a</span><span class="p">,</span><span class="n">b</span><span class="p">,</span><span class="n">overlap</span> <span class="ow">in</span> <span class="n">pairs</span><span class="p">(</span><span class="n">first</span><span class="p">[</span><span class="n">k</span><span class="p">][</span><span class="s1">'boxes'</span><span class="p">],</span><span class="n">second</span><span class="p">[</span><span class="n">k</span><span class="p">][</span><span class="s1">'boxes'</span><span class="p">])]</span>
-<span class="bp">cls</span> <span class="o">=</span> <span class="n">tabulate</span><span class="p">([</span><span class="n">a</span><span class="p">[</span><span class="s1">'label'</span><span class="p">]</span> <span class="k">for</span> <span class="n">_</span><span class="p">,</span><span class="n">a</span><span class="p">,</span><span class="n">_</span><span class="p">,</span><span class="n">_</span> <span class="ow">in</span> <span class="n">joined</span><span class="p">],</span> <span class="p">[</span><span class="n">b</span><span class="p">[</span><span class="s1">'label'</span><span class="p">]</span> <span class="k">for</span> <span class="n">_</span><span class="p">,</span><span class="n">_</span><span class="p">,</span><span class="n">b</span><span class="p">,</span><span class="n">_</span> <span class="ow">in</span> <span class="n">joined</span><span class="p">],</span> <span class="n">CLASSES</span><span class="p">)</span>
-<span class="n">show_matrix</span><span class="p">(</span><span class="s1">'Классы сопоставленных рамок'</span><span class="p">,</span> <span class="bp">cls</span><span class="p">)</span>
-<span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">joined</span><span class="p">)</span>
-<span class="n">na</span><span class="p">,</span> <span class="n">nb</span> <span class="o">=</span> <span class="p">(</span><span class="nb">sum</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">row</span><span class="p">[</span><span class="s1">'boxes'</span><span class="p">])</span> <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">side</span><span class="o">.</span><span class="n">values</span><span class="p">())</span> <span class="k">for</span> <span class="n">side</span> <span class="ow">in</span> <span class="p">(</span><span class="n">first</span><span class="p">,</span> <span class="n">second</span><span class="p">))</span>
-<span class="n">overlap</span> <span class="o">=</span> <span class="p">[</span><span class="n">v</span> <span class="k">for</span> <span class="o">*</span><span class="n">_</span><span class="p">,</span><span class="n">v</span> <span class="ow">in</span> <span class="n">joined</span><span class="p">]</span>
-<span class="n">names</span> <span class="o">=</span> <span class="p">{</span><span class="n">k</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span><span class="o">*</span><span class="n">_</span> <span class="ow">in</span> <span class="n">joined</span><span class="p">}</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Пары в </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">names</span><span class="p">)</span><span class="si">}</span><span class="s1">/</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">first</span><span class="p">)</span><span class="si">}</span><span class="s1"> снимках. Покрытие A </span><span class="si">{</span><span class="n">n</span><span class="si">}</span><span class="s1">/</span><span class="si">{</span><span class="n">na</span><span class="si">}</span><span class="s1"> = </span><span class="si">{</span><span class="n">n</span><span class="o">/</span><span class="n">na</span><span class="si">:</span><span class="s1">.2%</span><span class="si">}</span><span class="s1">, B </span><span class="si">{</span><span class="n">n</span><span class="si">}</span><span class="s1">/</span><span class="si">{</span><span class="n">nb</span><span class="si">}</span><span class="s1"> = </span><span class="si">{</span><span class="n">n</span><span class="o">/</span><span class="n">nb</span><span class="si">:</span><span class="s1">.2%</span><span class="si">}</span><span class="s1">.'</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Рамки без пары: A </span><span class="si">{</span><span class="n">na</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">n</span><span class="si">}</span><span class="s1">, B </span><span class="si">{</span><span class="n">nb</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">n</span><span class="si">}</span><span class="s1">. Средний IoU = </span><span class="si">{</span><span class="nb">sum</span><span class="p">(</span><span class="n">overlap</span><span class="p">)</span><span class="si">:</span><span class="s1">.6f</span><span class="si">}</span><span class="s1">/</span><span class="si">{</span><span class="n">n</span><span class="si">}</span><span class="s1"> = </span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">overlap</span><span class="p">)</span><span class="si">:</span><span class="s1">.6f</span><span class="si">}</span><span class="s1">. Медиана </span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">median</span><span class="p">(</span><span class="n">overlap</span><span class="p">)</span><span class="si">:</span><span class="s1">.6f</span><span class="si">}</span><span class="s1">.'</span><span class="p">)</span>
+<span class="n">mean_iou</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">pilot_metrics</span><span class="p">[</span><span class="s1">'mean_iou'</span><span class="p">]</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">"</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s1">'.'</span><span class="p">,</span> <span class="s1">','</span><span class="p">)</span>
+<span class="n">show_agreement</span><span class="p">(</span><span class="n">table</span><span class="p">,</span> <span class="s1">'Статус A / B'</span><span class="p">,</span> <span class="n">STATUS_NAMES</span><span class="p">,</span>
+               <span class="n">note</span><span class="o">=</span><span class="sa">f</span><span class="s2">"Класс совпал в </span><span class="si">{</span><span class="n">pilot_metrics</span><span class="p">[</span><span class="s1">'same_class_matched'</span><span class="p">]</span><span class="si">}</span><span class="s2"> из "</span>
+                    <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">pilot_metrics</span><span class="p">[</span><span class="s1">'matched_boxes'</span><span class="p">]</span><span class="si">}</span><span class="s2"> пар рамок. Средний IoU — </span><span class="si">{</span><span class="n">mean_iou</span><span class="si">}</span><span class="s2">."</span><span class="p">)</span>
 </pre></div>
 </details>
 <div class="table-scroll"><table border="1" class="dataframe">
   <thead>
     <tr style="text-align: right;">
-      <th>B</th>
-      <th>accept</th>
-      <th>discuss</th>
-    </tr>
-    <tr>
-      <th>A</th>
-      <th></th>
-      <th></th>
+      <th>Статус A / B</th>
+      <th>Принять</th>
+      <th>Обсудить</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <th>accept</th>
+      <td>Принять</td>
       <td>5</td>
       <td>46</td>
     </tr>
     <tr>
-      <th>discuss</th>
+      <td>Обсудить</td>
       <td>0</td>
       <td>9</td>
     </tr>
   </tbody>
-</table>
-</div><div class="table-scroll"><table border="1" class="dataframe">
+</table></div>
+<p>Совпало <strong>14 из 60 (23,33%)</strong>. При случайном выборе мы ожидали 20,83% совпадений. Каппа Коэна — <strong>0,032</strong>.</p>
+<p>Класс совпал в 5 из 5 пар рамок. Средний IoU — 0,792.</p>
+<p>На диагонали 5 снимков, которые мы оба приняли, и 9, которые мы оба отправили на обсуждение. У A было 51 решение «Принять» и 9 «Обсудить». У B — 5 и 55. Случайное согласие получаем, складывая вероятности совпадения по каждому из двух статусов.</p>
+<div class="math-scroll"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>p</mi><mi>e</mi></msub><mo>=</mo><mfrac><mrow><mn>51</mn></mrow><mrow><mn>60</mn></mrow></mfrac><mo>·</mo><mfrac><mrow><mn>5</mn></mrow><mrow><mn>60</mn></mrow></mfrac><mo>+</mo><mfrac><mrow><mn>9</mn></mrow><mrow><mn>60</mn></mrow></mfrac><mo>·</mo><mfrac><mrow><mn>55</mn></mrow><mrow><mn>60</mn></mrow></mfrac><mo>≈</mo><mn>0</mn><mrow><mo>,</mo></mrow><mn>2083</mn></mrow></math></div>
+<p>В формулу каппы подставляем <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>p</mi><mi>o</mi></msub><mo>=</mo><mn>14</mn><mo>/</mo><mn>60</mn></mrow></math> и рассчитанное <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>p</mi><mi>e</mi></msub></mrow></math>.</p>
+<p><strong>Вывод.</strong> По статусам мы согласились лишь немного чаще, чем при случайном выборе.</p>
+
+<h3>Декабрьское пополнение — статусы 73 снимков</h3>
+<p>Таким же способом сравниваем статусы снимков, которые мы добавляли к исходным данным.</p>
+
+<details><summary>Код · Декабрьское пополнение — статусы 73 снимков</summary><div class="syntax"><pre><span></span><span class="n">annotation_dir</span> <span class="o">=</span> <span class="n">root</span> <span class="o">/</span> <span class="s1">'results/roads/annotation'</span>
+<span class="n">passes</span> <span class="o">=</span> <span class="n">read_json</span><span class="p">(</span><span class="n">annotation_dir</span> <span class="o">/</span> <span class="s1">'passes.json'</span><span class="p">)</span>
+<span class="n">first</span><span class="p">,</span> <span class="n">second</span> <span class="o">=</span> <span class="p">({</span><span class="n">row</span><span class="p">[</span><span class="s1">'id'</span><span class="p">]:</span> <span class="n">row</span> <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">passes</span><span class="p">[</span><span class="n">side</span><span class="p">]}</span> <span class="k">for</span> <span class="n">side</span> <span class="ow">in</span> <span class="p">(</span><span class="s1">'A'</span><span class="p">,</span> <span class="s1">'B'</span><span class="p">))</span>
+
+<span class="n">status</span> <span class="o">=</span> <span class="n">tabulate</span><span class="p">([</span><span class="n">first</span><span class="p">[</span><span class="n">k</span><span class="p">][</span><span class="s1">'status'</span><span class="p">]</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">first</span><span class="p">],</span>
+                  <span class="p">[</span><span class="n">second</span><span class="p">[</span><span class="n">k</span><span class="p">][</span><span class="s1">'status'</span><span class="p">]</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">first</span><span class="p">],</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">STATUS_NAMES</span><span class="p">))</span>
+<span class="n">show_agreement</span><span class="p">(</span><span class="n">status</span><span class="p">,</span> <span class="s1">'Статус A / B'</span><span class="p">,</span> <span class="n">STATUS_NAMES</span><span class="p">)</span>
+</pre></div>
+</details>
+<div class="table-scroll"><table border="1" class="dataframe">
   <thead>
     <tr style="text-align: right;">
-      <th></th>
-      <th>По статусам</th>
+      <th>Статус A / B</th>
+      <th>Принять</th>
+      <th>Обсудить</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <th>N</th>
-      <td>60.000000</td>
-    </tr>
-    <tr>
-      <th>p_o</th>
-      <td>0.233333</td>
-    </tr>
-    <tr>
-      <th>p_e</th>
-      <td>0.208333</td>
-    </tr>
-    <tr>
-      <th>κ</th>
-      <td>0.031579</td>
-    </tr>
-  </tbody>
-</table>
-</div><div class="table-scroll"><table border="1" class="dataframe">
-  <thead>
-    <tr style="text-align: right;">
-      <th></th>
-      <th>По рамкам</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <th>Пар рамок</th>
-      <td>5.000000</td>
-    </tr>
-    <tr>
-      <th>Совпало по классу</th>
-      <td>5.000000</td>
-    </tr>
-    <tr>
-      <th>Средний IoU</th>
-      <td>0.792318</td>
-    </tr>
-  </tbody>
-</table>
-</div><pre class="output">Статусы снимков
-</pre><div class="table-scroll"><table border="1" class="dataframe">
-  <thead>
-    <tr style="text-align: right;">
-      <th>B</th>
-      <th>accept</th>
-      <th>discuss</th>
-      <th>exclude</th>
-      <th>no_damage</th>
-    </tr>
-    <tr>
-      <th>A</th>
-      <th></th>
-      <th></th>
-      <th></th>
-      <th></th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <th>accept</th>
+      <td>Принять</td>
       <td>14</td>
       <td>8</td>
-      <td>0</td>
-      <td>0</td>
     </tr>
     <tr>
-      <th>discuss</th>
+      <td>Обсудить</td>
       <td>5</td>
       <td>46</td>
-      <td>0</td>
-      <td>0</td>
-    </tr>
-    <tr>
-      <th>exclude</th>
-      <td>0</td>
-      <td>0</td>
-      <td>0</td>
-      <td>0</td>
-    </tr>
-    <tr>
-      <th>no_damage</th>
-      <td>0</td>
-      <td>0</td>
-      <td>0</td>
-      <td>0</td>
     </tr>
   </tbody>
-</table>
-</div><pre class="output">p_o = 60/73 = 0.821918 (82.19%)
-p_e = (22 × 19 + 51 × 54)/73² = 0.595234
-κ = (0.821918 − 0.595234)/(1 − 0.595234) = 0.560037
-Классы сопоставленных рамок
-</pre><div class="table-scroll"><table border="1" class="dataframe">
+</table></div>
+<p>Совпало <strong>60 из 73 (82,19%)</strong>. При случайном выборе мы ожидали 59,52% совпадений. Каппа Коэна — <strong>0,560</strong>.</p>
+<p>Мы оба приняли 14 снимков и отправили на обсуждение 46. У A было 22 решения «Принять» и 51 «Обсудить». У B — 19 и 54. Снова перемножаем доли ответов A и B для каждого статуса и складываем результаты.</p>
+<div class="math-scroll"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>p</mi><mi>e</mi></msub><mo>=</mo><mfrac><mrow><mn>22</mn><mo>·</mo><mn>19</mn><mo>+</mo><mn>51</mn><mo>·</mo><mn>54</mn></mrow><mrow><msup><mn>73</mn><mn>2</mn></msup></mrow></mfrac><mo>≈</mo><mn>0</mn><mrow><mo>,</mo></mrow><mn>5952</mn></mrow></math></div>
+<p>Подставляем <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>p</mi><mi>o</mi></msub><mo>=</mo><mn>60</mn><mo>/</mo><mn>73</mn></mrow></math> и <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>p</mi><mi>e</mi></msub></mrow></math> в формулу каппы.</p>
+<div class="math-scroll"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>κ</mi><mo>≈</mo><mfrac><mrow><mn>60</mn><mo>/</mo><mn>73</mn><mo>−</mo><mn>0</mn><mrow><mo>,</mo></mrow><mn>5952</mn></mrow><mrow><mn>1</mn><mo>−</mo><mn>0</mn><mrow><mo>,</mo></mrow><mn>5952</mn></mrow></mfrac><mo>≈</mo><mn>0</mn><mrow><mo>,</mo></mrow><mn>560</mn></mrow></math></div>
+<p><strong>Вывод.</strong> В декабре мы чаще сходились в том, можно ли принять разметку снимка.</p>
+
+<h3>Декабрьское пополнение — классы рамок</h3>
+<p>Сначала находим пары рамок на каждом снимке. Начинаем с самого большого перекрытия и берём пары с IoU от 0,50. Каждую рамку используем один раз. Затем сравниваем классы в найденных парах.</p>
+
+<details><summary>Код · Декабрьское пополнение — классы рамок</summary><div class="syntax"><pre><span></span><span class="n">joined</span> <span class="o">=</span> <span class="p">[(</span><span class="n">key</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">overlap</span><span class="p">)</span>
+          <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">first</span>
+          <span class="k">for</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">overlap</span> <span class="ow">in</span> <span class="n">pairs</span><span class="p">(</span><span class="n">first</span><span class="p">[</span><span class="n">key</span><span class="p">][</span><span class="s1">'boxes'</span><span class="p">],</span> <span class="n">second</span><span class="p">[</span><span class="n">key</span><span class="p">][</span><span class="s1">'boxes'</span><span class="p">])]</span>
+<span class="bp">cls</span> <span class="o">=</span> <span class="n">tabulate</span><span class="p">([</span><span class="n">a</span><span class="p">[</span><span class="s1">'label'</span><span class="p">]</span> <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">joined</span><span class="p">],</span>
+               <span class="p">[</span><span class="n">b</span><span class="p">[</span><span class="s1">'label'</span><span class="p">]</span> <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">joined</span><span class="p">],</span> <span class="n">CLASSES</span><span class="p">)</span>
+
+<span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">joined</span><span class="p">)</span>
+<span class="n">na</span><span class="p">,</span> <span class="n">nb</span> <span class="o">=</span> <span class="p">(</span><span class="nb">sum</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">row</span><span class="p">[</span><span class="s1">'boxes'</span><span class="p">])</span> <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">side</span><span class="o">.</span><span class="n">values</span><span class="p">())</span> <span class="k">for</span> <span class="n">side</span> <span class="ow">in</span> <span class="p">(</span><span class="n">first</span><span class="p">,</span> <span class="n">second</span><span class="p">))</span>
+<span class="n">overlaps</span> <span class="o">=</span> <span class="p">[</span><span class="n">overlap</span> <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">overlap</span> <span class="ow">in</span> <span class="n">joined</span><span class="p">]</span>
+<span class="n">frames_with_pairs</span> <span class="o">=</span> <span class="nb">len</span><span class="p">({</span><span class="n">key</span> <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">joined</span><span class="p">})</span>
+<span class="n">mean_iou</span> <span class="o">=</span> <span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">overlaps</span><span class="p">)</span><span class="si">:</span><span class="s1">.3f</span><span class="si">}</span><span class="s1">'</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s1">'.'</span><span class="p">,</span> <span class="s1">','</span><span class="p">)</span>
+<span class="n">median_iou</span> <span class="o">=</span> <span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">median</span><span class="p">(</span><span class="n">overlaps</span><span class="p">)</span><span class="si">:</span><span class="s1">.3f</span><span class="si">}</span><span class="s1">'</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s1">'.'</span><span class="p">,</span> <span class="s1">','</span><span class="p">)</span>
+<span class="n">show_agreement</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="s1">'Класс A / B'</span><span class="p">,</span>
+               <span class="n">note</span><span class="o">=</span><span class="sa">f</span><span class="s1">'Нашли </span><span class="si">{</span><span class="n">n</span><span class="si">}</span><span class="s1"> пар на </span><span class="si">{</span><span class="n">frames_with_pairs</span><span class="si">}</span><span class="s1"> из </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">first</span><span class="p">)</span><span class="si">}</span><span class="s1"> снимков. '</span>
+                    <span class="sa">f</span><span class="s1">'Средний IoU — </span><span class="si">{</span><span class="n">mean_iou</span><span class="si">}</span><span class="s1">, медиана — </span><span class="si">{</span><span class="n">median_iou</span><span class="si">}</span><span class="s1">. '</span>
+                    <span class="sa">f</span><span class="s1">'Без пары остались </span><span class="si">{</span><span class="n">na</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">n</span><span class="si">}</span><span class="s1"> из </span><span class="si">{</span><span class="n">na</span><span class="si">}</span><span class="s1"> рамок A и </span><span class="si">{</span><span class="n">nb</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">n</span><span class="si">}</span><span class="s1"> из </span><span class="si">{</span><span class="n">nb</span><span class="si">}</span><span class="s1"> рамок B.'</span><span class="p">)</span>
+</pre></div>
+</details>
+<div class="table-scroll"><table border="1" class="dataframe">
   <thead>
     <tr style="text-align: right;">
-      <th>B</th>
+      <th>Класс A / B</th>
       <th>D00</th>
       <th>D10</th>
       <th>D20</th>
       <th>D40</th>
     </tr>
-    <tr>
-      <th>A</th>
-      <th></th>
-      <th></th>
-      <th></th>
-      <th></th>
-    </tr>
   </thead>
   <tbody>
     <tr>
-      <th>D00</th>
+      <td>D00</td>
       <td>12</td>
       <td>0</td>
       <td>1</td>
       <td>0</td>
     </tr>
     <tr>
-      <th>D10</th>
+      <td>D10</td>
       <td>1</td>
       <td>14</td>
       <td>0</td>
       <td>0</td>
     </tr>
     <tr>
-      <th>D20</th>
+      <td>D20</td>
       <td>2</td>
       <td>0</td>
       <td>71</td>
       <td>0</td>
     </tr>
     <tr>
-      <th>D40</th>
+      <td>D40</td>
       <td>0</td>
       <td>1</td>
       <td>0</td>
       <td>50</td>
     </tr>
   </tbody>
-</table>
-</div><pre class="output">p_o = 147/152 = 0.967105 (96.71%)
-p_e = (13 × 15 + 15 × 15 + 73 × 72 + 51 × 50)/152² = 0.356042
-κ = (0.967105 − 0.356042)/(1 − 0.356042) = 0.948918
-Пары в 72/73 снимках. Покрытие A 152/190 = 80.00%, B 152/197 = 77.16%.
-Рамки без пары: A 38, B 45. Средний IoU = 125.961336/152 = 0.828693. Медиана 0.850761.
-</pre>
-<p><strong>Результат и вывод.</strong> В ноябрьском пилоте совпали 14 из 60 статусов: случайное согласие <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">(</mo><mn>51</mn><mo>·</mo><mn>5</mn><mo>+</mo><mn>9</mn><mo>·</mo><mn>55</mn><mo stretchy="false">)</mo><mo>/</mo><msup><mn>60</mn><mn>2</mn></msup><mo>≈</mo><mn>0</mn><mrow><mo>,</mo></mrow><mn>2083</mn></mrow></math>, каппа 0,032. По пяти принятым парам средний IoU 0,792.</p>
-<p>В декабрьском пополнении совпали 60 из 73 статусов (82,19%). При <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>p</mi><mi>e</mi></msub><mo>=</mo><mo stretchy="false">(</mo><mn>22</mn><mo>·</mo><mn>19</mn><mo>+</mo><mn>51</mn><mo>·</mo><mn>54</mn><mo stretchy="false">)</mo><mo>/</mo><msup><mn>73</mn><mn>2</mn></msup><mo>≈</mo><mn>0</mn><mrow><mo>,</mo></mrow><mn>5952</mn></mrow></math> каппа равна 0,560. Классы совпали в 147 из 152 пар (96,71%). Сумма произведений частот классов A и B — 8 226, поэтому <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>p</mi><mi>e</mi></msub><mo>=</mo><mn>8226</mn><mo>/</mo><msup><mn>152</mn><mn>2</mn></msup><mo>≈</mo><mn>0</mn><mrow><mo>,</mo></mrow><mn>3560</mn></mrow></math>, каппа 0,949. Средний IoU 0,829. Без пары остались 38 рамок A и 45 рамок B.</p>
+</table></div>
+<p>Совпало <strong>147 из 152 (96,71%)</strong>. При случайном выборе мы ожидали 35,60% совпадений. Каппа Коэна — <strong>0,949</strong>.</p>
+<p>Нашли 152 пар на 72 из 73 снимков. Средний IoU — 0,829, медиана — 0,851. Без пары остались 38 из 190 рамок A и 45 из 197 рамок B.</p>
+<p>В найденных парах считаем, сколько раз A и B выбрали каждый класс. Например, D00 встретился 13 раз у A и 15 раз у B. Перемножаем эти числа для каждого класса, складываем и делим на квадрат числа пар.</p>
+<div class="math-scroll"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>p</mi><mi>e</mi></msub><mo>=</mo><mfrac><mrow><mn>13</mn><mo>·</mo><mn>15</mn><mo>+</mo><mn>15</mn><mo>·</mo><mn>15</mn><mo>+</mo><mn>73</mn><mo>·</mo><mn>72</mn><mo>+</mo><mn>51</mn><mo>·</mo><mn>50</mn></mrow><mrow><msup><mn>152</mn><mn>2</mn></msup></mrow></mfrac><mo>≈</mo><mn>0</mn><mrow><mo>,</mo></mrow><mn>3560</mn></mrow></math></div>
+<p>Подставляем <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>p</mi><mi>o</mi></msub><mo>=</mo><mn>147</mn><mo>/</mo><mn>152</mn></mrow></math> и <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>p</mi><mi>e</mi></msub></mrow></math>.</p>
+<div class="math-scroll"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>κ</mi><mo>≈</mo><mfrac><mrow><mn>147</mn><mo>/</mo><mn>152</mn><mo>−</mo><mn>0</mn><mrow><mo>,</mo></mrow><mn>3560</mn></mrow><mrow><mn>1</mn><mo>−</mo><mn>0</mn><mrow><mo>,</mo></mrow><mn>3560</mn></mrow></mfrac><mo>≈</mo><mn>0</mn><mrow><mo>,</mo></mrow><mn>949</mn></mrow></math></div>
+<p><strong>Вывод.</strong> Классы найденных пар почти всегда совпадали. В сравнение вошли 80% рамок A и 77,16% рамок B. Дальше покажем, как усреднили координаты на одном снимке.</p>
 
 <h2>Согласование координат</h2>
 <p>Если оба прохода обвели один объект одним классом, можем усреднить координаты. Показываем сохранённый пример D40. Спорные рамки сверяли по фото, после отдельного просмотра ИИ-экспертом получили предварительную версию для обучения.</p>
