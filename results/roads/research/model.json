@@ -30,13 +30,13 @@
   "test_ecuador": 120,
   "parameters": 304340,
   "features": 16,
-  "selection_locked": "2026-12-20T02:15:16.698789+03:00",
+  "selection_locked": "2026-12-20T03:19:28.644705+03:00",
   "reporting_score_threshold": 0.3283283283283283,
-  "cv_updates_seconds": 2621.2667793998844,
-  "cv_validation_seconds": 148.03716430001077,
-  "cv_wall_seconds": 2771.685108999998,
-  "cv_prep_seconds": 171.14783450003597,
-  "cv_peak_rss_mib": 4501.32421875,
+  "cv_updates_seconds": 2599.701084100001,
+  "cv_validation_seconds": 146.94254760007607,
+  "cv_wall_seconds": 2748.9880464000307,
+  "cv_prep_seconds": 174.70594460009306,
+  "cv_peak_rss_mib": 4483.3828125,
   "cv_peak_vram_mib": 10876.3125,
   "final": {
     "wall_s": 97.05667119999998,
@@ -56,7 +56,7 @@
       "ff0235f8d06726bff8531a44693963c4a25e612e4393d43a5c5c823a24145e14",
       "7334c432dc497b7678d2724e1c6fe8d4ceb1afc17746fc8e68fd72c06fdea192"
     ],
-    "review": "0612eaa52a48016ea2cc24c19d5e45f567eb7665c72aff5680272889bafa9284"
+    "review": "191ed26f34a374bde1809d1f518b5d0a7b8109c46c8937b5ae9fe1fdb96211eb"
   },
   "checkpoint": {
     "filename": "full_test.pt",
@@ -68,26 +68,24 @@
     "count": 36,
     "maximum_error": 1.6653345369377348e-16
   },
-  "annotation_status": "preliminary_ai_expert",
+  "annotation_status": "preliminary_independent_audit",
   "annotation_revision": {
     "affected_cv": 15,
     "reused_cv": 15,
     "final_origin": "reused_identical",
     "final_source_selection": "2026-12-19T13:52:08.250856+03:00",
-    "changed_real_images": 73,
-    "new_work_wall_seconds": 1530.3450687000004,
+    "changed_real_images": 38,
+    "new_work_wall_seconds": 1512.659450799998,
     "control_removed": {
-      "1": 51,
-      "2": 51,
-      "3": 54,
-      "4": 48,
-      "5": 50,
-      "test": 49
+      "1": 15,
+      "2": 15,
+      "3": 16,
+      "4": 15,
+      "5": 15,
+      "test": 14
     }
   },
   "new_vram_observations": {
-    "unavailable": 3,
-    "external_wddm_partial": 3,
-    "external_wddm": 9
+    "original_in_process": 15
   }
 }

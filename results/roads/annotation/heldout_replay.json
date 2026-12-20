@@ -92,5 +92,8 @@
       "recall": 0.0
     }
   ],
-  "seconds": 33.37716499999806
+  "seconds": 30.2188227000006,
+  "reviewed_labels_sha256": "191ed26f34a374bde1809d1f518b5d0a7b8109c46c8937b5ae9fe1fdb96211eb",
+  "selection_locked_at": "2026-12-20T03:19:28.644705+03:00",
+  "evaluated_at": "2026-12-20T03:19:59.080675+03:00"
 }

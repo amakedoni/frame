@@ -268,6 +268,25 @@
       },
       "preliminary_review": {
         "images": 73,
+        "boxes": 238,
+        "classes": {
+          "D00": 50,
+          "D10": 35,
+          "D20": 89,
+          "D40": 64
+        },
+        "frames_by_class": {
+          "D00": 31,
+          "D10": 28,
+          "D20": 66,
+          "D40": 45
+        },
+        "empty": [],
+        "statuses": {}
+      },
+      "evidence": "../../results/roads/annotation/metrics.json",
+      "first_expert": {
+        "images": 73,
         "boxes": 201,
         "classes": {
           "D00": 36,
@@ -284,7 +303,7 @@
         "empty": [],
         "statuses": {}
       },
-      "evidence": "../../results/roads/annotation/metrics.json"
+      "independent_audit": "../../results/roads/annotation/independent_audit.json"
     }
   },
   "historical_studio": {
@@ -326,10 +345,10 @@
         "D00": 56
       },
       "preliminary_presence": {
-        "D00": 24,
-        "D10": 21,
+        "D00": 31,
+        "D10": 28,
         "D20": 66,
-        "D40": 40
+        "D40": 45
       },
       "r13_base_presence": {
         "D00": 2443,

@@ -72,19 +72,24 @@ figcaption{font-weight:600;margin-bottom:6px}.canvas{position:relative;width:100
 <script>
 const packet = JSON.parse(document.getElementById('review-data').textContent);
 const cases = packet.cases;
-const thirdReview = packet.mode === 'third-review-v1';
+const independentAudit = packet.mode === 'independent-audit-v1';
+const thirdReview = independentAudit || packet.mode === 'third-review-v1';
 const classes = ['D00', 'D10', 'D20', 'D40'];
 const storage = `frame-review:${packet.baseline.consensus}`;
 const el = id => document.getElementById(id);
 const clone = value => JSON.parse(JSON.stringify(value));
 let state = {};
 let active = 0;
-function storageKey() { return thirdReview ? `${storage}:third:${el('reviewer').value}` : storage; }
+function storageKey() {
+  if (independentAudit) return `${storage}:audit:${packet.baseline.independent_audit}:${el('reviewer').value}`;
+  return thirdReview ? `${storage}:third:${el('reviewer').value}` : storage;
+}
 function loadProgress() {
   try { state = JSON.parse(localStorage.getItem(storageKey()) || '{}'); } catch { state = {}; }
 }
 if (thirdReview) {
   el('intro').textContent = 'Предварительные рамки третьего ИИ-эксперта. Выберите своё имя, проверьте каждый снимок и скачайте журнал.';
+  if (independentAudit) el('intro').textContent = 'Предварительные рамки после независимого аудита. Выберите своё имя, проверьте снимки и скачайте журнал.';
   el('top-controls').prepend(el('reviewer-label'));
   el('gallery').hidden = false;
   el('next-at-end').hidden = false;
@@ -289,7 +294,7 @@ function expertNotes(f) {
     ['Открытые вопросы',log.uncertain,e => e.refs.join(', ')],
     ['Оставленные повреждения',log.actions,e => {
       const source = e.method === 'mean' ? `A${e.a} + B${e.b}` : e.method === 'manual' ? 'уточнённые границы' : e.method+e.index;
-      return `C${e.result_index} ${e.result.label} (${source})`;
+      return `${independentAudit ? 'И' : 'C'}${e.result_index} ${e.result.label} (${source})`;
     }],
     ['Исключённые предложения',log.excluded,e => e.refs.join(', ')]
   ];
@@ -303,8 +308,22 @@ function expertNotes(f) {
     details.append(list); notes.append(details);
   }
   const earlier = node('details');
-  earlier.append(node('summary','','Прежняя итоговая разметка'), panel(f,`Прежний итог · ${f.previous.length} рамок`,f.previous,'P').figure);
+  earlier.append(node('summary','',independentAudit ? 'Предварительная версия до повторного аудита' : 'Прежняя итоговая разметка'),
+    panel(f,`Прежний итог · ${f.previous.length} рамок`,f.previous,'P').figure);
   notes.append(earlier);
+  if (independentAudit) {
+    const history = node('details');
+    history.append(node('summary','','Исходная итоговая версия и решения по её рамкам'),
+      panel(f,`Исходная версия · ${f.historic.length} рамок`,f.historic,'C').figure);
+    const choices = {covered:'объект уже сохранён',restored:'восстановлена',restored_adjusted:'уточнены координаты',
+      reclassified:'изменён класс',duplicate:'дубликат',part:'часть повреждения',erroneous:'ошибка',human:'требуется проверка'};
+    const list = node('ul');
+    for (const e of log.old_audit) {
+      const target = e.target ? ` → И${e.target} ${e.result.label}` : '';
+      list.append(node('li','small',`C${e.i} ${e.label}${target} · ${choices[e.decision]}. ${e.reason}`));
+    }
+    history.append(list); notes.append(history);
+  }
 }
 function render() {
   const f = cases[active], row = reviewRow(f);
@@ -313,12 +332,13 @@ function render() {
   el('status').value = row.outcome;
   el('reason').value = row.reason;
   const original = panel(f,'Оригинал',[],'');
-  const link = node('a','small','Открыть JPEG в полном размере'); link.href = f.image; link.target = '_blank'; link.rel = 'noopener';
+  const link = node('a','small',f.original ? 'Открыть исходный JPEG EcuPDD в полном размере' : 'Открыть JPEG');
+  link.href = f.original || f.image; link.target = '_blank'; link.rel = 'noopener';
   original.figure.append(link);
   const a = panel(f,`A · ${f.A.length} рамок`,f.A,'A');
   const b = panel(f,`B · ${f.B.length} рамок`,f.B,'B');
   const title = thirdReview ? `Предварительный итог · ${row.boxes.length} рамок` : `Итог · было ${f.C.length}, сейчас ${row.boxes.length}`;
-  const c = panel(f,title,row.boxes,'C');
+  const c = panel(f,title,row.boxes,independentAudit ? 'И' : 'C');
   const canEdit = !thirdReview || Boolean(el('reviewer').value);
   el('status').disabled = el('reason').disabled = !canEdit;
   if (canEdit) editor(f,c.canvas,c.figure);

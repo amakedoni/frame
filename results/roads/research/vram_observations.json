@@ -1,144 +1,96 @@
 {
   "scope": "new CV fits",
-  "sample_count": 588,
+  "sample_count": 0,
   "runs": [
     {
       "arm": "real",
       "fold": 1,
-      "sampled": 0,
-      "basis": "unavailable"
+      "sampled": 94,
+      "basis": "original_in_process"
     },
     {
       "arm": "volume_control",
       "fold": 1,
-      "sampled": 0,
-      "basis": "unavailable"
+      "sampled": 92,
+      "basis": "original_in_process"
     },
     {
       "arm": "combined",
       "fold": 1,
-      "sampled": 0,
-      "basis": "unavailable"
+      "sampled": 92,
+      "basis": "original_in_process"
     },
     {
       "arm": "real",
       "fold": 2,
-      "sampled": 41,
-      "basis": "external_wddm_partial",
-      "peak_mib": 5960.79296875,
-      "start_lag_seconds": 16.201432,
-      "end_lag_seconds": 0.042546,
-      "max_gap_seconds": 2.013209
+      "sampled": 92,
+      "basis": "original_in_process"
     },
     {
       "arm": "volume_control",
       "fold": 2,
-      "sampled": 43,
-      "basis": "external_wddm_partial",
-      "peak_mib": 5960.79296875,
-      "start_lag_seconds": 1.508393,
-      "end_lag_seconds": 12.466395,
-      "max_gap_seconds": 1.941044
+      "sampled": 92,
+      "basis": "original_in_process"
     },
     {
       "arm": "combined",
       "fold": 2,
-      "sampled": 34,
-      "basis": "external_wddm_partial",
-      "peak_mib": 5960.79296875,
-      "start_lag_seconds": 31.165303,
-      "end_lag_seconds": 1.565016,
-      "max_gap_seconds": 2.048274
+      "sampled": 92,
+      "basis": "original_in_process"
     },
     {
       "arm": "real",
       "fold": 3,
-      "sampled": 48,
-      "basis": "external_wddm",
-      "peak_mib": 5960.79296875,
-      "start_lag_seconds": 1.218003,
-      "end_lag_seconds": 1.567957,
-      "max_gap_seconds": 1.928412
+      "sampled": 92,
+      "basis": "original_in_process"
     },
     {
       "arm": "volume_control",
       "fold": 3,
-      "sampled": 48,
-      "basis": "external_wddm",
-      "peak_mib": 5960.79296875,
-      "start_lag_seconds": 1.804183,
-      "end_lag_seconds": 0.685395,
-      "max_gap_seconds": 1.928363
+      "sampled": 92,
+      "basis": "original_in_process"
     },
     {
       "arm": "combined",
       "fold": 3,
-      "sampled": 49,
-      "basis": "external_wddm",
-      "peak_mib": 5960.79296875,
-      "start_lag_seconds": 0.387512,
-      "end_lag_seconds": 1.534464,
-      "max_gap_seconds": 1.938829
+      "sampled": 93,
+      "basis": "original_in_process"
     },
     {
       "arm": "real",
       "fold": 4,
-      "sampled": 48,
-      "basis": "external_wddm",
-      "peak_mib": 5960.79296875,
-      "start_lag_seconds": 1.309395,
-      "end_lag_seconds": 1.60529,
-      "max_gap_seconds": 1.928231
+      "sampled": 92,
+      "basis": "original_in_process"
     },
     {
       "arm": "volume_control",
       "fold": 4,
-      "sampled": 48,
-      "basis": "external_wddm",
-      "peak_mib": 5960.79296875,
-      "start_lag_seconds": 1.746593,
-      "end_lag_seconds": 1.18398,
-      "max_gap_seconds": 1.927943
+      "sampled": 92,
+      "basis": "original_in_process"
     },
     {
       "arm": "combined",
       "fold": 4,
-      "sampled": 49,
-      "basis": "external_wddm",
-      "peak_mib": 5960.79296875,
-      "start_lag_seconds": 1.720865,
-      "end_lag_seconds": 1.240898,
-      "max_gap_seconds": 1.932667
+      "sampled": 92,
+      "basis": "original_in_process"
     },
     {
       "arm": "real",
       "fold": 5,
-      "sampled": 48,
-      "basis": "external_wddm",
-      "peak_mib": 5960.79296875,
-      "start_lag_seconds": 1.634015,
-      "end_lag_seconds": 1.512921,
-      "max_gap_seconds": 1.930402
+      "sampled": 92,
+      "basis": "original_in_process"
     },
     {
       "arm": "volume_control",
       "fold": 5,
-      "sampled": 48,
-      "basis": "external_wddm",
-      "peak_mib": 5960.79296875,
-      "start_lag_seconds": 1.891727,
-      "end_lag_seconds": 1.441132,
-      "max_gap_seconds": 1.929225
+      "sampled": 92,
+      "basis": "original_in_process"
     },
     {
       "arm": "combined",
       "fold": 5,
-      "sampled": 48,
-      "basis": "external_wddm",
-      "peak_mib": 5960.79296875,
-      "start_lag_seconds": 1.510691,
-      "end_lag_seconds": 1.893609,
-      "max_gap_seconds": 1.936141
+      "sampled": 93,
+      "basis": "original_in_process"
     }
   ]
 }

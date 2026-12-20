@@ -1,7 +1,18 @@
 {
-  "review_sha256": "0612eaa52a48016ea2cc24c19d5e45f567eb7665c72aff5680272889bafa9284",
+  "review_sha256": "191ed26f34a374bde1809d1f518b5d0a7b8109c46c8937b5ae9fe1fdb96211eb",
   "archive_images": 8817,
   "same_manifests": 36,
+  "data_isolation": {
+    "manifests": 36,
+    "holdout_images": 1070,
+    "keys": [
+      "id",
+      "group",
+      "pixels",
+      "training parent"
+    ],
+    "overlaps": 0
+  },
   "synthetic_fid": {
     "mixed_replayed": 58.645430222981474,
     "mixed_saved": 58.645430222981474,

@@ -4,7 +4,7 @@
       "ff0235f8d06726bff8531a44693963c4a25e612e4393d43a5c5c823a24145e14",
       "7334c432dc497b7678d2724e1c6fe8d4ceb1afc17746fc8e68fd72c06fdea192"
     ],
-    "review": "0612eaa52a48016ea2cc24c19d5e45f567eb7665c72aff5680272889bafa9284"
+    "review": "191ed26f34a374bde1809d1f518b5d0a7b8109c46c8937b5ae9fe1fdb96211eb"
   },
   "folds": {
     "0": {
@@ -23,34 +23,34 @@
         "train": 2473,
         "validation": 600,
         "train_boxes": {
-          "D00": 3411,
-          "D20": 507,
-          "D10": 1638,
-          "D40": 117
+          "D00": 3425,
+          "D20": 513,
+          "D10": 1647,
+          "D40": 125
         },
-        "split_sha256": "8800762086af89a3b35cf01108871d37ff418dc60f282399cf9be6acc8b87c05"
+        "split_sha256": "8ae1199bb1e3c3d21cfd4ce7ddc3119e974917c90de53043b3bedcf4ab21aab6"
       },
       "volume_control": {
         "train": 2473,
         "validation": 600,
         "train_boxes": {
-          "D00": 3414,
-          "D20": 504,
-          "D10": 1639,
-          "D40": 106
+          "D00": 3425,
+          "D20": 508,
+          "D10": 1647,
+          "D40": 109
         },
-        "split_sha256": "d9ec3aa893fb59c33b9bf6a9f7732130917fb18b0b714c999efc05aaf0606aa8"
+        "split_sha256": "170cf785e32345bba0f54642512c198568f63be5766012b26d46d2319488489a"
       },
       "combined": {
         "train": 5509,
         "validation": 600,
         "train_boxes": {
-          "D00": 8604,
-          "D20": 1445,
-          "D10": 4390,
-          "D40": 509
+          "D00": 8618,
+          "D20": 1451,
+          "D10": 4399,
+          "D40": 517
         },
-        "split_sha256": "1192fd5ee0347e4269d57ca0f6419e3aa8d9ae7da29ed7cee5cf211d297fd4c3"
+        "split_sha256": "a83ca754a7fd901f805c92e2776fcf404254d13f6206effac503f4e3e828c6db"
       },
       "synthetic": {
         "train": 5436,
@@ -91,34 +91,34 @@
         "train": 2473,
         "validation": 600,
         "train_boxes": {
-          "D10": 1632,
-          "D00": 3404,
-          "D20": 487,
-          "D40": 125
+          "D10": 1641,
+          "D00": 3418,
+          "D20": 493,
+          "D40": 133
         },
-        "split_sha256": "c9d42ef60820dbb8bcd28a388bcb331dbf710f2f4f9ad77571a2d5f592b59430"
+        "split_sha256": "33ad2a7165e4a3e0126031cee8d36f57b3789623d19a971900df030db17d9d20"
       },
       "volume_control": {
         "train": 2473,
         "validation": 600,
         "train_boxes": {
-          "D10": 1632,
-          "D00": 3404,
-          "D20": 485,
-          "D40": 116
+          "D10": 1641,
+          "D00": 3417,
+          "D20": 490,
+          "D40": 119
         },
-        "split_sha256": "766d2e4251b6085e4507abe6544d93764a8483ea71415b1191b1c2d4534d117b"
+        "split_sha256": "943fed5ebe2030c5d17c21b2e3999e4a7d98db0178f7d0567455a55028097364"
       },
       "combined": {
         "train": 5563,
         "validation": 600,
         "train_boxes": {
-          "D10": 4387,
-          "D00": 8619,
-          "D20": 1441,
-          "D40": 523
+          "D10": 4396,
+          "D00": 8633,
+          "D20": 1447,
+          "D40": 531
         },
-        "split_sha256": "d327e4b67a6c3097c796d0709e8d2a22fd9aeac012f922c5e0463b7409199da8"
+        "split_sha256": "bd76e725b89ce333652b274cdb35bd8ac221af10c89358e1f4d9663fa9379461"
       },
       "synthetic": {
         "train": 5490,
@@ -159,34 +159,34 @@
         "train": 2473,
         "validation": 600,
         "train_boxes": {
-          "D10": 1677,
-          "D00": 3396,
-          "D20": 488,
-          "D40": 127
+          "D10": 1686,
+          "D00": 3410,
+          "D20": 494,
+          "D40": 135
         },
-        "split_sha256": "520649d11c05bc9e3500dad985fa705dabc678a02c62b3ea7cf58d04ca59b390"
+        "split_sha256": "fc0518507ff13c7fa917d340222019433b25cb6634a589ce6e04d1bac65360e8"
       },
       "volume_control": {
         "train": 2473,
         "validation": 600,
         "train_boxes": {
-          "D10": 1678,
-          "D00": 3396,
-          "D20": 485,
-          "D40": 117
+          "D10": 1685,
+          "D00": 3407,
+          "D20": 489,
+          "D40": 123
         },
-        "split_sha256": "bc0fb22f8a1d0c81d377803bbf5fadf64e40176ba359f4304bc8a8f67768deee"
+        "split_sha256": "90235db238c1f8878fdc610d48afc7daf16938dce48e571a6673d624c261e91e"
       },
       "combined": {
         "train": 5531,
         "validation": 600,
         "train_boxes": {
-          "D10": 4433,
-          "D00": 8530,
-          "D20": 1465,
-          "D40": 532
+          "D10": 4442,
+          "D00": 8544,
+          "D20": 1471,
+          "D40": 540
         },
-        "split_sha256": "f9ed0022205bbf81af7beb6b842870a41e9353ce5b0ec9d355fcfdcb5a8138a9"
+        "split_sha256": "165f3937f80ee65d81dcaba4f99543df7b48e36191cdeefdde2419d63b380039"
       },
       "synthetic": {
         "train": 5458,
@@ -227,34 +227,34 @@
         "train": 2473,
         "validation": 600,
         "train_boxes": {
-          "D10": 1653,
-          "D00": 3442,
-          "D20": 474,
-          "D40": 116
+          "D10": 1662,
+          "D00": 3456,
+          "D20": 480,
+          "D40": 124
         },
-        "split_sha256": "79bca152b33d318bfafc1993d14aac73c200d99cb25e5fb0443de85b24f2703f"
+        "split_sha256": "4e37f9661e6747d4b1f192e42206bd5ab9e14daa24bedd17bad37225c6f1285e"
       },
       "volume_control": {
         "train": 2473,
         "validation": 600,
         "train_boxes": {
-          "D10": 1654,
-          "D00": 3443,
-          "D20": 472,
-          "D40": 108
+          "D10": 1661,
+          "D00": 3454,
+          "D20": 474,
+          "D40": 112
         },
-        "split_sha256": "5ef04e2cf6d354ee502aa54da7e1e2bde2d328c1652dc4dac3fee0ff0b90ed81"
+        "split_sha256": "dd94b7c806aefbcbf00f71493c2ea7c0044661a4570bb873c3639a89306754b2"
       },
       "combined": {
         "train": 5517,
         "validation": 600,
         "train_boxes": {
-          "D10": 4381,
-          "D00": 8590,
-          "D20": 1412,
-          "D40": 492
+          "D10": 4390,
+          "D00": 8604,
+          "D20": 1418,
+          "D40": 500
         },
-        "split_sha256": "2bfc57b8fe83cf68fcd7ce6f234623cd81140d9f0813f190175d45a14b669507"
+        "split_sha256": "81cf645c2b4403fa9072c3ef8486265c6def329abe719d475393c12d1fd80a1d"
       },
       "synthetic": {
         "train": 5444,
@@ -295,34 +295,34 @@
         "train": 2473,
         "validation": 600,
         "train_boxes": {
-          "D10": 1654,
-          "D00": 3391,
-          "D20": 487,
-          "D40": 115
+          "D10": 1663,
+          "D00": 3405,
+          "D20": 493,
+          "D40": 123
         },
-        "split_sha256": "07e4bdc47b73c297d8afa21aa4fd405da71c30b1f37ce1c1f0c220922702e550"
+        "split_sha256": "6b6fa4f60aaa141e6e77cb255ef02f7f617f833a7a1842bc707c3c3924b873de"
       },
       "volume_control": {
         "train": 2473,
         "validation": 600,
         "train_boxes": {
-          "D10": 1654,
-          "D00": 3390,
-          "D20": 484,
-          "D40": 102
+          "D10": 1661,
+          "D00": 3402,
+          "D20": 488,
+          "D40": 104
         },
-        "split_sha256": "89f5da633ab0eb5ea6419c72e3895564368751618ff84678ae3a850342725e4a"
+        "split_sha256": "4cd656428c73224cfae64be93198414e3b4ffd7c49a1b1f5c3e33d7ec9decded"
       },
       "combined": {
         "train": 5529,
         "validation": 600,
         "train_boxes": {
-          "D10": 4391,
-          "D00": 8553,
-          "D20": 1452,
-          "D40": 496
+          "D10": 4400,
+          "D00": 8567,
+          "D20": 1458,
+          "D40": 504
         },
-        "split_sha256": "a38279639c22c1fb6805f3f9b60b9a727690d988f35bd89ae24762102768f04c"
+        "split_sha256": "8d50999ce2fdc1f5007245b1b6ace8dd89d2c95666c20e84faec0776c91f2eda"
       },
       "synthetic": {
         "train": 5456,
@@ -668,18 +668,18 @@
   "current_review_frames": {
     "images": 73,
     "groups": 6,
-    "boxes": 201,
+    "boxes": 238,
     "classes": {
-      "D00": 36,
-      "D10": 26,
-      "D20": 83,
-      "D40": 56
+      "D00": 50,
+      "D10": 35,
+      "D20": 89,
+      "D40": 64
     },
     "images_per_class": {
-      "D00": 24,
-      "D10": 21,
+      "D00": 31,
+      "D10": 28,
       "D20": 66,
-      "D40": 40
+      "D40": 45
     }
   }
 }

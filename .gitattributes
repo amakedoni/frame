@@ -4,6 +4,7 @@ scripts/roads/sampling.py text eol=crlf
 *.csv text eol=lf
 *.md text eol=lf
 results/roads/annotation/*.json text eol=lf
+results/roads/annotation/independent_expert_decisions.jsonl -text whitespace=trailing-space,space-before-tab,cr-at-eol
 results/roads/annotation/history/**/*.json text eol=lf
 docs/annotation/audit.json text eol=lf
 docs/report.pdf binary

@@ -49,6 +49,7 @@ credentials*.json
 *.npy
 *.npz
 *.jsonl
+!/results/roads/annotation/independent_expert_decisions.jsonl
 *.pdf
 !/docs/report.pdf
 !/docs/defense/guide.pdf

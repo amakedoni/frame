@@ -67,4 +67,4 @@
 ## Декабрьская разметка
 
 - [Матрицы A и B по статусам и классам](road_annotation_agreement.png). Классы совпали в 147 из 152 сопоставленных пар.
-- [Первый снимок R0001](road_annotation_example.png). Слева оригинал, далее проходы A и B и предварительный итог. Фото Leonardo Zambrano, EcuPDD, CC BY 4.0. [Источник](https://doi.org/10.5281/zenodo.20454801).
+- [Пример REAL-R0071](road_annotation_example.png). Слева оригинал, далее три версии рамок. Фото Leonardo Zambrano, EcuPDD, CC BY 4.0. [Источник](https://doi.org/10.5281/zenodo.20454801).

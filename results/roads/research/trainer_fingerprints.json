@@ -45,7 +45,5 @@
     "research_series.py": "479871114c2ac291fed6bc4a22c36b559f1e9b583f8b885dce26858c267edf81",
     "research_archives.py": "bb18d134eeafde1ad42b490c97daa7cc151da3d7b4480bc3078b542a9d5ac166"
   },
-  "annotation_revision_difference": [
-    "prepare_archives"
-  ]
+  "annotation_revision_difference": []
 }
