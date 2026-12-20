@@ -2146,7 +2146,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">IPython.display</span><span class="w"> </span><span class="kn">import</span> <span class="n">display</span><span class="p">,</span> <span class="n">Image</span> <span class="k">as</span> <span class="n">Picture</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">IPython.display</span><span class="w"> </span><span class="kn">import</span> <span class="n">display</span><span class="p">,</span> <span class="n">Image</span> <span class="k">as</span> <span class="n">Picture</span><span class="p">,</span> <span class="n">Markdown</span>
 
 <span class="n">cwd</span> <span class="o">=</span> <span class="n">Path</span><span class="o">.</span><span class="n">cwd</span><span class="p">()</span>
 <span class="n">root</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="n">p</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="p">(</span><span class="n">cwd</span><span class="p">,</span> <span class="o">*</span><span class="n">cwd</span><span class="o">.</span><span class="n">parents</span><span class="p">)</span> <span class="k">if</span> <span class="p">(</span><span class="n">p</span> <span class="o">/</span> <span class="s1">'results'</span><span class="p">)</span><span class="o">.</span><span class="n">is_dir</span><span class="p">()</span> <span class="ow">and</span> <span class="p">(</span><span class="n">p</span> <span class="o">/</span> <span class="s1">'notebooks'</span><span class="p">)</span><span class="o">.</span><span class="n">is_dir</span><span class="p">())</span>
@@ -2257,15 +2257,17 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <p><strong>Результат и вывод.</strong> В архиве сохранены маски 3 000 исходных кадров. При выборе места используем пиксели с вероятностью класса «дорога» не ниже 0,70.</p>
 
 <h2>Вставка дефекта</h2>
-<p>Рисуем маску трещины, сетки или выбоины. Смешиваем нарисованный дефект с текстурой асфальта и слегка размываем край, чтобы вставка выглядела естественно.</p>
-<p><strong>Основные проверки</strong></p>
-<ul>
-<li>По маске SegFormer не менее 94% выбранного участка приходится на дорогу. Видимая часть дефекта целиком лежит на ней.</li>
-<li>Участок расположен отдельно от рамок уже размеченных повреждений.</li>
-<li>Между участком и существующими рамками оставляем запас не менее 6 пикселей.</li>
-<li>Участок с повреждением целиком помещается в кадре.</li>
-<li>Повреждение достаточно заметно. После смешивания сравниваем пиксели в видимой части маски с исходными.</li>
-</ul>
+<p>Для трещин, сеток и выбоин используем разные алгоритмы построения маски. Смешиваем дефект с текстурой асфальта и слегка размываем край, чтобы вставка выглядела естественно.</p>
+<p><strong>Как проверяем расположение дефекта?</strong></p>
+<p>В функции <code>geometry()</code> проверяем шесть условий.</p>
+<ol>
+<li>Не менее 94% выбранного участка должно находиться на дороге.</li>
+<li>Видимая часть самого повреждения должна полностью лежать на дороге.</li>
+<li>Новый участок не пересекается с существующими рамками.</li>
+<li>Оставляем запас не менее 6 пикселей от старых рамок.</li>
+<li>Повреждение не выходит за границы фотографии.</li>
+<li>Повреждение должно быть достаточно заметным. После смешивания сравниваем пиксели в видимой части маски с исходными.</li>
+</ol>
 <p>Для вставки, прошедшей проверки, строим рамку по границам маски и переносим её в координаты кадра.</p>
 
 <details><summary>Код · Вставка дефекта</summary><div class="syntax"><pre><span></span><span class="n">PER_FOLD</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'D00'</span><span class="p">:</span> <span class="mi">290</span><span class="p">,</span> <span class="s1">'D10'</span><span class="p">:</span> <span class="mi">230</span><span class="p">,</span> <span class="s1">'D20'</span><span class="p">:</span> <span class="mi">160</span><span class="p">,</span> <span class="s1">'D40'</span><span class="p">:</span> <span class="mi">100</span><span class="p">}</span>
@@ -2713,44 +2715,35 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
     <span class="n">base_boxes</span> <span class="o">=</span> <span class="n">profile</span><span class="p">[</span><span class="s1">'samples'</span><span class="p">][</span><span class="s1">'base'</span><span class="p">][</span><span class="s1">'boxes'</span><span class="p">]</span>
     <span class="n">synth_boxes</span> <span class="o">=</span> <span class="n">profile</span><span class="p">[</span><span class="s1">'samples'</span><span class="p">][</span><span class="s1">'synthetic'</span><span class="p">][</span><span class="s1">'boxes'</span><span class="p">]</span>
     <span class="n">report_origin</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span>
-<span class="n">retained</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s1">'Сгенерировано'</span><span class="p">:</span> <span class="n">counts</span><span class="p">,</span> <span class="s1">'Допущено к обучению'</span><span class="p">:</span> <span class="n">kept</span><span class="p">,</span>
-                         <span class="s1">'Исключено из обучения'</span><span class="p">:</span> <span class="p">{</span><span class="n">key</span><span class="p">:</span> <span class="n">counts</span><span class="p">[</span><span class="n">key</span><span class="p">]</span><span class="o">-</span><span class="n">kept</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">counts</span><span class="p">}})</span>
-<span class="n">display</span><span class="p">(</span><span class="n">retained</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="p">{</span><span class="s1">'defect_composition'</span><span class="p">:</span> <span class="s1">'Вставки'</span><span class="p">,</span> <span class="s1">'global_augmentation'</span><span class="p">:</span> <span class="s1">'Аугментации'</span><span class="p">})</span><span class="o">.</span><span class="n">rename_axis</span><span class="p">(</span><span class="s1">'Способ'</span><span class="p">))</span>
+<span class="n">retained</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span>
+    <span class="s1">'Сгенерировано'</span><span class="p">:</span> <span class="n">counts</span><span class="p">,</span>
+    <span class="s1">'Исключено'</span><span class="p">:</span> <span class="p">{</span><span class="n">key</span><span class="p">:</span> <span class="n">counts</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">-</span> <span class="n">kept</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">counts</span><span class="p">},</span>
+    <span class="s1">'Осталось'</span><span class="p">:</span> <span class="p">{</span><span class="n">key</span><span class="p">:</span> <span class="n">kept</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">counts</span><span class="p">},</span>
+<span class="p">})</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="p">{</span><span class="s1">'defect_composition'</span><span class="p">:</span> <span class="s1">'Вставки'</span><span class="p">,</span> <span class="s1">'global_augmentation'</span><span class="p">:</span> <span class="s1">'Аугментации'</span><span class="p">})</span>
+<span class="n">retained</span> <span class="o">=</span> <span class="n">retained</span><span class="o">.</span><span class="n">reindex</span><span class="p">([</span><span class="s1">'Вставки'</span><span class="p">,</span> <span class="s1">'Аугментации'</span><span class="p">],</span> <span class="n">fill_value</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+
+<span class="n">table_lines</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="s1">'| Способ | Сгенерировано | Исключено | Осталось |'</span><span class="p">,</span>
+    <span class="s1">'| :--- | ---: | ---: | ---: |'</span><span class="p">,</span>
+<span class="p">]</span>
+<span class="k">for</span> <span class="n">method</span><span class="p">,</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">retained</span><span class="o">.</span><span class="n">iterrows</span><span class="p">():</span>
+    <span class="n">table_lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"| </span><span class="si">{</span><span class="n">method</span><span class="si">}</span><span class="s2"> | "</span> <span class="o">+</span> <span class="s2">" | "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="nb">str</span><span class="p">,</span> <span class="n">row</span><span class="p">))</span> <span class="o">+</span> <span class="s2">" |"</span><span class="p">)</span>
+<span class="n">totals</span> <span class="o">=</span> <span class="p">(</span><span class="sa">f</span><span class="s1">'**</span><span class="si">{</span><span class="n">value</span><span class="si">}</span><span class="s1">**'</span> <span class="k">for</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">retained</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
+<span class="n">table_lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s1">'| **Всего** | '</span> <span class="o">+</span> <span class="s1">' | '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">totals</span><span class="p">)</span> <span class="o">+</span> <span class="s1">' |'</span><span class="p">)</span>
+<span class="n">display</span><span class="p">(</span><span class="n">Markdown</span><span class="p">(</span><span class="s1">'</span><span class="se">\n</span><span class="s1">'</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">table_lines</span><span class="p">)))</span>
 <span class="n">base_count</span><span class="p">,</span> <span class="n">real_count</span><span class="p">,</span> <span class="n">synth_count</span> <span class="o">=</span> <span class="nb">map</span><span class="p">(</span><span class="n">Counter</span><span class="p">,</span> <span class="p">[</span><span class="n">base_boxes</span><span class="p">,</span> <span class="n">profile</span><span class="p">[</span><span class="s1">'adjudication'</span><span class="p">][</span><span class="s1">'boxes'</span><span class="p">],</span> <span class="n">synth_boxes</span><span class="p">])</span>
 <span class="n">display</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s1">'Рамки базы'</span><span class="p">:</span> <span class="n">base_count</span><span class="p">,</span> <span class="s1">'База и реальные'</span><span class="p">:</span> <span class="n">base_count</span> <span class="o">+</span> <span class="n">real_count</span><span class="p">,</span>
                       <span class="s1">'Рамки синтетики'</span><span class="p">:</span> <span class="n">synth_count</span><span class="p">,</span> <span class="s1">'Обе добавки'</span><span class="p">:</span> <span class="n">base_count</span> <span class="o">+</span> <span class="n">real_count</span> <span class="o">+</span> <span class="n">synth_count</span><span class="p">}))</span>
 </pre></div>
 </details>
 <pre class="output">Сохранённые результаты
-</pre><div class="table-scroll"><table border="1" class="dataframe">
-  <thead>
-    <tr style="text-align: right;">
-      <th></th>
-      <th>Сгенерировано</th>
-      <th>Допущено к обучению</th>
-      <th>Исключено из обучения</th>
-    </tr>
-    <tr>
-      <th>Способ</th>
-      <th></th>
-      <th></th>
-      <th></th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <th>Вставки</th>
-      <td>3900</td>
-      <td>3096</td>
-      <td>804</td>
-    </tr>
-    <tr>
-      <th>Аугментации</th>
-      <td>905</td>
-      <td>725</td>
-      <td>180</td>
-    </tr>
-  </tbody>
+</pre><div class="table-scroll"><table>
+<thead><tr><th>Способ</th><th>Сгенерировано</th><th>Исключено</th><th>Осталось</th></tr></thead>
+<tbody>
+<tr><td>Вставки</td><td>3900</td><td>804</td><td>3096</td></tr>
+<tr><td>Аугментации</td><td>905</td><td>180</td><td>725</td></tr>
+<tr><td><strong>Всего</strong></td><td><strong>4805</strong></td><td><strong>984</strong></td><td><strong>3821</strong></td></tr>
+</tbody>
 </table>
 </div><div class="table-scroll"><table border="1" class="dataframe">
   <thead>
