@@ -746,8 +746,8 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <p>Для TXT-M006 оба прохода выбрали ham, а статусы разошлись из-за ссылки без пояснения. В декабре совпали 100 меток, хеш отличается у REAL-T0093. Добавили 100 комментариев, ещё 50 из 16 групп отложили для отдельного теста. Полный исходный корпус содержит 1 741 сообщение.</p>
 
 <h2>Происхождение разметки</h2>
-<pre><code>Два прохода ноябрьского пилота подготовлены с ассистентом и подтверждены участниками. Активное время не измерялось. В декабре сравниваем рабочую метку и ассистированный проход B. Для REAL-T0093 использована копия с маской номера.
-</code></pre>
+<p>В пилоте разметка выполнена участниками с помощью ИИ-ассистентов. Александр и Владимир работали отдельно, обсуждали со своими ассистентами комментарии и принимали решения по меткам и спорным случаям. Активное время не измерялось.</p>
+<p>В декабрьской сверке сопоставляем рабочие метки и прежний проход B. Для REAL-T0093 использована копия с маской номера.</p>
 
 <details><summary>Код · Происхождение разметки</summary><div class="syntax"><pre><span></span><span class="n">evidence</span> <span class="o">=</span> <span class="n">read_json</span><span class="p">(</span><span class="n">root</span> <span class="o">/</span> <span class="s1">'docs/annotation/audit.json'</span><span class="p">)[</span><span class="s1">'cohorts'</span><span class="p">]</span>
 <span class="n">display</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">([{</span>
@@ -1642,6 +1642,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <p>950 кадров из 12 групп оставили для теста, 3 853 из 59 групп — для разработки. После замены 614 кадров в базе 3 000 снимков и 80 рамок D40.</p>
 
 <h2>Согласие пилотной разметки</h2>
+<p>Александр и Владимир размечали пилот отдельно друг от друга, обсуждали задания с ИИ-ассистентами и принимали решения по рамкам и статусам.</p>
 <p>Сверяем ID и статусы Label Studio. <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>p</mi><mi>o</mi></msub><mo>=</mo><msub><mo>∑</mo><mi>i</mi></msub><msub><mi>n</mi><mrow><mi>i</mi><mi>i</mi></mrow></msub><mo>/</mo><mi>N</mi></mrow></math>, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>p</mi><mi>e</mi></msub><mo>=</mo><msub><mo>∑</mo><mi>i</mi></msub><mo stretchy="false">(</mo><msub><mi>n</mi><mrow><mi>i</mi><mo>·</mo></mrow></msub><mo>/</mo><mi>N</mi><mo stretchy="false">)</mo><mo stretchy="false">(</mo><msub><mi>n</mi><mrow><mo>·</mo><mi>i</mi></mrow></msub><mo>/</mo><mi>N</mi><mo stretchy="false">)</mo></mrow></math>, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>κ</mi><mo>=</mo><mo stretchy="false">(</mo><msub><mi>p</mi><mi>o</mi></msub><mo>−</mo><msub><mi>p</mi><mi>e</mi></msub><mo stretchy="false">)</mo><mo>/</mo><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><msub><mi>p</mi><mi>e</mi></msub><mo stretchy="false">)</mo></mrow></math>. <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi></mrow></math> — число пар, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>n</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></mrow></math> — число решений A = <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>i</mi></mrow></math> и B = <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>j</mi></mrow></math>, точка обозначает итог по строке или столбцу.</p>
 <p>Сопоставляем рамки по убыванию <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>I</mi><mi>o</mi><mi>U</mi><mo>=</mo><mi>I</mi><mo>/</mo><mo stretchy="false">(</mo><msub><mi>S</mi><mi>A</mi></msub><mo>+</mo><msub><mi>S</mi><mi>B</mi></msub><mo>−</mo><mi>I</mi><mo stretchy="false">)</mo></mrow></math>, где <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>I</mi></mrow></math> — площадь пересечения, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>S</mi><mi>A</mi></msub></mrow></math> и <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>S</mi><mi>B</mi></msub></mrow></math> — площади рамок. Порог 0,50, каждую рамку используем один раз.</p>
 
@@ -1819,10 +1820,8 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <p>По статусам <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>p</mi><mi>o</mi></msub><mo>=</mo><mn>14</mn><mo>/</mo><mn>60</mn><mo>=</mo><mn>0</mn><mrow><mo>,</mo></mrow><mn>2333</mn></mrow></math>, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>p</mi><mi>e</mi></msub><mo>=</mo><mo stretchy="false">(</mo><mn>51</mn><mo>·</mo><mn>5</mn><mo>+</mo><mn>9</mn><mo>·</mo><mn>55</mn><mo stretchy="false">)</mo><mo>/</mo><msup><mn>60</mn><mn>2</mn></msup><mo>=</mo><mn>0</mn><mrow><mo>,</mo></mrow><mn>2083</mn></mrow></math>, каппа около 0,032. Классы совпали в пяти сопоставленных парах со средним IoU 0,792.</p>
 
 <h2>Декабрьское пополнение. Два прохода на 73 снимках</h2>
-<pre><code>D00 — продольная трещина, D10 — поперечная, D20 — связанная сетка, D40 — выбоина. Обводим видимые границы отдельного повреждения. Сохраняем самостоятельную трещину рядом с сеткой, если виден её отдельный ход.
-
-Предложения A и B независимо подготовили два ИИ-агента. Участники проверили их и сохранили ответы в Label Studio. Сверяем ID, размеры, хеши и координаты.
-</code></pre>
+<p>D00 — продольная трещина, D10 — поперечная, D20 — связанная сетка, D40 — выбоина. Обводим видимые границы отдельного повреждения. Сохраняем самостоятельную трещину рядом с сеткой, если виден её отдельный ход.</p>
+<p>Разметка выполнена участниками с помощью ИИ-ассистентов. Александр и Владимир работали отдельно, обсуждали задания со своими ассистентами и принимали решения о рамках, классах и статусах. Свои ответы они сохранили в Label Studio. Сверяем ID, размеры, хеши и координаты.</p>
 
 <details><summary>Код · Декабрьское пополнение. Два прохода на 73 снимках</summary><div class="syntax"><pre><span></span><span class="n">annotation_dir</span> <span class="o">=</span> <span class="n">root</span> <span class="o">/</span> <span class="s1">'results/roads/annotation'</span>
 <span class="n">passes</span> <span class="o">=</span> <span class="n">read_json</span><span class="p">(</span><span class="n">annotation_dir</span> <span class="o">/</span> <span class="s1">'passes.json'</span><span class="p">)</span>
@@ -1866,7 +1865,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 </details>
 <pre class="output">Проверены 73 ID, 73 разных SHA-256 и координаты обеих версий. Исходные экспорты: {&#x27;A&#x27;: &#x27;d3384501b605cd9dabe5c14a7885fff8dea462d9077dcfccdee5249f364495d7&#x27;, &#x27;B&#x27;: &#x27;5152f0a8d00070622dbf5c6e8e7d34ba306183cc980407ea73e39386624965b0&#x27;}
 </pre>
-<p>Для 73 кадров совпали ID, размеры и SHA‑256. В A и B по 73 сохранённых ответа. В экспортированных классах, рамках, статусах и пояснениях поправок к своим ИИ-предложениям не обнаружили. Отдельно проверяем число рамок и фактические поля времени.</p>
+<p>Для 73 кадров совпали ID, размеры и SHA‑256. В A и B по 73 сохранённых ответа. Поля рамок, классов, статусов и пояснений в экспортах совпали с соответствующими предложениями ассистентов. Отдельно проверяем число рамок и фактические поля времени.</p>
 
 <h3>Состав ответов A и B</h3>
 <p>Считаем рамки и решения по каждому проходу. Оценки времени показываем отдельно от фактических замеров.</p>
