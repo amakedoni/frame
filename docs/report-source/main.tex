@@ -757,23 +757,25 @@ $p_o=147/152=0,9671$, $p_e=(195+225+5256+2550)/152^2=0,3560$. Согласие 9
 \renewcommand{\thefigure}{В.\arabic{figure}}
 \renewcommand{\theHfigure}{appendix.C.\arabic{figure}}
 
-16 декабря 2026 года мы проверили \href{https://app.mai.scibox.tech/spaces/20}{\underline{пространство SciBox МАИ}} и оба проекта на \href{https://app.mai.scibox.tech/spaces/20/servers/35}{\underline{сервере Label Studio}} (рисунок~\ref{fig:scibox_projects}). Данные из 15 файлов импорта совпали со счётчиками проектов (таблица~\ref{tab:scibox}).
-\ReportFigure{1}{.173}{scibox_projects.jpg}{Два проекта в Label Studio на платформе SciBox}{fig:scibox_projects}
+20 декабря 2026 года мы загрузили проход A в личное пространство Александра в \href{https://custom-servers.mai.scibox.tech/spaces/20/servers/35}{\underline{SciBox МАИ}} (рисунок~\ref{fig:scibox_projects}). Александр подтвердил проверку всех 293 заданий. По его поручению Codex сохранил ответы через \textit{Submit}. В таблице~\ref{tab:scibox} приведено число подсказок ИИ (\textit{Predictions}) и сохранённых ответов (\textit{Annotations}).
+\ReportFigure{1}{.173}{scibox_projects.png}{Четыре проекта Александра Македонского в Label Studio}{fig:scibox_projects}
 
-\begin{table}[H]\caption{Результаты импорта в SciBox на 16.12.2026}\label{tab:scibox}\centering\small
+\begin{table}[H]\caption{Задания и сохранённые ответы прохода A в SciBox на 20.12.2026}\label{tab:scibox}\centering\small
 \setlength{\tabcolsep}{4pt}
-\begin{tabularx}{\textwidth}{|Y|r|r|r|r|}
-\hline \HeadingX{Проект} & \multicolumn{1}{c|}{Пилот} & \multicolumn{1}{c|}{Пополнение} & \multicolumn{1}{c|}{Задания} & \multicolumn{1}{c|}{Версии}\\ \hline
-\href{https://custom-servers.mai.scibox.tech/label-studio/35/projects/1/data}{\underline{YouTube Spam}} & 60 & 100 & 160 & 220 \\
-\href{https://custom-servers.mai.scibox.tech/label-studio/35/projects/2/data}{\underline{Дефекты дорог}} & 60 & 73 & 133 & 193 \\ \hline
-Итого & 120 & 173 & 293 & 413 \\
+\begin{tabularx}{\textwidth}{|Y|r|r|r|}
+\hline \multicolumn{1}{|c|}{Проект} & \multicolumn{1}{c|}{Задания} & \multicolumn{1}{c|}{Подсказки ИИ} & \multicolumn{1}{c|}{Ответы} \\ \hline
+Декабрь --- комментарии & 100 & 100 & 100 \\
+Декабрь --- дороги & 73 & 73 & 73 \\
+Ноябрьский пилот --- комментарии & 60 & 60 & 60 \\
+Ноябрьский пилот --- дороги & 60 & 60 & 60 \\ \hline
+Итого & 293 & 293 & 293 \\
 \hline
 \end{tabularx}
 \end{table}
 
-Скриншоты показывают исторический импорт ($120\times2+173=413$ записей \textit{Predictions}). Для проходов A и B локальные экспорты содержат по 73 дорожные \textit{Annotations}. Комплект с предварительными рамками повторного аудита подготовлен для последующего импорта в SciBox.
+16 декабря в два общих проекта импортировали 413 подсказок. Для проходов A и B локальные экспорты содержат по 73 дорожные \textit{Annotations}. Комплект с предварительными рамками повторного аудита подготовлен для последующего импорта в SciBox.
 
-В задании TXT-M007 оба участника выбрали \texttt{ham}. На фото IMG-M001 поперечная линия похожа на шов. Владимир предложил разобрать этот случай. Примеры показаны на рисунках~\ref{fig:scibox_text} и~\ref{fig:scibox_road}.
+На рисунках~\ref{fig:scibox_text} и~\ref{fig:scibox_road} показаны примеры из импорта 16 декабря. В задании \mbox{TXT-M007} оба участника выбрали \texttt{ham}. На фото \mbox{IMG-M001} поперечная линия похожа на шов. Владимир предложил разобрать этот случай.
 \begin{figure}[H]\centering
 \begin{minipage}[t]{.468\linewidth}
 \centering\vspace{0pt}\includegraphics[width=\linewidth]{figures/scibox_text.jpg}
